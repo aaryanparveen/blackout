@@ -1,0 +1,73 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "blackout-capture-rules",
+      "description": "Prompt Submit: file rule-like sentences from the prompt in the Blackout ledger (the prompt arrives in USER_PROMPT, or as JSON on stdin).",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook prompt-submit"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "blackout-files-in-context",
+      "description": "Post Tool Use: mark the files a tool read or wrote as in context; after a tool that may write, flag the audits of folders whose files changed and say so once.",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook post-tool-use"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "blackout-audit-stale",
+      "description": "File Save: flag the Blackout audit of the saved file's folder as stale (every audited folder when the event carries no path) and say so once, so the agent re-audits it with audit_plan. Fires for the agent's saves only.",
+      "trigger": "PostFileSave",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook file-saved"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "blackout-before-compaction",
+      "description": "Pre Compaction: print the ledger's rules, labelled (audit facts only for folders in context), so the summary can keep them word for word. Always exits 0 (exit 2 would cancel the compaction).",
+      "trigger": "PreCompact",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook pre-compaction"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "blackout-after-compaction",
+      "description": "Post Compaction: check the summary (summary_path, else summary) against the ledger, restore weak and lost rules, print their exact text, labelled.",
+      "trigger": "PostCompact",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook post-compaction"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "blackout-agent-stop",
+      "description": "Agent Stop: list the rules that govern the files in context, as a checklist before the agent finishes.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node blackout/bin/blackout.mjs hook agent-stop"
+      },
+      "timeout": 30,
+      "enabled": true
+    }
+  ]
+}

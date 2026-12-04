@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blackout: see which instructions your agent lost</title>
+    <meta name="description" content="Long Kiro sessions get compacted into a summary, and some of your instructions don't make it. Blackout shows which ones went dark, puts them back word for word, and catches the agent when it breaks one." />
+    <meta name="theme-color" content="#140b1f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23140b1f'/%3E%3Ccircle cx='40' cy='26' r='13' fill='%23e0261c'/%3E%3Crect x='10' y='34' width='12' height='22' fill='%23f3e7d3'/%3E%3Crect x='26' y='40' width='10' height='16' fill='%23f3e7d3'/%3E%3Crect x='40' y='30' width='14' height='26' fill='%23f3e7d3'/%3E%3C/svg%3E" />
+  </head>
+  <body data-tab="story">
+    <header class="top">
+      <!-- the wordmark: its "o" is a red moon, half eclipsed; hovering it pulls the shadow off -->
+      <a class="wordmark" href="#" data-goto="story" aria-label="Blackout: back to the Story">
+        <span aria-hidden="true">Black</span><svg class="wordmark__o" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="wordmark-eclipse" maskUnits="userSpaceOnUse" x="-8" y="-8" width="40" height="40">
+              <rect x="-8" y="-8" width="40" height="40" fill="#fff" />
+              <circle class="wordmark__shade" cx="20.5" cy="5.5" r="9" fill="#000" />
+            </mask>
+          </defs>
+          <circle class="wordmark__ghost" cx="12" cy="12" r="10.9" />
+          <circle class="wordmark__moon" cx="12" cy="12" r="11.6" mask="url(#wordmark-eclipse)" />
+        </svg><span aria-hidden="true">ut</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" data-tab="story" id="tab-story" aria-selected="true">Story</button>
+        <button type="button" role="tab" data-tab="explore" id="tab-explore" aria-selected="false" tabindex="-1">Explore</button>
+        <button type="button" role="tab" data-tab="map" id="tab-map" aria-selected="false" tabindex="-1">Map</button>
+        <button type="button" role="tab" data-tab="graph" id="tab-graph" aria-selected="false" tabindex="-1">Graph</button>
+        <button type="button" role="tab" data-tab="history" id="tab-history" aria-selected="false" tabindex="-1">History</button>
+        <button type="button" role="tab" data-tab="how" id="tab-how" aria-selected="false" tabindex="-1">How it works</button>
+        <button type="button" role="tab" data-tab="use" id="tab-use" aria-selected="false" tabindex="-1">How to use</button>
+      </nav>
+      <span class="sound-slot" id="sound-slot"></span>
+      <!-- the codebase on show; "Live" appears only while a real session's ledger is being read -->
+      <p class="source">
+        <span class="live" id="live" data-live="false" hidden>Live</span>
+        <code id="repo"></code>
+        <code id="commit" class="source__commit"></code>
+      </p>
+    </header>
+
+    <main class="stage" id="sheets">
+      <canvas id="stage" role="img" aria-label="The city: each building is a folder of the codebase, each lit room a rule given to the agent"></canvas>
+      <section class="sheet map" id="map" hidden role="tabpanel" aria-labelledby="tab-map"></section>
+      <section class="sheet graph" id="graph" hidden role="tabpanel" aria-labelledby="tab-graph"></section>
+    </main>
+
+    <footer class="band" id="band" aria-label="Details">
+      <div class="story" id="story" data-started="false" data-playing="false" role="tabpanel" aria-labelledby="tab-story">
+        <div class="story__intro">
+          <h1 class="story__title">See which instructions your agent lost.</h1>
+          <p class="story__lede">This city is a codebase: every building is a folder, every lit room a rule you gave your coding agent. When a long Kiro session fills its memory, the chat is squashed into a summary and some rules quietly go missing. Blackout spots which ones went dark, puts them back word for word, and catches the agent when it breaks one.</p>
+          <div class="story__actions">
+            <button class="button" id="start" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z" /></svg>
+              Play the story
+            </button>
+            <a class="link" href="#" data-goto="explore">Explore the city</a>
+            <p class="story__note">A short film about one coding session on a real codebase, <span id="story-length">75 seconds</span>.</p>
+          </div>
+        </div>
+        <div class="story__play">
+          <p class="sub" id="sub" role="status" aria-live="polite">
+            <span class="sub__who" id="sub-who"></span>
+            <span class="sub__line" id="sub-line"></span>
+          </p>
+          <div class="rail">
+            <button class="play" id="play" type="button"><span class="play__icon" id="play-icon"></span><span id="play-label">Play</span></button>
+            <div class="rail__track">
+              <ol class="rail__chapters" id="chapters" aria-label="Chapters"></ol>
+              <div class="rail__line"><div class="rail__fill" id="rail-fill"></div></div>
+            </div>
+            <button class="icon" id="restart" type="button" aria-label="Restart from the beginning">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.3 4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><path d="M1.6 2.4l1.2 4.4 4.3-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="meter" role="group" aria-label="Context window used">
+              <span class="meter__label">Context</span>
+              <span class="meter__track"><span class="meter__fill" id="meter-fill"></span></span>
+              <span class="meter__val" id="meter-val">18%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-wrap" id="info" hidden></div>
+      <!-- History: the map's versions from git, filled by ui/history.js -->
+      <div class="history" id="history" hidden role="tabpanel" aria-labelledby="tab-history"></div>
+      <p class="peek" id="peek" hidden></p>
+    </footer>
+
+    <section class="page" id="how" hidden role="tabpanel" aria-labelledby="tab-how">
+      <div class="page__inner">
+        <h2 id="how-title">Long sessions forget</h2>
+        <p class="read__lede">When a conversation nears the context limit, Kiro replaces older turns with a summary. Rules you gave early can come out shortened, paraphrased or missing, and nothing tells you which. Blackout keeps a ledger of your rules, checks every compaction against it, and puts back only what the summary lost.</p>
+
+        <h3>What it is made of</h3>
+        <dl class="hooks">
+          <div><dt>MCP server</dt><dd>The model files a rule when you say "remember this", under the folder it governs; marks the files it has in context; and hands over each compaction summary to be checked against the ledger. The viewer reads the same ledger and redraws the city as it changes.</dd></div>
+          <div><dt>Kiro power</dt><dd>Packages the server with steering and five hooks, so filing and checking happen without being asked.</dd></div>
+        </dl>
+        <p class="read__note">Both ship in one npm package, <code>blackout-ledger</code> (<code>blackout/</code> in this repo). The Story's session is scripted; the codebase it runs on is real.</p>
+
+        <h3>The five hooks</h3>
+        <dl class="hooks">
+          <div><dt><code>Prompt Submit</code></dt><dd>Files each rule you type into the ledger, under the folder it governs.</dd></div>
+          <div><dt><code>Post Tool Use</code></dt><dd>Lights the files the agent reads or edits, so you can see its context.</dd></div>
+          <div><dt><code>Pre Compaction</code></dt><dd>Saves the ledger just before Kiro summarises.</dd></div>
+          <div><dt><code>Post Compaction</code></dt><dd>Reads the new summary, finds the rules it dropped or weakened, and puts back only those, word for word.</dd></div>
+          <div><dt><code>Agent Stop</code></dt><dd>Checks each turn's changes against the ledger and names the rule that broke.</dd></div>
+        </dl>
+
+        <h3>Reading the city</h3>
+        <dl class="legend">
+          <div><dt>A building</dt><dd>a folder</dd></div>
+          <div><dt>A structure on its roof</dt><dd>a file, as tall as the file is long</dd></div>
+          <div><dt>A wire between roofs</dt><dd>imports between two folders; more strands, more imports</dd></div>
+          <div><dt>A lit room</dt><dd>a rule, filed in the building it governs</dd></div>
+          <div><dt>A lit window</dt><dd>a file in the agent's context</dd></div>
+          <div><dt>Midnight and a red moon</dt><dd>a compaction</dd></div>
+          <div><dt>Words on the floor</dt><dd>a rule the summary dropped</dd></div>
+          <div><dt>A ghost</dt><dd>a rule the agent just broke</dd></div>
+          <div><dt>Dark rooms</dt><dd>a folder nobody has touched this session</dd></div>
+        </dl>
+
+        <h3>Five views of one ledger</h3>
+        <dl class="hooks">
+          <div><dt>Story</dt><dd>A scripted session: rules are filed, the agent works, a compaction loses two of them, Blackout puts them back, and a paraphrased rule gets broken and caught.</dd></div>
+          <div><dt>Explore</dt><dd>The city as the ledger says it is now. Click a building to fly to it and open it; the band below lists its files, imports and rules.</dd></div>
+          <div><dt>Map</dt><dd>Every folder on one sheet: streets, quarters, import routes, and a pin for each rule.</dd></div>
+          <div><dt>Graph</dt><dd>Folders, files and rules as nodes, each rule coloured by what the last compaction did to it.</dd></div>
+          <div><dt>History</dt><dd>The map is kept in <code>.blackout/</code> and committed with the repo. Scrub through its versions to watch buildings appear and rules go dark and come back, commit by commit.</dd></div>
+        </dl>
+
+        <h3>Compared with graphify</h3>
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">graphify</th><th scope="col">Blackout</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What it maps</th><td>Code and documents</td><td>Code, plus the rules the agent was given</td></tr>
+            <tr><th scope="row">When it updates</th><td>When files change</td><td>On every Kiro hook</td></tr>
+            <tr><th scope="row">After a compaction</th><td>The agent rereads a report</td><td>Lost rules are found and put back</td></tr>
+            <tr><th scope="row">A broken rule</th><td>Not tracked</td><td>Caught at Agent Stop</td></tr>
+          </tbody>
+        </table>
+
+        <p class="page__foot">Every rooftop structure is a real file, sized by its line count, and every wire a real import route between folders. The session in the Story is scripted. Made for Kiroween 2026.</p>
+      </div>
+    </section>
+
+    <section class="page" id="use" hidden role="tabpanel" aria-labelledby="tab-use">
+      <div class="page__inner">
+        <h2 id="use-title">Run it beside your agent</h2>
+        <p class="read__lede">Install Blackout once, connect it to Kiro (or any MCP client), and let the agent map and audit your repo. Then work as usual: your rules are filed under the folders they govern, every compaction is checked, and whatever the summary lost goes back word for word. This viewer draws what it writes.</p>
+
+        <!-- the install card (features/install.js) mounts in #use-install; these steps stand in until it does -->
+        <div class="use__install" id="use-install">
+          <div class="use__fallback">
+            <h3>Install and connect</h3>
+            <ol class="steps">
+              <li>
+                <p class="steps__what">The CLI and MCP server</p>
+                <div class="steps__how">
+                  <p>Node 20 or later. Install the package, which puts <code>blackout</code> on your PATH, or run it straight from npm with <code>npx</code>.</p>
+                  <pre class="cmd"><code>npm install -g blackout-ledger
+blackout --help</code></pre>
+                </div>
+              </li>
+              <li>
+                <p class="steps__what">Any MCP client</p>
+                <div class="steps__how">
+                  <p>Add a stdio server that runs the package. Its tools describe themselves, and the server tells the agent the workflow.</p>
+                  <pre class="cmd"><code>npx -y blackout-ledger mcp</code></pre>
+                </div>
+              </li>
+              <li>
+                <p class="steps__what">Kiro</p>
+                <div class="steps__how">
+                  <p>The power lives in <code>blackout/kiro-power/</code>. In your project's root, add its MCP server, steering and hooks. <code>cp -n</code> never overwrites an <code>mcp.json</code> you already have: merge its <code>blackout</code> entry instead.</p>
+                  <pre class="cmd"><code>mkdir -p .kiro/settings .kiro/steering .kiro/hooks
+cp -n path/to/blackout/kiro-power/mcp.json .kiro/settings/
+cp path/to/blackout/kiro-power/steering/blackout.md .kiro/steering/
+cp path/to/blackout/kiro-power/hooks/blackout.json .kiro/hooks/</code></pre>
+                  <p class="read__note">The MCP server runs with <code>npx -y blackout-ledger mcp</code>. Powers don't install hooks, so the hook file is copied by hand.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <h3>Every day</h3>
+        <ol class="steps">
+          <li>
+            <p class="steps__what">Map the repo</p>
+            <div class="steps__how">
+              <p>The first time the agent calls <code>city()</code>, Blackout reads the repo and writes <code>.blackout/city.json</code>: one building per folder. You can also run it yourself. It only reads files; it never runs the repo's scripts.</p>
+              <pre class="cmd"><code>blackout analyze .</code></pre>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Audit it</p>
+            <div class="steps__how">
+              <p>Ask the agent to audit the repo. It calls <code>audit_plan</code>, sends one read-only subagent into each folder, and stores what the folder contains and its rules for compaction with <code>record_audit</code>. When a folder's files change, only that folder is audited again.</p>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Work as usual</p>
+            <div class="steps__how">
+              <p>Give rules the way you always do: “no new runtime dependencies”, “only retry idempotent methods”. Each one is filed under the folder it governs, the files the agent reads light up, and after a compaction the summary is checked and anything it lost or blurred is put back, word for word.</p>
+              <p>In Kiro the hooks do this on every prompt, tool call, compaction and stop. In other clients the server's instructions tell the agent when to call it.</p>
+              <p class="read__note">A rule the agent filed for you is a note until you confirm it with <code>blackout confirm R3</code>, or say it again.</p>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Open the viewer</p>
+            <div class="steps__how">
+              <p>Run it from this repo; it opens on <code>http://localhost:5178</code>.</p>
+              <pre class="cmd"><code>cd web
+npm install
+npm run dev</code></pre>
+              <p>To watch a session live, the MCP server has to write where the viewer reads. Give it these three paths in its environment: in Kiro, the server's <code>env</code> in <code>mcp.json</code>; in other clients, the server's environment settings. Explore reads the ledger every 1.5 seconds.</p>
+              <pre class="cmd"><code>BLACKOUT_CITY=&lt;viewer&gt;/web/public/data/city.json
+BLACKOUT_LEDGER=&lt;viewer&gt;/web/public/data/ledger.json
+BLACKOUT_NOTES=&lt;viewer&gt;/web/public/data/notes.json</code></pre>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Get around the city</p>
+            <div class="steps__how">
+              <p>Drag to orbit, right-drag to pan, scroll to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> fly over the streets, <kbd>E</kbd> and <kbd>Q</kbd> rise and sink, <kbd>Shift</kbd> goes faster. <kbd>F</kbd> walks the street in first person, <kbd>/</kbd> finds a folder, <kbd>B</kbd> folds the bar away, and <kbd>Esc</kbd> comes back to the whole city.</p>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Another codebase</p>
+            <div class="steps__how">
+              <p>Give it a folder of its own under <code>web/public/data/</code>, and point the analyzer, the server's three paths and <code>blackout history</code> at it. Then open the viewer at <code>localhost:5178/?data=&lt;name&gt;</code>.</p>
+              <pre class="cmd"><code>blackout analyze path/to/repo --out web/public/data/&lt;name&gt;/city.json</code></pre>
+            </div>
+          </li>
+          <li>
+            <p class="steps__what">Keep its history</p>
+            <div class="steps__how">
+              <p><code>.blackout/</code> is meant to be committed with your repo. <code>blackout snapshot</code> commits that folder and nothing else, as one version of the map; nothing is committed unless you run it. <code>blackout history</code> writes the versions for the History tab.</p>
+              <pre class="cmd"><code>blackout snapshot -m "after the retry work"
+blackout history --out web/public/data/history.json</code></pre>
+            </div>
+          </li>
+        </ol>
+
+        <p class="page__foot">All of this is in <code>README.md</code>, <code>blackout/README.md</code> and <code>blackout/docs/schemas.md</code>.</p>
+      </div>
+    </section>
+
+    <div class="loader" id="loader" aria-hidden="true"><span>Blackout</span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

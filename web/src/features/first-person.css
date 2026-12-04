@@ -1,0 +1,88 @@
+/* features/first-person.js: the Walk chip in the band's actions, the crosshair, the keys line in the folded band */
+
+/* the chip: a band action like the others, its key in a small cut-paper cap */
+.fp-walk svg { width: 13px; height: 13px; }
+.actions > .fp-walk { order: 2; }
+.fp-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  margin: 0 -4px 0 1px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: 500 11px/1 var(--code);
+  color: var(--muted);
+}
+.fp-walk:hover .fp-key { color: var(--cream); border-color: #5a4775; }
+
+/* the crosshair: one small dot of ink-ringed cream; a ring round it when it is on a building to open */
+.fp-cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 0 1.5px rgba(11, 6, 16, 0.85);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+.fp-cross::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(11, 6, 16, 0.55), inset 0 0 0 1px rgba(11, 6, 16, 0.55);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s var(--ease-out), transform 0.2s var(--ease-out);
+}
+body[data-walk="on"] .fp-cross { opacity: 0.95; }
+.fp-cross[data-aim]::after { opacity: 1; transform: none; }
+
+/* the keys, said quietly at the right of the folded band (its strip names the place on the left) */
+.fp-hint { display: none; }
+body[data-walk="on"][data-band="collapsed"]:not([data-tab="story"]) #band > .fp-hint {
+  display: flex !important;
+  position: absolute;
+  top: 50%;
+  right: 56px;
+  transform: translateY(-50%);
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.fp-hint span { display: inline-flex; align-items: center; gap: 5px; }
+.fp-hint kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: 500 10.5px/1 var(--code);
+  color: var(--cream);
+}
+.fp-hint kbd + kbd { margin-left: -2px; }
+@media (max-width: 1100px) {
+  body[data-walk="on"][data-band="collapsed"]:not([data-tab="story"]) #band > .fp-hint { gap: 11px; font-size: 12px; }
+  .fp-hint span:first-child:not(:has(kbd)) { display: none; }
+}
+@media (max-width: 860px) {
+  body[data-walk="on"][data-band="collapsed"]:not([data-tab="story"]) #band > .fp-hint { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-cross, .fp-cross::after { transition: none; }
+}

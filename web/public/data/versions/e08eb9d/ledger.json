@@ -1,0 +1,195 @@
+{
+  "session": "2026-12-04T10:12:00Z",
+  "rules": [
+    {
+      "id": "R1",
+      "folder": "lib",
+      "text": "No new runtime dependencies.",
+      "kind": "user",
+      "state": "broken",
+      "weakKeep": [3],
+      "createdAt": "2026-12-04T10:12:10Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:10Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:52:10Z",
+          "state": "broken",
+          "via": "violation",
+          "note": "p-retry added to dependencies"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R2",
+      "folder": "lib/core",
+      "text": "axios.create() options stay backward compatible.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:18Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:18Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R3",
+      "folder": "lib/core",
+      "text": "Only retry idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:26Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:26Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:41:04Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R4",
+      "folder": "lib/core",
+      "text": "Every failure is an AxiosError with a code.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:34Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:34Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R5",
+      "folder": "lib/adapters",
+      "text": "http, xhr and fetch must retry the same way.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:42Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:42Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:41:04Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R6",
+      "folder": "lib/defaults",
+      "text": "Retries are off by default: retry: 0.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:50Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:50Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    }
+  ],
+  "context": ["lib/adapters/http.js","lib/adapters/fetch.js","lib/adapters/xhr.js","lib/core/dispatchRequest.js","lib/core/Axios.js"],
+  "compactions": [
+    {
+      "at": "2026-12-04T10:41:00Z",
+      "kept": ["R2","R4","R6"],
+      "weak": ["R1"],
+      "lost": ["R3","R5"],
+      "restored": ["R3","R5"],
+      "summaryChars": 139,
+      "details": {
+        "R1": {
+          "overlap": 0.33,
+          "missing": ["(negation)"],
+          "matched": "Keep dependencies minimal."
+        },
+        "R2": {
+          "overlap": 0.5,
+          "missing": [],
+          "matched": "Adding retries with backoff to axios. create() stays compatible."
+        },
+        "R3": {
+          "overlap": 0.13,
+          "missing": ["GET","HEAD","OPTIONS","PUT","DELETE","(only)"],
+          "matched": "Retries default to 0."
+        },
+        "R4": {
+          "overlap": 0.67,
+          "missing": [],
+          "matched": "Failures are AxiosErrors."
+        },
+        "R5": {
+          "overlap": 0.25,
+          "missing": ["http","xhr","fetch"],
+          "matched": "Retries default to 0."
+        },
+        "R6": {
+          "overlap": 0.75,
+          "missing": [],
+          "matched": "Retries default to 0."
+        }
+      }
+    }
+  ],
+  "violations": [
+    {
+      "at": "2026-12-04T10:52:10Z",
+      "rule": "R1",
+      "note": "p-retry added to dependencies"
+    }
+  ],
+  "updatedAt": "2026-12-04T10:52:10Z"
+}

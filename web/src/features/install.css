@@ -1,0 +1,47 @@
+/* features/install.js: the install card on How it works, ruled like the page's hook lists */
+.inst__steps { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.inst__step { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.inst__what { display: flex; align-items: baseline; gap: 10px; }
+.inst__n { font: 400 15px/1 var(--display); color: var(--sky-2); }
+.inst__title { margin: 0; font-weight: 700; }
+.inst__how { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.inst__note { margin: 0; max-width: 60ch; color: var(--muted); font-size: 15px; }
+.inst__note code { color: var(--cream); }
+
+.inst__block { position: relative; min-width: 0; }
+.inst__code {
+  margin: 0;
+  padding: 12px 84px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.inst__code code { font: 400 14px/1.65 var(--code); color: var(--cream); white-space: pre; }
+.inst__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--night-2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+.inst__copy:hover { color: var(--cream); border-color: #5a4775; }
+.inst__copy[data-done] { color: var(--st-restored); border-color: var(--st-restored); }
+
+.inst__hooks { margin: 2px 0 0; display: grid; gap: 8px; }
+.inst__hooks div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+.inst__hooks dt { font-weight: 700; font-size: 15px; }
+.inst__hooks dt code { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--sky-2); }
+.inst__hooks dd { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 900px) {
+  .inst__step { grid-template-columns: 1fr; gap: 8px; }
+}

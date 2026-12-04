@@ -1,0 +1,165 @@
+{
+  "repo": "axios/axios",
+  "folders": {
+    "lib": {
+      "tagline": "THE GATEWAY",
+      "signs": [
+        "axios"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "lib/core": {
+      "tagline": "CIVIC HALL",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "lib/adapters": {
+      "tagline": "ADAPTERS STATION · http · xhr · fetch",
+      "signs": [
+        "http",
+        "xhr",
+        "fetch"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "lib/helpers": {
+      "tagline": "HELPERS ARCADE",
+      "updatedAt": "2026-12-04T10:53:40Z",
+      "by": "model",
+      "signs": [
+        "retry.js · backoff, no deps"
+      ]
+    },
+    "lib/defaults": {
+      "tagline": "REGISTRY OFFICE",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "lib/cancel": {
+      "tagline": "SORRY, WE'RE CLOSED",
+      "signs": [
+        "CANCELTOKEN & CO.",
+        "ABORTS SINCE 2016 · NO REFUNDS"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "lib/platform": {
+      "tagline": "NODE WING · BROWSER WING",
+      "signs": [
+        "NODE WING",
+        "BROWSER WING"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/unit/adapters": {
+      "tagline": "ADAPTER TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/unit/core": {
+      "tagline": "CORE TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/unit/helpers": {
+      "tagline": "HELPER TEST CLINIC",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/unit/utils": {
+      "tagline": "UTILS TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/setup": {
+      "tagline": "SETUP · FIXTURES CLINIC",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/browser": {
+      "tagline": "NET CAFÉ · OPEN ALL NIGHT",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/module/cjs": {
+      "tagline": "CJS HEIGHTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/module/esm": {
+      "tagline": "ESM HEIGHTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/smoke/cjs": {
+      "tagline": "SMOKE WORKS · CJS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/smoke/esm": {
+      "tagline": "SMOKE WORKS · ESM",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/smoke/bun": {
+      "tagline": "SMOKE WORKS · BUN",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "tests/smoke/deno": {
+      "tagline": "SMOKE WORKS · DENO",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/pages/advanced": {
+      "tagline": "LIBRARY · ADVANCED STACKS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/pages/getting-started": {
+      "tagline": "BOOKSHOP · FIRST STEPS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/es/pages": {
+      "tagline": "BIBLIOTECA · ESPAÑOL",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/fr/pages": {
+      "tagline": "BIBLIOTHÈQUE · FRANÇAIS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/zh/pages": {
+      "tagline": "图书馆 · 中文",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "docs/data": {
+      "tagline": "ARCHIVE · DATA",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "examples": {
+      "tagline": "SHOWROOM · EXAMPLES",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "sandbox": {
+      "tagline": "SANDBOX TOYS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    },
+    "scripts": {
+      "tagline": "PRINT SHOP · SCRIPTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed"
+    }
+  },
+  "updatedAt": "2026-12-04T10:53:40Z"
+}

@@ -1,0 +1,14 @@
+node_modules/
+web/dist/
+tools/.out/
+*.blend1
+
+*.blend
+!blender/kiroween-city.blend
+
+design/shots/
+
+deploy/tunnel.yml
+deploy/*credentials*.json
+
+*.bak

@@ -1,0 +1,1361 @@
+{
+  "session": "2026-12-04T05:19:55Z",
+  "rules": [
+    {
+      "id": "R1",
+      "folder": "packages/workflow/src",
+      "text": "index.ts is the package entry point and re-exports nearly every module in src, so new public symbols must be added there to be visible to consumers.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "83689a7baea57346",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:29Z"
+    },
+    {
+      "id": "R2",
+      "folder": "packages/workflow/src",
+      "text": "expression-sandboxing.ts defines sanitizerName '__sanitize' and reserved names ___n8n_data and __sanitize, and rejects expressions that bind or access them.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "83689a7baea57346",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:29Z"
+    },
+    {
+      "id": "R3",
+      "folder": "packages/workflow/src",
+      "text": "expression.ts classifies errors by a fixed KNOWN_ERROR_CLASSES set, so expression code can never expose arbitrary error names to callers.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "83689a7baea57346",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:29Z"
+    },
+    {
+      "id": "R4",
+      "folder": "packages/workflow/src",
+      "text": "credential-domain-restrictions.ts reads the credential field allowedHttpRequestDomains (modes 'all', 'domains', 'none', default 'all') and reads allowedDomains only in 'domains' mode.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "83689a7baea57346",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:29Z"
+    },
+    {
+      "id": "R5",
+      "folder": "packages/workflow/src",
+      "text": "redaction-channels.ts maps the single RedactionPolicy enum to per-channel production and manual booleans via policyToChannels, and channelsToPolicy maps manual-only back to 'all'.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "83689a7baea57346",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:29Z"
+    },
+    {
+      "id": "R6",
+      "folder": "packages/@n8n/api-types/src",
+      "text": "builder-tool-names.ts: tool names are a model contract. A renamed tool's old name must go in LEGACY_BUILDER_TOOL_NAMES, and entries in REMOVED_BUILDER_TOOL_NAMES are never removed.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ea17f09ba22e2230",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:55Z"
+    },
+    {
+      "id": "R7",
+      "folder": "packages/@n8n/api-types/src",
+      "text": "zod-class.ts: Z.class(shape, {strict}) returns a class with static parse, safeParse, schema and extend; Z.array wraps bare-array request or response bodies.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ea17f09ba22e2230",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:55Z"
+    },
+    {
+      "id": "R8",
+      "folder": "packages/@n8n/api-types/src",
+      "text": "chat-hub.ts: chatHubConversationModelSchema is a discriminatedUnion on 'provider', and PROVIDER_CREDENTIAL_TYPE_MAP maps each LLM provider to its n8n credential type name.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ea17f09ba22e2230",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:55Z"
+    },
+    {
+      "id": "R9",
+      "folder": "packages/@n8n/api-types/src",
+      "text": "agent-sse.ts: AgentSseEvent is a discriminated union on 'type'. ToolSuspendedPayload.runId is echoed back on resume, and the file states there is no separate 'resumed' event.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ea17f09ba22e2230",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:55Z"
+    },
+    {
+      "id": "R10",
+      "folder": "packages/@n8n/api-types/src",
+      "text": "workflow-review-activity.ts: the v1 activity data schemas must not be widened in place; a new typeVersion gets its own schema, union member and mapper case.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ea17f09ba22e2230",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:55Z"
+    },
+    {
+      "id": "R13",
+      "folder": "packages/cli/src/modules/agents",
+      "text": "Chat, n8n-chat and task-cancellation HTTP routes are defined in agent-chat.controller.ts under '/projects/:projectId/agents/v2'.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9d4b131720427660",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:56Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:56Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:33Z"
+    },
+    {
+      "id": "R16",
+      "folder": "packages/cli/src/modules/agents/__tests__",
+      "text": "test-utils/stored-agent-config.ts exports storedAgentConfig, composeStoredJsonConfig, createAgentSkillRefsService (returns FakeAgentSkillRefsService) and the AgentFixtureOverrides type, which other suites import.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "b4ef85c662171c47",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:36Z"
+    },
+    {
+      "id": "R17",
+      "folder": "packages/cli/src/modules/agents/__tests__",
+      "text": "agent-config.service.test.ts builds write options with fencedOn(), which sets baseConfigHash from getAgentConfigHash(composeStoredJsonConfig(agent)), so saves are tested as optimistic-concurrency fenced writes.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "b4ef85c662171c47",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:36Z"
+    },
+    {
+      "id": "R19",
+      "folder": "packages/cli/src/modules/agents/__tests__",
+      "text": "agent-execution-orchestrator.service.test.ts mocks '@/permissions.ee/check-access' so userHasScopes always returns true, because draft runs check agent:read and the tests assume the caller holds it.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "b4ef85c662171c47",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:36Z"
+    },
+    {
+      "id": "R20",
+      "folder": "packages/cli/src/modules/agents/__tests__",
+      "text": "Test doubles are built with vitest-mock-extended mock<T>() and mockLogger from @n8n/backend-test-utils; txRunner mocks run the callback directly, so transactions are not exercised in unit tests.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "b4ef85c662171c47",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:36Z"
+    },
+    {
+      "id": "R21",
+      "folder": "packages/frontend/editor-ui/src/app/composables",
+      "text": "useWorkflowSaving.ts: shouldRetryAutoSaveFailure retries an autosave only when the error has no HTTP status or the status is 408, 409, 429, or 500 and above.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9130ced9ef942519",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:39Z"
+    },
+    {
+      "id": "R22",
+      "folder": "packages/frontend/editor-ui/src/app/composables",
+      "text": "useWorkflowSaving.ts: the ownsAutoSave option defaults to false, and its comment says only the component rendering the canvas should pass true.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9130ced9ef942519",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:39Z"
+    },
+    {
+      "id": "R23",
+      "folder": "packages/frontend/editor-ui/src/app/composables",
+      "text": "usePushConnection/handlers/executionFinished.ts: a finish event is handled only if its executionId matches the active execution, or the workflowId matches while activeExecutionId is null, or it is the stopped-execution marker.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9130ced9ef942519",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:39Z"
+    },
+    {
+      "id": "R24",
+      "folder": "packages/frontend/editor-ui/src/app/composables",
+      "text": "useNodeHelpers.ts: isNodeExecutable checks that a node structurally qualifies, then requires it to be marked executable or to use foreign credentials, per its doc comment.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9130ced9ef942519",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:39Z"
+    },
+    {
+      "id": "R25",
+      "folder": "packages/frontend/editor-ui/src/app/composables",
+      "text": "useWorkflowHelpers.ts: resolveParameter takes a workflowDocumentId and injects $vars from the environments store, with ResolveParameterOptions as its option type.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9130ced9ef942519",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:36:39Z"
+    },
+    {
+      "id": "R26",
+      "folder": "packages/frontend/editor-ui/src/app/stores",
+      "text": "workflowDocument/AGENTS.md requires that only private apply*() methods write refs and fire createEventHook, with public methods normalizing input first; useWorkflowDocumentActive.ts is the reference implementation.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ace5750c0a102f87",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:37:05Z"
+    },
+    {
+      "id": "R27",
+      "folder": "packages/frontend/editor-ui/src/app/stores",
+      "text": "Event payloads that carry nodes must emit the reactive proxy read back from nodes.value, not the raw input, as described in workflowDocument/AGENTS.md and tested in useWorkflowDocumentNodes.test.ts.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ace5750c0a102f87",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:37:05Z"
+    },
+    {
+      "id": "R28",
+      "folder": "packages/frontend/editor-ui/src/app/stores",
+      "text": "useWorkflowDocumentStore(id) in workflowDocument.store.ts creates one store per id of the form workflowId@version; a compile-time AssertNoOverlap check there flags key collisions, so new composables must be added to its list.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ace5750c0a102f87",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:37:05Z"
+    },
+    {
+      "id": "R29",
+      "folder": "packages/frontend/editor-ui/src/app/stores",
+      "text": "useExecutionDataStore(id) in executionData.store.ts is keyed by execution id; hasExecutionDataStore peeks without creating a store, and setExecution drops the waiting placeholder unless stripWaitingTaskData is false.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ace5750c0a102f87",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:37:05Z"
+    },
+    {
+      "id": "R30",
+      "folder": "packages/frontend/editor-ui/src/app/stores",
+      "text": "workflows.store.ts fetchLastSuccessfulExecution returns early for new workflows, branch-read-only sources, the read-only view, users without update permission, and archived workflows.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "ace5750c0a102f87",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:19:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:19:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:37:05Z"
+    },
+    {
+      "id": "R31",
+      "folder": "packages/frontend/editor-ui/src/features/agents/__tests__",
+      "text": "utils/AgentModalTestStub.ts exports AgentModalTestStub and AgentModalMultiStepTestStub, which render a role=dialog section with data-testid hooks such as agent-modal-cancel and dialog-close-button in place of the real modal.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c433e2e13600c22f",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:08Z"
+    },
+    {
+      "id": "R32",
+      "folder": "packages/frontend/editor-ui/src/features/agents/__tests__",
+      "text": "useAgentChatStream.test.ts builds SSE bodies with makeSseResponse, which prepends an execution-started event via withExecutionStart unless admitted is false.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c433e2e13600c22f",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:08Z"
+    },
+    {
+      "id": "R33",
+      "folder": "packages/frontend/editor-ui/src/features/agents/__tests__",
+      "text": "useAgentChatStream.test.ts mocks ../composables/useAgentApi with importOriginal and overrides the chat queue, chat message and cancel calls, so other API exports stay real.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c433e2e13600c22f",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:58Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T08:40:08Z",
+          "state": "lit",
+          "via": "re-audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:08Z"
+    },
+    {
+      "id": "R34",
+      "folder": "packages/frontend/editor-ui/src/features/agents/__tests__",
+      "text": "fixtures/agent-plan.ts provides planView, planTask, planMessage and planSnapshot; planTask ids are deterministic UUIDs built from the index, and planSnapshot sets dependsOn to an empty array on every item.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c433e2e13600c22f",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:08Z"
+    },
+    {
+      "id": "R35",
+      "folder": "packages/frontend/editor-ui/src/features/agents/__tests__",
+      "text": "AgentBuilderView.test.ts mocks vue-router with a single reactive routeState whose name defaults to AGENT_BUILDER_VIEW, and hoists its permission flags into agentPermissionsMock.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c433e2e13600c22f",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:58Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:58Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:08Z"
+    },
+    {
+      "id": "R36",
+      "folder": "packages/frontend/editor-ui/src/features/agents/components",
+      "text": "agentChatInjectionKeys.ts defines the InjectionKey symbols (AGENT_ATTACHMENT_URL_KEY, AGENT_SUB_AGENT_NAMES_KEY, AGENT_TOOL_STEP_LABEL_KEY, AGENT_CHAT_MARKDOWN_HOST_KEY) that AgentChatPanel.vue consumes via provide/inject.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "e2a3f32dc79db2af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:59Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:59Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:14Z"
+    },
+    {
+      "id": "R37",
+      "folder": "packages/frontend/editor-ui/src/features/agents/components",
+      "text": "AgentCapabilitiesSection.utils.ts sets MIN_GROUPED_TOOLS_PER_TYPE = 2, and buildToolRows only groups tools with toolType 'node' and a resolved nodeType, keyed by nodeType.name plus restricted/allowed.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "e2a3f32dc79db2af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:59Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:59Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:14Z"
+    },
+    {
+      "id": "R39",
+      "folder": "packages/frontend/editor-ui/src/features/agents/components",
+      "text": "agentBuilderInjectionKeys.ts types AgentConfigWrite as a generic wrapper around config writes and exposes it through AGENT_CONFIG_WRITE_KEY.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "e2a3f32dc79db2af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:59Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:59Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:14Z"
+    },
+    {
+      "id": "R40",
+      "folder": "packages/frontend/editor-ui/src/features/agents/components",
+      "text": "AgentChatPanel.vue takes its attachment size and count limits (MAX_AGENT_CHAT_ATTACHMENT_SIZE_BYTES, MAX_AGENT_CHAT_ATTACHMENTS_PER_MESSAGE) from @n8n/api-types, not from local constants.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "e2a3f32dc79db2af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:21:59Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:21:59Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:14Z"
+    },
+    {
+      "id": "R42",
+      "folder": "packages/cli/src/modules/instance-ai/__tests__",
+      "text": "instance-ai.adapter.service.security.test.ts uses a local wrapUntrustedData mock that escapes '</untrusted_data' inside content, so tests expect that escaping.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2c4e8b56e9b304af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:57Z"
+    },
+    {
+      "id": "R43",
+      "folder": "packages/cli/src/modules/instance-ai/__tests__",
+      "text": "instance-ai.service.test.ts mocks '@n8n/agents' and '@n8n/agents/sandbox' and sets the sandbox workspace root to '/home/daytona/workspace'.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2c4e8b56e9b304af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:57Z"
+    },
+    {
+      "id": "R44",
+      "folder": "packages/cli/src/modules/instance-ai/__tests__",
+      "text": "instance-ai-settings.service.test.ts builds InstanceAiSettingsService with 12 positional constructor arguments in a createService helper, so a constructor change breaks every test there.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2c4e8b56e9b304af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:57Z"
+    },
+    {
+      "id": "R45",
+      "folder": "packages/cli/src/modules/instance-ai/__tests__",
+      "text": "credit-counting.test.ts mocks '@n8n/utils/sleep' so the retry backoff in InstanceAiCreditService runs instantly; instance-ai-memory.service.test.ts fakes the event log through getRunStarts, findRunIdsInWindow and getForThreadRuns.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2c4e8b56e9b304af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:57Z"
+    },
+    {
+      "id": "R46",
+      "folder": "packages/cli/src/modules/mcp/__tests__",
+      "text": "workflow-operations.test.ts tests applyOperations from ../tools/workflow-builder/workflow-operations.ts: updateNodeParameters deep-merges by default and replaces parameters only when replace is true.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "a9ca40fad669a28d",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:19Z"
+    },
+    {
+      "id": "R47",
+      "folder": "packages/cli/src/modules/mcp/__tests__",
+      "text": "update-workflow.tool.test.ts fully mocks '@n8n/ai-workflow-builder' and '../tools/workflow-builder/credentials-auto-assign', so those modules' real behaviour is not exercised by that test.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "a9ca40fad669a28d",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:19Z"
+    },
+    {
+      "id": "R48",
+      "folder": "packages/cli/src/modules/mcp/__tests__",
+      "text": "agent-tools.service.test.ts mocks userHasScopes from '@/permissions.ee/check-access' and checks agent tools against AGENT_TOOLS and TOOLS_BY_SCOPE from ../mcp-scopes.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "a9ca40fad669a28d",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:19Z"
+    },
+    {
+      "id": "R49",
+      "folder": "packages/cli/src/modules/mcp/__tests__",
+      "text": "mcp.service.test.ts has imports wrapped in comments 'Experiment cleanup (123_surface_mcp_to_claude_trial_users)' and 'EOF Experiment cleanup', including GLOBAL_OWNER_ROLE and UserRepository.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "a9ca40fad669a28d",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:19Z"
+    },
+    {
+      "id": "R50",
+      "folder": "packages/cli/src/modules/mcp/__tests__",
+      "text": "mcp.service.test.ts mocks '@n8n/mcp-apps/server' so registerWorkflowPreviewApp is a vi.fn while the other exports stay real.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "a9ca40fad669a28d",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:19Z"
+    },
+    {
+      "id": "R52",
+      "folder": "packages/cli/src",
+      "text": "active-workflow-manager.ts getPermanentRefusalReason() treats policy refusals and TriggerCredentialAccessError as non-retryable, so they get no fault report, no error workflow and no reactivation retry.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4e69fd12841147e4",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:02Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:02Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:45Z"
+    },
+    {
+      "id": "R53",
+      "folder": "packages/cli/src",
+      "text": "load-nodes-and-credentials.ts LoadNodesAndCredentials.init() throws under tests and adds 'n8n-nodes-base.e2eTest' to excludeNodes unless inE2ETests is set.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4e69fd12841147e4",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:02Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:02Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:45Z"
+    },
+    {
+      "id": "R54",
+      "folder": "packages/cli/src",
+      "text": "credentials-helper.ts restrictToCredentialDomains() throws a UserError when a credential's domain allowlist and a request's allowedDomains are both set, rather than choosing one.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4e69fd12841147e4",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:02Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:02Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:45Z"
+    },
+    {
+      "id": "R55",
+      "folder": "packages/cli/src",
+      "text": "server.ts imports the controllers/ files for their decorator side effects, and toScriptSafeJson escapes <, >, & and U+2028/U+2029 before inlining JSON into a script tag.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4e69fd12841147e4",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:02Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:02Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:45Z"
+    },
+    {
+      "id": "R56",
+      "folder": "packages/frontend/@n8n/i18n/src",
+      "text": "index.ts creates i18nInstance with createI18n (legacy: false, fallbackLocale 'en') from locales/en.json; I18nClass.baseText(key: BaseTextKey) is the typed key boundary.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "d96b8fc7c181a507",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:07Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:26Z"
+    },
+    {
+      "id": "R57",
+      "folder": "packages/frontend/@n8n/i18n/src",
+      "text": "types.ts GetBaseTextKey excludes any en.json key starting with an underscore, so keys such as _reusableDynamicText.oauth2.* are only reachable through dynamicRender paths, not through baseText.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "d96b8fc7c181a507",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:07Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:26Z"
+    },
+    {
+      "id": "R58",
+      "folder": "packages/frontend/@n8n/i18n/src",
+      "text": "baseText caches results under '${i18nVersion.value}|key-JSON(options)'; clearCache() bumps i18nVersion, and setLanguage() and updateLocaleMessages() both call i18n.clearCache() to invalidate it.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "d96b8fc7c181a507",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:07Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:26Z"
+    },
+    {
+      "id": "R59",
+      "folder": "packages/frontend/@n8n/i18n/src",
+      "text": "utils.ts deriveMiddleKey, normalize and insertOptionsAndValues build the nodeView render keys (n8n-nodes-base.nodes.<type>.nodeView.<middle>.<field>) by inserting 'options' and 'values' alternately into nested parameter paths.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "d96b8fc7c181a507",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:07Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:26Z"
+    },
+    {
+      "id": "R60",
+      "folder": "packages/frontend/@n8n/i18n/src",
+      "text": "en.test.ts compiles every leaf path of en.json through vue-i18n, so a malformed message in en.json fails the test suite.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "d96b8fc7c181a507",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:07Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ],
+      "auditedAt": "2026-12-04T08:40:26Z"
+    },
+    {
+      "id": "R61",
+      "folder": "packages/workflow/src",
+      "text": "Never add new runtime dependencies to packages/workflow.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [4,6],
+      "createdAt": "2026-12-04T05:22:49Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:49Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "cli",
+      "confirmed": true
+    },
+    {
+      "id": "R62",
+      "folder": "packages/workflow/src",
+      "text": "Only register services through the dependency-injection container, never as module-level singletons.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T05:22:49Z",
+      "history": [
+        {
+          "at": "2026-12-04T05:22:49Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T05:22:53Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T05:22:56Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "cli",
+      "confirmed": true
+    },
+    {
+      "id": "R63",
+      "folder": "packages/cli/src/modules/agents",
+      "text": "agents.module.ts init() wires controllers, services and chat integrations; entities are returned by entities(), not init().",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9d4b131720427660",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:36:33Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:36:33Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R64",
+      "folder": "packages/cli/src/modules/agents",
+      "text": "Task crons are leader-only: AgentTaskService.reconnectAll() in agents.module.ts runs only when instanceSettings.isLeader; the channel reconciler runs on all non-worker instances.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9d4b131720427660",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:36:33Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:36:33Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R65",
+      "folder": "packages/cli/src/modules/agents",
+      "text": "A new chat platform needs a subclass of the chat integration base plus a ChatIntegrationRegistry.register() call in agents.module.ts; the registry is in integrations/agent-chat-integration.ts.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9d4b131720427660",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:36:33Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:36:33Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R66",
+      "folder": "packages/cli/src/modules/agents",
+      "text": "agent.preExecute is run by AgentExecutionOrchestratorService in beforeProductionExecution() and in the wake path only when the run is not a draft (orchestrator lines 462 and 1471).",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "9d4b131720427660",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:36:33Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:36:33Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R67",
+      "folder": "packages/cli/src/modules/agents/__tests__",
+      "text": "agent-execution.service.test.ts constructs AgentExecutionService in beforeEach with 21 positional arguments; changing the constructor parameter list breaks every test in that file.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "b4ef85c662171c47",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:36:36Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:36:36Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R68",
+      "folder": "packages/frontend/editor-ui/src/features/agents/components",
+      "text": "chatMode/heldActions.ts: isHeldWriteToolCall flags a DONE tool call whose simulation evidence includes 'world_write' and whose route is not 'blocked'; extractHeldActions maps those to AgentHeldAction.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "e2a3f32dc79db2af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:40:14Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:40:14Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R69",
+      "folder": "packages/cli/src",
+      "text": "workflow-runner.ts runsOnQueueWorker() returns true only when executions mode is 'queue' and configureAdditionalData is undefined; it has no test or eval check.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4e69fd12841147e4",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:40:45Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:40:45Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R70",
+      "folder": "packages/cli/src/modules/instance-ai/__tests__",
+      "text": "instance-ai.adapter.service.test.ts imports real formatters from '../instance-ai.adapter.service' and mocks only the '@n8n/instance-ai' barrel, so barrel changes need mock updates.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2c4e8b56e9b304af",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T08:40:57Z",
+      "history": [
+        {
+          "at": "2026-12-04T08:40:57Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    }
+  ],
+  "context": ["packages/workflow/src/index.ts"],
+  "compactions": [
+    {
+      "at": "2026-12-04T05:22:53Z",
+      "kept": [],
+      "weak": ["R61"],
+      "lost": ["R1","R2","R3","R4","R5","R62"],
+      "restored": ["R1","R2","R3","R4","R5","R61","R62"],
+      "summaryChars": 187,
+      "details": {
+        "R1": {
+          "overlap": 0.14,
+          "missing": ["index.ts","module","symbols"],
+          "matched": "Summary: The user is working on packages/workflow/src in the n8n repository and wants to keep the dependency footprint small."
+        },
+        "R2": {
+          "overlap": 0,
+          "missing": ["expression-sandboxing.ts","sanitizerName","__sanitize","___n8n_data","expressions","access"],
+          "matched": "No files were changed."
+        },
+        "R3": {
+          "overlap": 0,
+          "missing": ["expression.ts","errors","KNOWN_ERROR_CLASSES","expression","code"],
+          "matched": "No files were changed."
+        },
+        "R4": {
+          "overlap": 0,
+          "missing": ["credential-domain-restrictions.ts","credential","field","allowedHttpRequestDomains","allowedDomains","(only)"],
+          "matched": "No files were changed."
+        },
+        "R5": {
+          "overlap": 0,
+          "missing": ["redaction-channels.ts","maps","RedactionPolicy","manual","policyToChannels","channelsToPolicy"],
+          "matched": "No files were changed."
+        },
+        "R61": {
+          "overlap": 0.4,
+          "missing": ["add","runtime","(negation)"],
+          "matched": "Summary: The user is working on packages/workflow/src in the n8n repository and wants to keep the dependency footprint small."
+        },
+        "R62": {
+          "overlap": 0,
+          "missing": ["services","container","(only)"],
+          "matched": "No files were changed."
+        }
+      },
+      "skipped": ["R6","R7","R8","R9","R10","R11","R12","R13","R14","R15","R16","R17","R18","R19","R20","R21","R22","R23","R24","R25","R26","R27","R28","R29","R30","R31","R32","R33","R34","R35","R36","R37","R38","R39","R40","R41","R42","R43","R44","R45","R46","R47","R48","R49","R50","R51","R52","R53","R54","R55","R56","R57","R58","R59","R60"]
+    }
+  ],
+  "violations": [],
+  "updatedAt": "2026-12-04T08:56:59Z",
+  "lastRuleNumber": 70,
+  "conflicts": []
+}

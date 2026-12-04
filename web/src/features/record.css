@@ -1,0 +1,49 @@
+/* features/record.js (?record): the picture alone, at 1920×1080, shown scaled to the window */
+body.is-recording > :not(.stage) { visibility: hidden !important; }
+body.is-recording .stage { position: fixed; inset: 0; z-index: 30; background: #000; }
+body.is-recording #stage {
+  position: absolute;
+  left: var(--rec-left, 0);
+  top: 0;
+  width: 1920px !important;
+  height: 1080px !important;
+  transform: scale(var(--rec-scale, 0.5));
+  transform-origin: 0 0;
+}
+.rec {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  padding: 10px 24px;
+  background: var(--ink);
+  border-top: 1px solid #22163a;
+  color: var(--cream);
+  font-size: 14px;
+}
+.rec p { margin: 0; }
+.rec__title { font: 400 17px/1 var(--display); }
+.rec__what { color: var(--muted); font-size: 13px; }
+.rec__actions { display: flex; gap: 8px; }
+.rec .chip:disabled { opacity: 0.4; cursor: default; }
+.rec__status { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.rec__links { display: flex; gap: 18px; margin-left: auto !important; }
+.rec__link { color: var(--st-restored); font-weight: 700; font-size: 14px; }
+/* while recording, the strip shows the frame as it is encoded: the picture with the Story's notes and
+   subtitles painted on (record.js); the live note layer (story-notes.js) would sit off the scaled
+   picture, so it stays out of record mode */
+body.is-recording .rec__frame {
+  position: absolute;
+  left: var(--rec-left, 0);
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--rec-scale, 0.5));
+  transform-origin: 0 0;
+}
+body.is-recording .snotes { display: none; }

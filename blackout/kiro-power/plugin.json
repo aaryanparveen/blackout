@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blackout",
+  "version": "0.1.0",
+  "description": "Keeps the rules you give the agent, and an audit of what every folder contains, through context compaction: filed under the folders they govern, checked against each summary, lost rules restored word for word.",
+  "author": {
+    "name": "aaryanparveen",
+    "url": "https://blackout.aaryanparveen.com"
+  },
+  "keywords": [
+    "compaction",
+    "summary",
+    "audit",
+    "rules",
+    "constraints",
+    "remember",
+    "forgot",
+    "ledger",
+    "blackout"
+  ],
+  "homepage": "https://blackout.aaryanparveen.com",
+  "repository": "https://github.com/aaryanparveen/blackout",
+  "license": "MIT"
+}

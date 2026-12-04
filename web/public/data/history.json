@@ -1,0 +1,181 @@
+{
+  "versions": [
+    {
+      "sha": "498cb2e",
+      "date": "2026-12-04T10:10:00Z",
+      "message": "Analyze axios at 6ab4e94: 28 folders, 28 buildings",
+      "changes": {
+        "buildingsAdded": ["lib","lib/core","lib/defaults","lib/adapters","lib/cancel","lib/platform","lib/helpers","tests/unit/adapters","tests/unit/core","tests/unit/helpers","tests/unit/utils","tests/browser","tests/module/cjs","tests/module/esm","tests/smoke/cjs","tests/smoke/esm","tests/smoke/bun","tests/smoke/deno","tests/setup","docs/pages/advanced","docs/pages/getting-started","docs/es/pages","docs/fr/pages","docs/zh/pages","docs/data","examples","sandbox","scripts"],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {},
+        "notesChanged": ["docs/data","docs/es/pages","docs/fr/pages","docs/pages/advanced","docs/pages/getting-started","docs/zh/pages","examples","lib","lib/adapters","lib/cancel","lib/core","lib/defaults","lib/helpers","lib/platform","sandbox","scripts","tests/browser","tests/module/cjs","tests/module/esm","tests/setup","tests/smoke/bun","tests/smoke/cjs","tests/smoke/deno","tests/smoke/esm","tests/unit/adapters","tests/unit/core","tests/unit/helpers","tests/unit/utils"],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": null
+    },
+    {
+      "sha": "1ae8fe4",
+      "date": "2026-12-04T10:12:50Z",
+      "message": "File the session's rules R1-R6",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": ["R1","R2","R3","R4","R5","R6"],
+        "rulesRemoved": [],
+        "ruleStates": {},
+        "notesChanged": [],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": "versions/1ae8fe4/ledger.json"
+    },
+    {
+      "sha": "ad86aa3",
+      "date": "2026-12-04T10:19:05Z",
+      "message": "Kiro reads lib/core and the three adapters",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {},
+        "notesChanged": [],
+        "contextAdded": ["lib/adapters/http.js","lib/adapters/fetch.js","lib/adapters/xhr.js","lib/core/dispatchRequest.js","lib/core/Axios.js"],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": "versions/ad86aa3/ledger.json"
+    },
+    {
+      "sha": "8334559",
+      "date": "2026-12-04T10:41:00Z",
+      "message": "Compaction: the summary lost R3 and R5, kept only a paraphrase of R1",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {
+          "R1": ["lit","weak"],
+          "R3": ["lit","lost"],
+          "R5": ["lit","lost"]
+        },
+        "notesChanged": [],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 1,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": "versions/8334559/ledger.json"
+    },
+    {
+      "sha": "a768e84",
+      "date": "2026-12-04T10:41:04Z",
+      "message": "Restore R3 and R5 word for word",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {
+          "R3": ["lost","restored"],
+          "R5": ["lost","restored"]
+        },
+        "notesChanged": [],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": "versions/a768e84/ledger.json"
+    },
+    {
+      "sha": "e08eb9d",
+      "date": "2026-12-04T10:52:10Z",
+      "message": "R1 broken: p-retry added to dependencies",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {
+          "R1": ["weak","broken"]
+        },
+        "notesChanged": [],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": [
+          {
+            "rule": "R1",
+            "note": "p-retry added to dependencies"
+          }
+        ]
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/498cb2e/notes.json",
+      "ledger": "versions/e08eb9d/ledger.json"
+    },
+    {
+      "sha": "33ccce0",
+      "date": "2026-12-04T10:53:40Z",
+      "message": "Fix: drop p-retry, write lib/helpers/retry.js; R1 restored",
+      "changes": {
+        "buildingsAdded": [],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {
+          "R1": ["broken","restored"]
+        },
+        "notesChanged": ["lib/helpers"],
+        "contextAdded": ["lib/helpers/retry.js"],
+        "contextRemoved": ["lib/adapters/fetch.js","lib/adapters/xhr.js"],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/498cb2e/city.json",
+      "notes": "versions/33ccce0/notes.json",
+      "ledger": "versions/33ccce0/ledger.json"
+    },
+    {
+      "sha": "1ba3235",
+      "date": "2026-12-04T11:05:00Z",
+      "message": "Analyze again: lib/env gets a building of its own",
+      "changes": {
+        "buildingsAdded": ["lib/env"],
+        "buildingsRemoved": [],
+        "rulesAdded": [],
+        "rulesRemoved": [],
+        "ruleStates": {},
+        "notesChanged": ["lib/env"],
+        "contextAdded": [],
+        "contextRemoved": [],
+        "compactions": 0,
+        "violations": []
+      },
+      "city": "versions/1ba3235/city.json",
+      "notes": "versions/1ba3235/notes.json",
+      "ledger": "versions/33ccce0/ledger.json"
+    }
+  ],
+  "uncommitted": false
+}

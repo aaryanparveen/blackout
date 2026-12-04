@@ -1,0 +1,113 @@
+{
+  "folders": {
+    "packages/workflow/src": {
+      "audit": {
+        "contains": "This is the src folder of the n8n-workflow package (packages/workflow, v3.5.0), the shared workflow engine base code for n8n: workflow graph and connections, node parameter and credential helpers, expression evaluation and sandboxing, validation, redaction and OAuth helpers. index.ts re-exports almost everything; the largest modules are interfaces.ts, node-helpers.ts, workflow-data-proxy.ts, expression.ts, workflow.ts and expression-sandboxing.ts.",
+        "details": ["index.ts is the entry point; it re-exports about 100 modules, including ./expression, ./node-helpers, ./workflow and ./redaction-channels.","index.ts also has a declare module 'http' block adding rawBody, contentType and responseUrl to IncomingMessage.","interfaces.ts (about 4,400 lines) holds the shared types, including the WorkflowSettings.RedactionPolicy union ('none', 'all', 'non-manual', 'manual-only').","expression.ts gates error names through KNOWN_ERROR_CLASSES; errorClassOf also returns host_error:*, ExpressionError, UserError or typeof values.","Subfolders include errors/, expressions/, extensions/, native-methods/, node-parameters/, common/ and graph/.","credential-domain-restrictions.ts: DomainRestrictionMode is 'all' | 'domains' | 'none', default 'all'; allowedDomains is read only on the 'domains' branch."],
+        "at": "2026-12-04T08:36:29Z",
+        "hash": "83689a7baea57346",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/@n8n/api-types/src": {
+      "audit": {
+        "contains": "This folder is the TypeScript shared-types package for n8n (packages/@n8n/api-types/src), holding the Zod DTO schemas and TypeScript wire types used by the n8n backend and frontend. index.ts is the barrel export; the main modules are chat-hub.ts, frontend-settings.ts, builder-tool-names.ts, agent-sse.ts, zod-class.ts and workflow-review-activity.ts, with agents/, skills/, knowledge/ and constants/ subfolders.",
+        "details": ["index.ts is the barrel: it re-exports Z and ZodClass from zod-class.ts by name and most modules via export * or export type *.","agent-sse.ts is not re-exported by index.ts directly; ToolSuspendedPayload and AGENT_CHAT_ERROR_CODES reach the barrel through agents/index.ts.","chat-hub.ts: PROVIDER_CREDENTIAL_TYPE_MAP (line 89) maps 15 providers to credential types; chatHubConversationModelSchema is at line 202.","builder-tool-names.ts: WORKFLOW_BUILDER_TOOL_NAMES (line 12), REMOVED_BUILDER_TOOL_NAMES (line 131) and LEGACY_BUILDER_TOOL_NAMES (line 142).","zod-class.ts: Z.class builds a class with static schema, parse, safeParse and extend; Z.array does the same for bare-array bodies.","workflow-review-activity.ts: typeVersion 1 data schemas and the WorkflowReviewActivityEntry union."],
+        "at": "2026-12-04T08:36:55Z",
+        "hash": "ea17f09ba22e2230",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/cli/src/modules/agents": {
+      "audit": {
+        "contains": "This folder is the backend module for n8n's AI agents (packages/cli/src/modules/agents, about 161 files). It covers agent CRUD, chat and task execution, sandboxed runtime, memory, skills, knowledge, publishing and chat-platform integrations. Entry point is agents.module.ts (AgentsModule), which registers the controllers, entities and services on startup. The main logic sits in agent-execution-orchestrator.service.ts, agent-execution.service.ts and agent-runtime-reconstruction.service.ts.",
+        "details": ["agents.module.ts: AgentsModule init() imports and wires controllers and services; entities() returns the TypeORM entity list.","agent-execution-orchestrator.service.ts: AgentExecutionOrchestratorService (line 437) runs production executions; agent.preExecute runs at lines 462 and 1471.","agent-chat.controller.ts: @RestController('/projects/:projectId/agents/v2') with chat, n8n-chat, queue, background-task and task-cancellation routes.","agents.module.ts: ChatIntegrationRegistry.register() is called for Slack, Telegram, Linear, Discord, WhatsApp, Teams, n8n-chat and webhook.","Leader-only task crons: agents.module.ts calls AgentTaskService.reconnectAll() only when isLeader; the durable agent-task handler registers only on 'main'.","Channel reconciler: agents.module.ts calls channelReconciler.init() on every instance except 'worker'; requiresLeader() gates per platform."],
+        "at": "2026-12-04T08:36:33Z",
+        "hash": "9d4b131720427660",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/cli/src/modules/agents/__tests__": {
+      "audit": {
+        "contains": "This folder holds the Vitest unit and integration tests for the agents module in packages/cli/src/modules/agents (156 files, about 72k non-blank lines). The largest suites cover agent-execution-orchestrator, agents-builder-tools, agent-execution, agent-validation, agent-config, and the agent chat controllers. Shared fixtures live in test-utils/ (stored-agent-config.ts and controller-route-metadata.ts).",
+        "details": ["No README or index file; the entry points are the *.test.ts suites, and test-utils/ holds the 2 shared helper files.","agent-execution-orchestrator.service.test.ts (5,346 lines) is the largest suite and mocks '@/permissions.ee/check-access' so userHasScopes is always true.","agent-execution.service.test.ts builds AgentExecutionService in beforeEach with 21 positional arguments, starting with mockLogger().","agent-config.service.test.ts fencedOn() sets baseConfigHash via getAgentConfigHash from ../utils/agent-config-hash, so saves are tested as fenced writes.","test-utils/stored-agent-config.ts builds the in-memory AgentSkillRefsService fake; its refs come from the fixture's schema.skills key.","About 42 suites import from test-utils (agent-config, agents-builder-tools, agent-chat.controller among them)."],
+        "at": "2026-12-04T08:36:36Z",
+        "hash": "b4ef85c662171c47",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/frontend/editor-ui/src/app/composables": {
+      "audit": {
+        "contains": "This folder holds the Vue 3 composables for the n8n workflow editor UI (packages/frontend/editor-ui/src/app/composables), covering canvas operations, workflow saving, running and initialization, node helpers, data schema, curl import, and push-connection event handlers in the usePushConnection/ subfolder. Main files: useCanvasOperations.ts, useWorkflowSaving.ts, useWorkflowHelpers.ts, useNodeHelpers.ts, useRunWorkflow.ts, and useDataSchema.ts, with co-located *.test.ts files.",
+        "details": ["Exported entry hooks: useNodeHelpers() (useNodeHelpers.ts:67), usePageRedirectionHelper(), useInjectWorkflowId(), claimDocumentTitle() (useDocumentTitle.ts:18).","usePushConnection/ holds usePushConnection.ts and handlers/ (one file per push event, e.g. executionFinished.ts, workflowActivated.ts) plus handlers/index.ts.","useWorkflowSaving.ts: autosave watchers are registered only when ownsAutoSave is true; shouldRetryAutoSaveFailure gates retries.","useWorkflowHelpers.ts: resolveParameter(parameter, workflowDocumentId, opts) reads $vars from the environments store and the active node from useNDVStore.","useNodeHelpers.ts: isNodeExecutable skips the Main/tool/trigger check when the node or its type is unresolved.","usePushConnection/handlers/executionFinished.ts: accepts a finish only for this document's run, and calls wallet refresh for runs that used managed credentials."],
+        "at": "2026-12-04T08:36:39Z",
+        "hash": "9130ced9ef942519",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/frontend/editor-ui/src/app/stores": {
+      "audit": {
+        "contains": "The stores folder holds the Pinia state stores for the n8n editor UI: workflows.store.ts, ui.store.ts, nodeTypes.store.ts, executionData.store.ts, workflowExecutionState.store.ts, workflowDocument.store.ts, posthog.store.ts and others. The workflowDocument/ subfolder has 27 composables (for example useWorkflowDocumentNodes.ts and useWorkflowDocumentRenderData.ts) that workflowDocument.store.ts combines into one per-workflow store, with 24 of them having tests alongside.",
+        "details": ["Entry: workflowDocument.store.ts useWorkflowDocumentStore(id) wires 26 composables into one defineStore; ids are workflowId@version.","workflows.store.ts exports useWorkflowsStore; ui.store.ts exports useUIStore; nodeTypes.store.ts exports useNodeTypesStore and NodeTypesStore.","executionData.store.ts: useExecutionDataStore(id) is keyed by execution id; hasExecutionDataStore(id) peeks at pinia.state without creating a store.","executionData.store.ts setExecution drops the waiting task only when waitTill is set and waitReason is not 'suspended'.","workflowExecutionState.store.ts: useWorkflowExecutionStateStore(id) is keyed by WorkflowDocumentId; fetchLastSuccessfulExecution writes to it.","AssertNoOverlap in workflowDocument.store.ts only checks the 10 composables listed in its tuple; a new composable not added there is not checked."],
+        "at": "2026-12-04T08:37:05Z",
+        "hash": "ace5750c0a102f87",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/frontend/editor-ui/src/features/agents/__tests__": {
+      "audit": {
+        "contains": "This folder holds the Vitest and Vue Test Utils unit and component specs (about 228 files, mostly *.test.ts and *.spec.ts) for the agents feature in editor-ui. The largest are AgentBuilderView.test.ts, useAgentChatStream.test.ts and AgentChatPanel.test.ts. Shared helpers live in utils/ (AgentModalTestStub.ts, ActionDropdownTestStub.ts) and fixtures/agent-plan.ts.",
+        "details": ["No index file; entry points are the specs. Largest: AgentBuilderView.test.ts (7528 lines), useAgentChatStream.test.ts (6239).","utils/ActionDropdownTestStub.ts renders each item as a button with data-testid item.testId and emits select with item.id, so tests skip opening the menu.","useAgentChatStream.test.ts pulls shared fixtures from features/ai/shared/agentsChat/__tests__/fixtures, which lives outside this folder.","AgentSkillModal.test.ts mocks ../composables/useAgentApi without importOriginal, so all its exports are stubs.","AgentChatPanel.test.ts mocks the posthog store flag AGENT_SANDBOX_FILES_FLAG and useDeviceSupport; calls enableAutoUnmount(afterEach)."],
+        "at": "2026-12-04T08:40:08Z",
+        "hash": "c433e2e13600c22f",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/frontend/editor-ui/src/features/agents/components": {
+      "audit": {
+        "contains": "Holds the Vue components and helper modules for the n8n editor-ui Agents feature: the chat UI (AgentChatPanel.vue, AgentChatMessageList.vue), configuration sections and modals for tools, skills, guardrails, triggers, channels, evals, memory and budget, plus the chatMode/ and AgentSetupTasks/ subfolders. Shared helpers include agentChatInjectionKeys.ts, agentBuilderInjectionKeys.ts, AgentCapabilitiesSection.utils.ts and agent-hitl.types.ts.",
+        "details": ["AgentChatPanel.vue is the main chat entry: it provides AGENT_ATTACHMENT_URL_KEY (line 401) and imports attachment limits from @n8n/api-types.","agentChatInjectionKeys.ts also defines SESSION_TIMELINE_SHOW_COST_KEY and the AgentChatMarkdownHost interface.","chatMode/heldActions.ts: KNOWN_APP_NODE_TYPES sets the app label (knownApp.name) as well as the icon nodeType.","AgentSetupTasks/ holds agentSetupTasks.registry.ts and useAgentSetupTasks.ts; no index.ts barrel, so imports use file paths.","Other subfolders: skillVersions/, testRun/, timeline-items/, VersionHistory/ and model-selector/."],
+        "at": "2026-12-04T08:40:14Z",
+        "hash": "e2a3f32dc79db2af",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/cli/src/modules/instance-ai/__tests__": {
+      "audit": {
+        "contains": "This folder holds the Vitest unit and integration tests for the instance-ai module of the n8n CLI package (packages/cli/src/modules/instance-ai), 98 files in all. The largest are instance-ai.adapter.service.test.ts, instance-ai.service.test.ts and instance-ai-settings.service.test.ts, and the rest cover the controller, credit counting, memory, cloud browser, sandbox, tracing and conversation history.",
+        "details": ["instance-ai.adapter.service.test.ts (about 9800 lines) mocks the '@n8n/instance-ai' barrel and imports real helpers from ../instance-ai.adapter.service.","instance-ai.adapter.service.security.test.ts defines its own wrapUntrustedData in a '@n8n/instance-ai' mock and escapes '</untrusted_data' (line 17).","instance-ai.service.test.ts mocks '@n8n/agents', '@n8n/agents/sandbox' and '@n8n/instance-ai'; workspace roots are '/home/daytona/workspace'.","instance-ai-settings.service.test.ts builds InstanceAiSettingsService with 12 positional constructor arguments in createService (lines 74-88).","About 17 spec files mock the '@n8n/instance-ai' barrel, so its exports are faked per test instead of loaded.","conversation-history-content.fixtures.ts is shared fixture data, not a spec."],
+        "at": "2026-12-04T08:40:57Z",
+        "hash": "2c4e8b56e9b304af",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/cli/src/modules/mcp/__tests__": {
+      "audit": {
+        "contains": "This folder holds the Vitest unit and integration tests for the MCP (Model Context Protocol) module in packages/cli/src/modules/mcp, covering the MCP tool handlers (workflows, executions, folders, data tables, credentials, user preferences), the MCP service and controllers, scopes, and API keys. The largest files are update-workflow.tool.test.ts, agent-tools.service.test.ts and workflow-operations.test.ts, and a data-table subfolder holds 9 more test files plus test-utils.ts.",
+        "details": ["No README or index file: each *.test.ts imports its subject from the parent mcp module (../tools/..., ../mcp-scopes).","update-workflow.tool.test.ts tests createUpdateWorkflowTool and fully mocks credentials-auto-assign and @n8n/ai-workflow-builder (lines 53, 61).","workflow-operations.test.ts covers applyOperations and related helpers in ../tools/workflow-builder/workflow-operations.ts.","mcp.service.test.ts and mcp-scopes.test.ts spread the real @n8n/mcp-apps/server and stub registerWorkflowPreviewApp.","agent-tools.service.test.ts has a drift guard that tool map keys equal AGENT_TOOLS, and mocks userHasScopes from @/permissions.ee/check-access.","*.integration.test.ts files create users via createUser and import GLOBAL_OWNER_ROLE from @n8n/db, e.g. data-table-validation.integration.test.ts."],
+        "at": "2026-12-04T08:40:19Z",
+        "hash": "a9ca40fad669a28d",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/cli/src": {
+      "audit": {
+        "contains": "packages/cli/src is the source of the n8n CLI package's server and workflow engine. It starts the Express server (server.ts, abstract-server.ts, controller.registry.ts), runs and activates workflows (workflow-runner.ts, active-workflow-manager.ts, active-executions.ts, wait-tracker.ts), and loads nodes and credentials (load-nodes-and-credentials.ts, credentials-helper.ts, node-types.ts). index.ts is only an empty export, so the guessed exports are defined in the individual files.",
+        "details": ["index.ts is only an empty export line, so nothing is re-exported from the folder root.","Classes at node-types.ts:19, load-nodes-and-credentials.ts:57, active-executions.ts:52 and active-workflow-manager.ts:104.","FeatureReturnType is a type in license.ts:31; inE2ETests is a const in constants.ts:15, a top-level file, not a folder.","Subfolders include auth/, binary-data/, chat/, collaboration/, commands/, plus __tests__ dirs; the guessed types/ and constants/ list is incomplete.","workflow-runner.ts:598 calls runsOnQueueWorker() to pick queue or main-process execution; active-workflow-manager.ts:1012 reuses getPermanentRefusalReason()."],
+        "at": "2026-12-04T08:40:45Z",
+        "hash": "4e69fd12841147e4",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/frontend/@n8n/i18n/src": {
+      "audit": {
+        "contains": "This folder is the i18n package source for the n8n frontend (@n8n/i18n). It wraps vue-i18n in a singleton instance (i18nInstance) and an I18nClass that renders base text, node and credential display strings, and timers, with helpers to load languages and merge node and credential translations. Main files: index.ts (the API), utils.ts (key-building helpers), types.ts (BaseTextKey and LocaleMessages types), and locales/en.json (the English message catalogue, about 12.9k lines).",
+        "details": ["index.ts is the entry point: i18nInstance, I18nClass, useI18n, setLanguage, loadLanguage and updateLocaleMessages.","nodeText() and credText() build keys under n8n-nodes-base.nodes and n8n-nodes-base.credentials; dynamicRender() falls back to the supplied text.","index.ts widens i18nInstance to a LooseSchema so vue-i18n does not typecheck about 7.7k keys; baseText(key: BaseTextKey) is the only key check.","utils.test.ts is only a placeholder (expect(true)) so vitest can shard across two files.","en.test.ts makes one test per leaf path via messagePaths(); __tests__/setup.ts loads the @n8n/vitest-config frontend setup."],
+        "at": "2026-12-04T08:40:26Z",
+        "hash": "d96b8fc7c181a507",
+        "by": "audit-subagent"
+      }
+    }
+  },
+  "updatedAt": "2026-12-04T08:40:57Z"
+}

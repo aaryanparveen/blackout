@@ -1,0 +1,154 @@
+/* features/checker.js: the paper notices of the rooms (room-paint.js), on the How it works page.
+   Paper #f3e7d3, ink #0b0610, the folder in teal, stamps in the notice inks. */
+.ck__lede { max-width: 40em; margin: 0 0 22px; }
+.ck__lede code { color: var(--sky-2); }
+.ck__in { display: grid; gap: 8px; }
+.ck__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.ck__label { font-size: 14px; font-weight: 700; color: var(--muted); }
+.ck__reset, .ck__src {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--cream);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #5a4775;
+  text-underline-offset: 0.25em;
+}
+.ck__reset { font-size: 14px; color: var(--muted); }
+.ck__reset:hover, .ck__src:hover { color: var(--cream); text-decoration-color: var(--sky-2); }
+.ck__summary {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 400 14px/1.6 var(--code);
+  tab-size: 2;
+}
+.ck__summary:focus-visible { outline: 2px solid var(--sky-2); outline-offset: 2px; border-color: transparent; }
+.ck__from { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+.ck__from strong { color: var(--cream); font-weight: 700; }
+
+/* the notices: pinned in a row, a little crooked, like the boards in the rooms */
+.ck__notices {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 18px 4px 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 30px 24px;
+}
+.nt { position: relative; min-width: 0; }
+/* the drawing pin, which stays in the wall when the paper falls */
+.nt::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb27a 0 22%, var(--sky) 24%);
+  box-shadow: 0 0 0 2px var(--ink), 2px 3px 0 rgba(11, 6, 16, 0.55);
+}
+.nt--lost::before { background: radial-gradient(circle at 35% 35%, #c9bfd9 0 22%, #8f7fb3 24%); }
+/* the ink outline follows the paper's shape, torn edge included */
+.nt__wrap {
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(4px 5px 0 rgba(11, 6, 16, 0.5));
+  transform: rotate(-1.2deg);
+  transform-origin: 50% 0;
+}
+.nt:nth-child(3n + 2) .nt__wrap { transform: rotate(0.9deg); }
+.nt:nth-child(3n) .nt__wrap { transform: rotate(-0.4deg); }
+.nt__paper {
+  position: relative;
+  min-height: 132px;
+  padding: 14px 16px 18px;
+  color: var(--ink);
+  background-color: #f3e7d3;
+  /* the fold crease, the paper's grain, and a little shade toward the edges */
+  background-image:
+    linear-gradient(178deg, transparent 0 51.5%, rgba(91, 74, 125, 0.16) 51.5% 52.1%, transparent 52.1%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.49 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.14), rgba(143, 127, 179, 0.2));
+}
+.nt__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  /* the header's double rule */
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 3px 0 #f3e7d3, 0 4.5px 0 var(--ink);
+}
+.nt__id { font: 400 22px/1 var(--display); }
+.nt__folder { font: 700 12px/1.2 var(--body); color: #3f8f8f; overflow-wrap: anywhere; text-align: right; }
+.nt__text { margin: 0; font: 700 15.5px/1.4 var(--body); overflow-wrap: anywhere; }
+.nt__gone {
+  text-decoration: line-through;
+  text-decoration-color: #c8231f;
+  text-decoration-thickness: 2px;
+  color: rgba(11, 6, 16, 0.45);
+}
+/* the pumpkin doodle a whole notice carries in its corner */
+.nt__doodle {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  width: 15px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.nt__doodle::before { content: ""; position: absolute; left: 6.5px; top: -3px; width: 2px; height: 4px; background: var(--ink); }
+/* the rubber stamp */
+.nt__stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  padding: 3px 8px 2px;
+  border: 2.5px solid currentColor;
+  border-radius: 6px;
+  font: 400 15px/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  opacity: 0.88;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='90' height='40' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='90' height='40' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.nt--kept .nt__stamp { color: #3f8f8f; }
+.nt--kept .nt__doodle { right: auto; left: 14px; }
+.nt--weak .nt__stamp { color: #b25a14; right: auto; left: 14px; transform: rotate(-6deg); }
+.nt--lost .nt__stamp { color: #c8231f; }
+
+/* weak: torn, the right-hand piece gone with the words it held */
+.nt--weak .nt__paper {
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 94% 38%, 97% 45%, 90% 50%, 93% 58%, 86% 63%, 90% 71%, 82% 76%, 86% 84%, 78% 89%, 81% 100%, 0 100%);
+}
+/* lost: off its pin and down the wall */
+.nt.nt--lost .nt__wrap { transform: translateY(16px) rotate(-5deg); transform-origin: 20% 0; opacity: 0.82; }
+.nt.nt--lost:nth-child(2n) .nt__wrap { transform: translateY(18px) rotate(4deg); transform-origin: 80% 0; }
+
+.nt__why { margin: 12px 2px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.nt--lost .nt__why { margin-top: 26px; }
+.nt__miss { color: var(--st-weak); }
+.nt--lost .nt__miss { color: #ff8a7e; }
+
+.ck__tally { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 26px 0 0; font-size: 15px; }
+.ck__tally .state { font-size: 14px; }
+.ck__then { color: var(--cream); }
+
+@media (max-width: 900px) {
+  .ck__notices { grid-template-columns: 1fr; }
+}

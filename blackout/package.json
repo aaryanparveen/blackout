@@ -1,0 +1,61 @@
+{
+  "name": "blackout-ledger",
+  "version": "0.1.0",
+  "description": "Keeps the rules you give your coding agent through context compaction: a ledger filed by folder, checked against every compaction summary, lost rules restored word for word. MCP server, CLI, hooks and a Kiro power.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "kiro",
+    "kiro-power",
+    "compaction",
+    "context-window",
+    "coding-agent",
+    "rules",
+    "ledger",
+    "codebase-map"
+  ],
+  "homepage": "https://blackout.aaryanparveen.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaryanparveen/blackout.git",
+    "directory": "blackout"
+  },
+  "bugs": {
+    "url": "https://github.com/aaryanparveen/blackout/issues"
+  },
+  "license": "MIT",
+  "author": "aaryanparveen",
+  "type": "module",
+  "bin": {
+    "blackout": "bin/blackout.mjs",
+    "blackout-ledger": "bin/blackout.mjs"
+  },
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "mcp",
+    "kiro-power",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "mcp": "node mcp/server.mjs",
+    "demo:mcp": "node scripts/mcp-demo.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

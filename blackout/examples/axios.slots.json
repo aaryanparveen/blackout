@@ -1,0 +1,10 @@
+{
+  "lib": "building 1",
+  "lib/core": "building 2",
+  "lib/defaults": "building 3",
+  "lib/adapters": "building 4",
+  "lib/cancel": "building 5",
+  "lib/platform": "building 6",
+  "lib/helpers": "building 7",
+  "lib/env": "building 8"
+}

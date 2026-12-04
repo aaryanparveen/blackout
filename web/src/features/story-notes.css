@@ -1,0 +1,81 @@
+/* features/story-notes.js: the Story's paper notes, pinned to a corner of the picture */
+.snotes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.snote {
+  --rot: -1deg;
+  position: absolute;
+  width: clamp(210px, 18.5vw, 300px);
+  padding: 9px 14px 12px;
+  color: #0b0610;
+  /* the rule notices' paper: cream, a little speckle, darker toward the edges, an ink outline */
+  background-color: #f3e7d3;
+  background-image:
+    var(--snote-grain, none),
+    radial-gradient(120% 140% at 50% 45%, rgba(255, 255, 255, 0.14) 30%, rgba(185, 140, 160, 0.22) 100%);
+  border: 2px solid #0b0610;
+  border-radius: 2px;
+  box-shadow: 0 3px 0 rgba(11, 6, 16, 0.55), 0 10px 26px rgba(11, 6, 16, 0.4);
+  transform: rotate(var(--rot));
+  transform-origin: 50% 0;
+  opacity: 1;
+  transition: opacity 0.32s ease, transform 0.42s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.snote[data-state="in"] { opacity: 0; transform: translateY(-10px) rotate(calc(var(--rot) * 3)); }
+.snote[data-state="out"] { opacity: 0; transform: translateY(4px) rotate(var(--rot)); transition-duration: 0.26s, 0.26s; }
+
+/* two drawing pins, as on the notices in the rooms */
+.snote::before,
+.snote::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d8261c;
+  border: 1.5px solid #0b0610;
+  box-shadow: inset -1.5px -1.5px 0 rgba(11, 6, 16, 0.28);
+}
+.snote::before { left: 6px; }
+.snote::after { right: 6px; }
+
+.snote__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 8px 0;
+  padding-bottom: 5px;
+  /* the double rule under a notice's id */
+  border-bottom: 2.5px solid #0b0610;
+  box-shadow: 0 2.5px 0 #f3e7d3, 0 3.8px 0 #0b0610;
+}
+.snote__id { font: 400 clamp(13px, 1.02vw, 16px)/1.1 var(--display); letter-spacing: 0.02em; }
+.snote__label { font: 700 clamp(10.5px, 0.78vw, 12.5px)/1.1 var(--body); color: #2f7a7a; white-space: nowrap; }
+.snote__text {
+  margin: 9px 0 0;
+  font: 700 clamp(12.5px, 0.98vw, 15.5px)/1.42 var(--body);
+  text-wrap: pretty;
+}
+
+.snote--tl { left: 1.8%; top: 5%; --rot: -1.1deg; }
+.snote--tr { right: 1.8%; top: 5%; --rot: 0.9deg; }
+.snote--bl { left: 1.8%; bottom: 6%; --rot: 0.8deg; }
+.snote--br { right: 1.8%; bottom: 6%; --rot: -0.9deg; }
+.snote--ml { left: 1.8%; top: 38%; --rot: -0.7deg; }
+.snote--mr { right: 1.8%; top: 38%; --rot: 0.7deg; }
+
+@media (max-width: 760px) {
+  .snote { width: min(50vw, 230px); padding: 6px 10px 8px; }
+  .snote::before, .snote::after { top: 4px; width: 7px; height: 7px; }
+  .snote__id { font-size: 12px; }
+  .snote__text { margin-top: 6px; font-size: 11.5px; line-height: 1.36; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snote, .snote[data-state] { transition: opacity 0.2s linear; transform: rotate(var(--rot)); }
+}

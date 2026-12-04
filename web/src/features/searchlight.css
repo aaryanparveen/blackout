@@ -1,0 +1,63 @@
+/* features/searchlight.js: the search card, a hand-cut paper tag pinned in the sky's corner */
+.sl {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 3;
+  width: min(320px, calc(100% - 32px));
+  padding: 7px 10px 6px 34px;
+  background: var(--paper, #f1e5cd);
+  color: var(--paper-ink, #1a1020);
+  border: 2.5px solid var(--ink, #0b0610);
+  border-radius: 4px 9px 5px 8px / 8px 4px 9px 5px;
+  box-shadow: 3px 4px 0 var(--ink, #0b0610);
+  transform: rotate(-1.2deg);
+  transform-origin: 0 0;
+  animation: sl-pin 0.26s var(--ease-out, ease-out);
+}
+/* pinned up: it drops in from a little higher and settles crooked */
+@keyframes sl-pin {
+  from { opacity: 0; transform: rotate(-4deg) translateY(-10px); }
+  to { opacity: 1; transform: rotate(-1.2deg); }
+}
+/* the lamp: a wedge of light, the same orange as the signs */
+.sl::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  width: 16px;
+  height: 14px;
+  background: var(--sky, #ff6a1c);
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%);
+  outline: none;
+}
+.sl__input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 2px 0 1px;
+  border: 0;
+  border-bottom: 2px dashed rgba(11, 6, 16, 0.35);
+  background: transparent;
+  color: inherit;
+  font: 400 17px/1.2 var(--display, sans-serif);
+  letter-spacing: 0.01em;
+  outline: none;
+}
+.sl__input::placeholder { color: rgba(26, 16, 32, 0.45); }
+.sl__input::-webkit-search-cancel-button { display: none; }
+.sl__hit {
+  min-height: 1.35em;
+  margin: 4px 0 0;
+  font: 700 12.5px/1.35 var(--body, sans-serif);
+  color: rgba(26, 16, 32, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sl__hit code { font: 400 12px var(--code, monospace); color: #9b1d3f; }
+.sl__hit kbd { font: 700 11px var(--body, sans-serif); padding: 0 4px; border: 1.5px solid rgba(11, 6, 16, 0.5); border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .sl { animation: none; }
+}

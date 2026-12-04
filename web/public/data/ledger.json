@@ -1,0 +1,465 @@
+{
+  "session": "2026-12-04T10:12:00Z",
+  "rules": [
+    {
+      "id": "R1",
+      "folder": "lib",
+      "text": "No new runtime dependencies.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [
+        3
+      ],
+      "createdAt": "2026-12-04T10:12:10Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:10Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:52:10Z",
+          "state": "broken",
+          "via": "violation",
+          "note": "p-retry added to dependencies"
+        },
+        {
+          "at": "2026-12-04T10:53:40Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R2",
+      "folder": "lib/core",
+      "text": "axios.create() options stay backward compatible.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:18Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:18Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R3",
+      "folder": "lib/core",
+      "text": "Only retry idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:26Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:26Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:41:04Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R4",
+      "folder": "lib/core",
+      "text": "Every failure is an AxiosError with a code.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:34Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:34Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R5",
+      "folder": "lib/adapters",
+      "text": "http, xhr and fetch must retry the same way.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:42Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:42Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T10:41:00Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T10:41:04Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R6",
+      "folder": "lib/defaults",
+      "text": "Retries are off by default: retry: 0.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:12:50Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:12:50Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R7",
+      "folder": "lib/helpers",
+      "text": "Helpers stay generic: nothing in here may know about axios itself.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:14:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:14:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R8",
+      "folder": "lib/cancel",
+      "text": "Keep CancelToken working for old code; new code cancels with AbortController.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:15:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:15:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R9",
+      "folder": "lib/platform",
+      "text": "Browser code never imports Node built-ins directly; it asks platform what exists.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:16:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:16:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R10",
+      "folder": "lib/env",
+      "text": "Never edit data.js by hand; the release script writes the version.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:17:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:17:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R11",
+      "folder": "lib/adapters",
+      "text": "A new adapter settles its promise through settle(), like the others.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:18:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:18:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R12",
+      "folder": "tests/unit/adapters",
+      "text": "Every adapter change comes with a test against the local test server.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:19:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:19:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R13",
+      "folder": "tests/smoke/esm",
+      "text": "The ESM build must import cleanly with no bundler.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:20:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:20:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R14",
+      "folder": "docs/pages/advanced",
+      "text": "Every new config option gets a line in Request config.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:21:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:21:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R15",
+      "folder": "examples",
+      "text": "Examples import the published package, never lib/ directly.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:22:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:22:00Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "demo",
+      "confirmed": true
+    },
+    {
+      "id": "R16",
+      "folder": "lib/core",
+      "text": "dispatchRequest checks for cancellation before the adapter runs, and again when the response comes back.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:05:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:05:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "folder": "lib/helpers",
+      "text": "combineURLs joins a base URL and a relative URL with exactly one slash between them.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:06:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:06:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "folder": "lib/defaults",
+      "text": "transitional.silentJSONParsing and forcedJSONParsing default to true; changing them breaks old callers.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:07:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:07:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "folder": "lib",
+      "text": "axios.js builds the default instance with createInstance(defaults) and re-exports the error and cancel classes.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T10:08:00Z",
+      "history": [
+        {
+          "at": "2026-12-04T10:08:00Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    }
+  ],
+  "context": [
+    "lib/core/dispatchRequest.js",
+    "lib/core/Axios.js",
+    "lib/adapters/http.js"
+  ],
+  "compactions": [
+    {
+      "at": "2026-12-04T10:41:00Z",
+      "kept": [
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "weak": [
+        "R1"
+      ],
+      "lost": [
+        "R3",
+        "R5"
+      ],
+      "restored": [
+        "R3",
+        "R5"
+      ],
+      "summaryChars": 139,
+      "details": {
+        "R1": {
+          "overlap": 0.33,
+          "missing": [
+            "(negation)"
+          ],
+          "matched": "Keep dependencies minimal."
+        },
+        "R2": {
+          "overlap": 0.5,
+          "missing": [],
+          "matched": "Adding retries with backoff to axios. create() stays compatible."
+        },
+        "R3": {
+          "overlap": 0.13,
+          "missing": [
+            "GET",
+            "HEAD",
+            "OPTIONS",
+            "PUT",
+            "DELETE",
+            "(only)"
+          ],
+          "matched": "Retries default to 0."
+        },
+        "R4": {
+          "overlap": 0.67,
+          "missing": [],
+          "matched": "Failures are AxiosErrors."
+        },
+        "R5": {
+          "overlap": 0.25,
+          "missing": [
+            "http",
+            "xhr",
+            "fetch"
+          ],
+          "matched": "Retries default to 0."
+        },
+        "R6": {
+          "overlap": 0.75,
+          "missing": [],
+          "matched": "Retries default to 0."
+        }
+      }
+    }
+  ],
+  "violations": [
+    {
+      "at": "2026-12-04T10:52:10Z",
+      "rule": "R1",
+      "note": "p-retry added to dependencies"
+    }
+  ],
+  "updatedAt": "2026-12-04T10:53:40Z"
+}

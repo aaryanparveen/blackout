@@ -1,0 +1,8 @@
+[
+  "lib", "lib/core", "lib/defaults", "lib/adapters", "lib/cancel", "lib/platform", "lib/helpers", "lib/env",
+  "tests/unit/adapters", "tests/unit/core", "tests/unit/helpers", "tests/unit/utils",
+  "tests/browser", "tests/module/cjs", "tests/module/esm",
+  "tests/smoke/cjs", "tests/smoke/esm", "tests/smoke/bun", "tests/smoke/deno", "tests/setup",
+  "docs/pages/advanced", "docs/pages/getting-started", "docs/es/pages", "docs/fr/pages", "docs/zh/pages", "docs/data",
+  "examples", "sandbox", "scripts"
+]

@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "blackout": {
+      "command": "node",
+      "args": [
+        "blackout/bin/blackout.mjs",
+        "mcp"
+      ],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "remember",
+        "touch_files",
+        "check_compaction",
+        "restore",
+        "ledger",
+        "city",
+        "forecast",
+        "folder_info",
+        "audit_plan",
+        "record_audit",
+        "receipt",
+        "conflicts",
+        "provenance",
+        "fold_candidates"
+      ]
+    }
+  }
+}

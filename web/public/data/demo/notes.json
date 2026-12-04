@@ -1,0 +1,233 @@
+{
+  "repo": "axios/axios",
+  "folders": {
+    "lib": {
+      "tagline": "THE GATEWAY",
+      "signs": [
+        "axios"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The library's front door. axios.js builds the instance you import, and utils.js holds the type checks and object helpers every other folder uses.",
+      "details": [
+        "axios.js builds the default instance with createInstance(defaults) and attaches create(), all(), spread(), isCancel and the error classes.",
+        "utils.js holds the type checks (isArray, isFormData, isStream and the rest), merge, forEach and extend that every other folder imports."
+      ]
+    },
+    "lib/core": {
+      "tagline": "CIVIC HALL",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The request pipeline. Axios.js holds an instance and its interceptors, dispatchRequest.js sends each request through an adapter, and AxiosError.js is what every failure becomes.",
+      "details": [
+        "Axios.js: the Axios class, its request() method, and the request and response interceptor chains.",
+        "dispatchRequest.js transforms the request data, hands it to an adapter and transforms the response.",
+        "AxiosError.js: every failure becomes one, with a code such as ERR_NETWORK or ECONNABORTED.",
+        "mergeConfig.js decides, key by key, how the defaults and a request's own config combine.",
+        "InterceptorManager.js keeps the use() and eject() list for each chain."
+      ]
+    },
+    "lib/adapters": {
+      "tagline": "ADAPTERS STATION · http · xhr · fetch",
+      "signs": [
+        "http",
+        "xhr",
+        "fetch"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "How a request actually leaves the machine: http.js in Node, xhr.js and fetch.js in the browser. adapters.js picks one.",
+      "details": [
+        "adapters.js picks the first adapter this platform supports, in the order the config gives.",
+        "http.js sends requests in Node: redirects, proxies, compression, streams and upload progress.",
+        "xhr.js uses XMLHttpRequest in the browser; fetch.js uses the Fetch API."
+      ]
+    },
+    "lib/helpers": {
+      "tagline": "HELPERS ARCADE",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Small general-purpose tools: building URLs, parsing headers, turning objects into form data, reading cookies, joining paths.",
+      "details": [
+        "buildURL.js serialises params onto the URL; combineURLs.js joins a base URL and a path.",
+        "toFormData.js and formDataToJSON.js convert between plain objects and FormData.",
+        "isURLSameOrigin.js and cookies.js decide when the XSRF token is sent."
+      ]
+    },
+    "lib/defaults": {
+      "tagline": "REGISTRY OFFICE",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The settings every request starts from: default headers, the timeout, and how request and response bodies are transformed.",
+      "details": [
+        "index.js: the default adapter order, the request and response transforms, the timeout and the default headers.",
+        "transitional.js: the switches kept for backward compatibility."
+      ]
+    },
+    "lib/cancel": {
+      "tagline": "SORRY, WE'RE CLOSED",
+      "signs": [
+        "CANCELTOKEN & CO.",
+        "ABORTS SINCE 2016 · NO REFUNDS"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Stopping a request mid-flight: CancelToken, CanceledError and isCancel.",
+      "details": [
+        "CancelToken.js: the older way to cancel, a token carrying a promise.",
+        "CanceledError.js is what a cancelled request rejects with; isCancel.js tells it apart from other errors."
+      ]
+    },
+    "lib/platform": {
+      "tagline": "NODE WING · BROWSER WING",
+      "signs": [
+        "NODE WING",
+        "BROWSER WING"
+      ],
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "What axios knows about where it runs: Node or a browser, and which built-ins such as FormData, Blob and URLSearchParams exist there.",
+      "details": [
+        "index.js merges the shared checks with the Node or the browser build.",
+        "node/ and browser/ say which classes exist on each: URLSearchParams, FormData, Blob."
+      ]
+    },
+    "lib/env": {
+      "tagline": "KIOSK",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The version number, written in at each release, and a FormData stand-in for Node.",
+      "details": [
+        "data.js holds VERSION, written by the release script.",
+        "classes/FormData.js brings in the form-data package for Node."
+      ]
+    },
+    "tests/unit/adapters": {
+      "tagline": "ADAPTER TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Unit tests for the three adapters, mostly run against a local test server."
+    },
+    "tests/unit/core": {
+      "tagline": "CORE TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Unit tests for the request pipeline: dispatching, merging config, AxiosError."
+    },
+    "tests/unit/helpers": {
+      "tagline": "HELPER TEST CLINIC",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Unit tests for the helpers, from building URLs to deciding when to skip a proxy."
+    },
+    "tests/unit/utils": {
+      "tagline": "UTILS TEST LAB",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Unit tests for utils.js: the type checks, merge and forEach."
+    },
+    "tests/setup": {
+      "tagline": "SETUP · FIXTURES CLINIC",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Shared test fixtures: a local server, echo handlers and helpers for running code in a child process."
+    },
+    "tests/browser": {
+      "tagline": "NET CAFÉ · OPEN ALL NIGHT",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Tests that run in a real browser: requests, interceptors, upload and download progress."
+    },
+    "tests/module/cjs": {
+      "tagline": "CJS HEIGHTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Checks that the published package loads and type-checks as a CommonJS module."
+    },
+    "tests/module/esm": {
+      "tagline": "ESM HEIGHTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Checks that the published package loads and type-checks as an ES module."
+    },
+    "tests/smoke/cjs": {
+      "tagline": "SMOKE WORKS · CJS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Quick end-to-end checks that the built package works when required from CommonJS."
+    },
+    "tests/smoke/esm": {
+      "tagline": "SMOKE WORKS · ESM",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Quick end-to-end checks that the built package works when imported as an ES module."
+    },
+    "tests/smoke/bun": {
+      "tagline": "SMOKE WORKS · BUN",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Quick end-to-end checks that the built package works in Bun."
+    },
+    "tests/smoke/deno": {
+      "tagline": "SMOKE WORKS · DENO",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Quick end-to-end checks that the built package works in Deno."
+    },
+    "docs/pages/advanced": {
+      "tagline": "LIBRARY · ADVANCED STACKS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The docs site's advanced pages: request config, the API reference, interceptors."
+    },
+    "docs/pages/getting-started": {
+      "tagline": "BOOKSHOP · FIRST STEPS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The docs site's first steps: installing axios and the first examples."
+    },
+    "docs/es/pages": {
+      "tagline": "BIBLIOTECA · ESPAÑOL",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The docs site, in Spanish."
+    },
+    "docs/fr/pages": {
+      "tagline": "BIBLIOTHÈQUE · FRANÇAIS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The docs site, in French."
+    },
+    "docs/zh/pages": {
+      "tagline": "图书馆 · 中文",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The docs site, in Chinese."
+    },
+    "docs/data": {
+      "tagline": "ARCHIVE · DATA",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "The sponsor and partner lists shown on the docs site."
+    },
+    "examples": {
+      "tagline": "SHOWROOM · EXAMPLES",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Runnable examples: small pages and servers that use axios."
+    },
+    "sandbox": {
+      "tagline": "SANDBOX TOYS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "A tiny client and server for trying axios by hand."
+    },
+    "scripts": {
+      "tagline": "PRINT SHOP · SCRIPTS",
+      "updatedAt": "2026-12-04T10:00:00Z",
+      "by": "seed",
+      "summary": "Maintenance scripts: a build check and a benchmark for merging config."
+    }
+  },
+  "updatedAt": "2026-12-04T10:00:00Z"
+}

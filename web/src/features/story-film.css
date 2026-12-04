@@ -1,0 +1,297 @@
+/* features/story-film.js: the Story as a letterboxed western, told in the picture */
+
+/* the picture takes the whole window: no top bar, no band (main.js's ResizeObserver refits it) */
+body.is-film { grid-template-rows: 0 minmax(0, 1fr) 0 !important; }
+body.is-film > .top,
+body.is-film > .band { visibility: hidden; overflow: hidden; border: 0; }
+/* an old western, the whole film long: warm sepia, a little faded, a little contrasty */
+body.is-film #stage { filter: sepia(0.58) saturate(0.86) contrast(1.15) brightness(0.92) hue-rotate(-6deg); }
+/* the paper notes belong to the old Story; the film tells it in its own voice */
+body.is-film .snotes { display: none; }
+
+.film {
+  --bar: 12.5%;
+  --serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --cream: #f7ead0;
+  --gold: #f0c46b;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+.film[data-on="true"] { pointer-events: auto; cursor: pointer; }
+.film > * { opacity: 0; }
+.film[data-on="true"] > * { opacity: 1; }
+.film > .film__black { opacity: 0; }
+
+/* ── the grade: dimmed a touch, a dark vignette, a flicker; grain; now and then a scratch ── */
+.film__grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(78% 72% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(24, 12, 2, 0.6) 100%),
+    rgba(10, 5, 2, 0.1);
+  transition: opacity 1.2s ease;
+}
+.film[data-on="true"] .film__grade { animation: film-flicker 3.1s steps(1) infinite; }
+/* behind a line in the middle of the picture: a little more shade there */
+.film[data-prologue="true"] .film__grade,
+.film[data-card="true"] .film__grade {
+  background:
+    radial-gradient(60% 46% at 50% 50%, rgba(10, 5, 2, 0.34), rgba(10, 5, 2, 0) 100%),
+    radial-gradient(78% 72% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(24, 12, 2, 0.6) 100%),
+    rgba(10, 5, 2, 0.14);
+}
+/* the grain: a canvas of fresh noise every frame (story-film.js), scaled up two to one, overlaid */
+.film__grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: overlay;
+  transition: opacity 1.2s ease;
+}
+.film[data-on="true"] .film__grain { opacity: 0.32; }
+.film__scratch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 31%;
+  width: 1.5px;
+  background: rgba(255, 240, 210, 0.32);
+}
+.film[data-on="true"] .film__scratch { opacity: 0; animation: film-scratch 5.3s steps(1) infinite; }
+@keyframes film-flicker {
+  0%, 100% { opacity: 1; }
+  12% { opacity: 0.88; }
+  13% { opacity: 1; }
+  47% { opacity: 0.94; }
+  48% { opacity: 1; }
+  81% { opacity: 0.86; }
+  82% { opacity: 1; }
+}
+@keyframes film-scratch {
+  0%, 100% { opacity: 0; }
+  20% { opacity: 1; left: 31%; }
+  23% { opacity: 0; }
+  58% { opacity: 0.8; left: 72%; }
+  60% { opacity: 0; }
+  86% { opacity: 0.6; left: 12%; }
+  87% { opacity: 0; }
+}
+
+/* ── the heavy letterbox ── */
+.film__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bar);
+  background: #000;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 2.6%;
+  cursor: default;
+  transition: transform 0.9s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 0.4s ease;
+}
+.film__bar--top { top: 0; transform: translateY(-101%); }
+.film__bar--bottom { bottom: 0; transform: translateY(101%); flex-direction: column; justify-content: center; gap: 0; padding-bottom: 26px; }
+.film[data-on="true"] .film__bar { transform: none; }
+.film__fill { flex: 1; }
+
+.film__chapter {
+  font: italic 500 clamp(13px, 1.05vw, 16px)/1 var(--serif);
+  color: rgba(247, 234, 208, 0.62);
+  letter-spacing: 0.01em;
+}
+.film__mem {
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 234, 208, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtitles: who speaks, small and coloured; what they say, in the film's serif */
+.film__sub {
+  margin: 0;
+  max-width: min(86%, 980px);
+  text-align: center;
+  color: var(--cream);
+  font: 400 clamp(16px, 1.45vw, 23px)/1.36 var(--serif);
+  font-variation-settings: "opsz" 24;
+  text-wrap: balance;
+}
+.film__sub.is-in { animation: film-sub 0.5s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+@keyframes film-sub { from { opacity: 0; transform: translateY(6px); } }
+.film__who {
+  display: block;
+  margin-bottom: 5px;
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 234, 208, 0.62);
+}
+.film__who code {
+  margin-left: 8px;
+  font: 400 11px/1 var(--mono, "IBM Plex Mono", monospace);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(247, 234, 208, 0.45);
+}
+.film__sub[data-who="kiro"] .film__who { color: #c7a6ff; }
+.film__sub[data-who="blackout"] .film__who { color: #ff9a4d; }
+.film__sub[data-who="summary"] .film__who { color: #8fd6c8; }
+.film__line { display: block; }
+
+/* the controls: one quiet row along the bottom edge */
+.film__controls {
+  position: absolute;
+  left: 2.6%;
+  right: 2.6%;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.film__btn,
+.film__hint {
+  font: 500 12px/1 var(--body);
+  letter-spacing: 0.02em;
+  color: rgba(247, 234, 208, 0.42);
+}
+.film__btn {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.film__btn:hover,
+.film__btn:focus-visible { color: var(--cream); outline: none; }
+.film__skip { color: rgba(247, 234, 208, 0.75); border-bottom: 1px solid rgba(247, 234, 208, 0.3); }
+.film__hint,
+.film__skip { display: none; }
+.film[data-prologue="true"] .film__hint,
+.film[data-prologue="true"] .film__skip { display: inline; }
+.film[data-prologue="true"] .film__leave { display: none; }
+.film__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(247, 234, 208, 0.07);
+}
+.film__progress i {
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 196, 107, 0.55);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ── the lines in the middle of the picture ── */
+.film__cards {
+  position: absolute;
+  inset: var(--bar) 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+/* in the prologue the lines sit a little high, leaving the street below to the ghosts */
+.film[data-prologue="true"] .film__cards { inset: var(--bar) 0 calc(var(--bar) + 16%) 0; }
+.fcard {
+  grid-area: 1 / 1;
+  max-width: min(82%, 1080px);
+  padding: clamp(22px, 3vw, 48px) clamp(36px, 5vw, 90px);
+  text-align: center;
+  color: var(--cream);
+  /* a soft shade behind the words, so they hold over a bright clock face or sky */
+  background: radial-gradient(closest-side, rgba(10, 5, 2, 0.58), rgba(10, 5, 2, 0.32) 62%, rgba(10, 5, 2, 0) 100%);
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), filter 0.7s ease;
+}
+.fcard[data-state="in"] { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+.fcard[data-state="out"] { opacity: 0; transform: translateY(-8px); filter: blur(4px); transition-duration: 0.5s, 0.5s, 0.5s; }
+.fcard__big {
+  margin: 0;
+  font: 620 clamp(32px, 4.1vw, 70px)/1.04 var(--serif);
+  font-variation-settings: "opsz" 144, "SOFT" 70, "WONK" 0;
+  letter-spacing: -0.012em;
+  text-shadow: 0 2px 0 rgba(11, 6, 16, 0.85), 0 0 30px rgba(10, 5, 2, 0.8);
+  text-wrap: balance;
+}
+.fcard__small {
+  margin: clamp(12px, 1.4vw, 22px) auto 0;
+  max-width: 46ch;
+  font: 400 clamp(16px, 1.45vw, 24px)/1.48 var(--serif);
+  font-variation-settings: "opsz" 24, "SOFT" 30;
+  color: rgba(247, 234, 208, 0.93);
+  text-shadow: 0 1px 0 rgba(11, 6, 16, 0.9), 0 0 18px rgba(10, 5, 2, 0.9);
+  text-wrap: pretty;
+}
+
+/* ── the narration: in the corner of the picture the shot leaves free ── */
+.film__notes { position: absolute; inset: var(--bar) 0; pointer-events: none; }
+.fnote {
+  position: absolute;
+  width: clamp(250px, 27vw, 440px);
+  padding: 14px 18px 16px;
+  color: var(--cream);
+  background: radial-gradient(120% 120% at 30% 40%, rgba(10, 5, 2, 0.62), rgba(10, 5, 2, 0.3) 60%, rgba(10, 5, 2, 0) 100%);
+  transition: opacity 0.6s ease, transform 0.8s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.fnote[data-state="in"] { opacity: 0; transform: translateY(10px); }
+.fnote[data-state="out"] { opacity: 0; transition-duration: 0.4s, 0.4s; }
+.fnote__head { margin: 0 0 6px; display: flex; align-items: baseline; gap: 12px; }
+.fnote__id {
+  font: italic 600 clamp(22px, 2.1vw, 36px)/1 var(--serif);
+  font-variation-settings: "opsz" 72, "SOFT" 50;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(11, 6, 16, 0.8);
+}
+.fnote__label {
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 234, 208, 0.66);
+}
+.fnote__text {
+  margin: 0;
+  font: 420 clamp(16px, 1.32vw, 22px)/1.42 var(--serif);
+  font-variation-settings: "opsz" 24;
+  text-shadow: 0 1px 0 rgba(11, 6, 16, 0.85), 0 0 14px rgba(10, 5, 2, 0.8);
+  text-wrap: pretty;
+}
+.fnote--tl { left: 2.4%; top: 5%; }
+.fnote--tr { right: 2.4%; top: 5%; }
+.fnote--bl { left: 2.4%; bottom: 6%; }
+.fnote--br { right: 2.4%; bottom: 6%; }
+.fnote--ml { left: 2.4%; top: 36%; }
+.fnote--mr { right: 2.4%; top: 36%; }
+
+/* ── in and out through black ── */
+.film__black {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  transition: opacity 1.3s ease 0.25s;
+}
+.film__black[data-quick="true"] { transition: opacity 0.7s ease 0.3s; }
+
+@media (max-width: 760px) {
+  .film { --bar: 9%; }
+  .film__hint, .film__mem { display: none !important; }
+  .fcard { max-width: 92%; }
+  .fnote { width: min(62vw, 300px); padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__bar, .fcard, .fcard[data-state], .fnote, .fnote[data-state] { transition: opacity 0.3s linear; transform: none; filter: none; }
+  .film[data-on="true"] .film__grade,
+  .film[data-on="true"] .film__grain,
+  .film[data-on="true"] .film__scratch { animation: none; }
+  .film__black, .film__black[data-quick="true"] { transition: opacity 0.3s linear; }
+}
