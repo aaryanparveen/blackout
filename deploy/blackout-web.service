@@ -1,0 +1,13 @@
+[Unit]
+Description=Blackout site (web/dist on 127.0.0.1:8130)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/kiroween
+ExecStart=/usr/bin/python3 deploy/serve.py --port 8130 --dir web/dist
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Blackout Cloudflare tunnel (-> 127.0.0.1:8130)
+After=network-online.target blackout-web.service
+Wants=blackout-web.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --config %h/projects/kiroween/deploy/tunnel.yml --loglevel warn --metrics 127.0.0.1:0 run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
