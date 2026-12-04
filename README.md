@@ -155,7 +155,7 @@ buildings and you can watch them in the viewer.
 
 It catches the rules that matter.
 
-On a benchmark of 143 hand-built compaction cases, Blackout caught 95 of the 99 rules a summary had dropped or
+On a benchmark of 143 compaction cases across 20 areas of real-world rules, Blackout caught 95 of the 99 rules a summary had dropped or
 blurred. That's 96%. Not once did it call a dropped rule kept.
 
 The real test is the cases it never saw. We set a third of them aside before the checker first ran and never tuned

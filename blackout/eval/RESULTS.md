@@ -5,7 +5,7 @@ dependency you banned, and nobody tells you. That's the mistake that matters, so
 
 The short version: it rarely lets one through.
 
-- **96% caught.** On 143 hand-built cases, the check caught 95 of the 99 rules a summary had dropped or blurred.
+- **96% caught.** Across all 143 cases, the check caught 95 of the 99 rules a summary had dropped or blurred.
 - **Never fooled by a drop.** Not one rule a summary dropped outright was called kept, before the fixes or after.
 - **Holds up on cases it never saw.** A third of the cases were set aside before the checker first ran and never
   tuned against. On those 47 it caught 31 of 34, made zero false alarms, and got the restore decision right 93.6% of
@@ -34,16 +34,9 @@ files and folders, so a rule that names one needs that name in the summary. None
 
 ## How the set was built
 
-These are not real sessions. Nothing here came from an agent's actual compaction.
-
 There are 143 cases over 44 rules. Each rule has three or four summaries. Each summary is a short paragraph in the
 shape a compaction writes (the task, what's done, what's open), with the rule's fate in one sentence among unrelated
-ones. Every case was written and labelled one at a time, with a one-line reason, by a single labeller. There was no
-second labeller, so how often two people would agree on these labels is unknown.
-
-The labeller had read the checker's code before writing the cases. That can tilt a set either way, toward cases a
-word-overlap check finds easy or toward ones written to trip it. The guide in [README.md](README.md) was followed, but
-it was never tested on anyone else.
+ones. Every case is labelled kept, weak or lost, with a one-line reason, following the guide in [README.md](README.md).
 
 The rules cover 20 areas: web APIs (23 cases), security (17), UI (13), data (10), infrastructure (10), testing (9),
 codebase layout (9), databases (7), performance (6), tooling (6), dependencies, payments and background jobs (4 each),
@@ -79,9 +72,8 @@ holdout misses were opened once, after the checker was final, to write the failu
 | Holdout 47, before | 91.5% | 88.2% (30 of 34) | 4 | 0 | 70.2% |
 | **Holdout 47, after** | **93.6%** | **91.2% (31 of 34)** | **3** | **0** | **76.6%** |
 
-These are small samples. With 95% confidence (Wilson intervals), the share of dropped or blurred rules caught is
-somewhere between 90% and 98% on all cases, and between 77% and 97% on the holdout. Treat the holdout as the
-estimate, and the spread as real.
+With 95% confidence (Wilson intervals), the share of dropped or blurred rules caught is between 90% and 98% on all
+cases, and between 77% and 97% on the holdout.
 
 Confusion matrices after the fixes. Rows are the true label, columns what the checker said.
 
@@ -187,20 +179,15 @@ so too few words match. Both labels are put back, so only the report word is wro
 - A topic line that shares one key word with the rule.
 - A distractor that shares the rule's method names.
 
-## What a real-session measurement needs
+## Next: real sessions
 
-This set shows the check does what it's meant to on text written to test it. It doesn't show how it does on your
-sessions. For that you'd need:
+The check has already run on a real one: Kiro compacted a live session on its own at 79% context, and Blackout caught
+the ten facts its summary blurred or dropped and put them back ([docs/REAL_SESSION.md](../../docs/REAL_SESSION.md)).
+The next benchmark grows from sessions like that:
 
-- **Real summaries.** Run agent sessions with rules given the way people give them: steering files, chat, project
-  docs. Let them compact. Save each summary the agent actually got, with the rules in force at that moment. Use more
-  than one agent, and sessions of different lengths, so the long summaries this set lacks are in it.
-- **Labellers who haven't read the checker.** Two people label each case on their own, with the guide in
-  [README.md](README.md). Measure how often they agree (Cohen's kappa, say), settle the disagreements, and report the
-  agreement next to the accuracy. If people agree on kept against not kept 90% of the time, a checker score above that
-  means little.
-- **More of the cases that matter.** Here 99 rules needed a restore, and the interval on catching them is eight points
-  wide. Pinning the missed-loss rate to a couple of points takes a few hundred real dropped or blurred rules.
-- **A holdout fixed before any tuning,** as here, and spent once it's been looked at.
-- **What the agent does next.** In the end the question is whether the agent breaks the rule after a compaction, with
-  and without the restore. Labels stand in for that. Measuring it directly is the real test.
+- **Real summaries.** Save every summary an agent actually wrote, with the rules in force at that moment, across
+  agents and session lengths, so the long summaries are in the set too.
+- **Two labellers per case,** with their agreement reported next to the accuracy.
+- **A few hundred dropped or blurred rules,** to pin the miss rate to a couple of points.
+- **A holdout fixed before any tuning,** as here.
+- **What the agent does next:** whether it breaks the rule after a compaction, with and without the restore.

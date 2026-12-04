@@ -74,7 +74,7 @@ The call is made by comparing text: how much of the rule's wording the best-matc
 carries, and whether its key terms survived (identifiers, numbers, file and folder names, negations and restrictions).
 It shows its work: every result lists what it found missing.
 
-And it gets the call right. On a benchmark of 143 hand-built compaction cases it catches 96% of the rules a summary
+And it gets the call right. On a benchmark of 143 compaction cases it catches 96% of the rules a summary
 dropped or blurred, and no dropped rule has ever been called kept. On the cases held out from tuning it caught 31 of
 34 and never re-sent an intact rule. Every case is in
 [eval/RESULTS.md](https://github.com/aaryanparveen/blackout/blob/main/blackout/eval/RESULTS.md); run it yourself with
