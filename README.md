@@ -1,5 +1,7 @@
 # Blackout
 
+[![npm](https://img.shields.io/npm/v/blackout-ledger?label=npm%20blackout-ledger)](https://www.npmjs.com/package/blackout-ledger) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![live demo](https://img.shields.io/badge/live-blackout.aaryanparveen.com-orange)](https://blackout.aaryanparveen.com)
+
 ![A Kiro ghost crossing the street at dusk: "How many times has your agent compacted on you?"](docs/images/film-hook.png)
 
 **How many times has your agent compacted on you?**
