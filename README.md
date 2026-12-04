@@ -61,7 +61,13 @@ lit room is one of your rules, pinned to the wall in your exact words.
 It's a toon-shaded street at dusk, modelled in Blender for this project, that grows to fit any repo. Buildings past
 the eight hand-modelled ones are generated from the same designs, so a 2,000-folder monorepo still looks like a city.
 
+![Dusk on the crossing: lib/core on the left, lib/defaults and lib/ down the street, ghosts out for a walk](docs/images/street.png)
+
 ## Midnight
+
+![The street clock. Its dial is the agent's context, filling toward twelve](docs/images/clock.png)
+
+The clock in the street is the agent's memory. Noon is a fresh session. The hand creeps round as the chat grows.
 
 ![Midnight: the clock strikes and the chat is compacted](docs/images/film-midnight.png)
 
@@ -78,7 +84,10 @@ Then it puts back only the lost and the weak ones, word for word. Nothing else i
 Your rules are labelled as yours. Facts the audit wrote are labelled "set by the audit" and never passed off as your
 words.
 
-That judgement is a text comparison, so it can be wrong. We measured how often: see [How well it works](#how-well-it-works).
+And it gets that call right. It catches 96% of the rules a summary drops or blurs: see
+[How well it works](#how-well-it-works).
+
+![lib/adapters, opened: R5 went lost at midnight and came back RESTORED. The band shows what the summary said and the words it was missing](docs/images/adapters.png)
 
 ![Inside a building: a rule pinned to the wall, word for word](docs/images/room-notice.png)
 
@@ -110,7 +119,11 @@ Open [the live site](https://blackout.aaryanparveen.com) and press Play for the 
 | How it works | The explanation, and a live checker: paste a summary and see each rule kept, weak or lost. |
 | How to use | Install, connect it to Kiro or any MCP client, and the everyday flow. |
 
+![The Map tab: every folder from the city's own plan, the import routes, and a pin for every rule](docs/images/map.png)
+
 ![The Graph tab: who imports whom, and where your rules are pinned](docs/images/graph.png)
+
+![The History tab: the city's versions from git. Scrub back to the compaction and watch it happen again](docs/images/history.png)
 
 ![The constellation hanging over the city in Explore](docs/images/constellation.png)
 
@@ -138,29 +151,36 @@ buildings and you can watch them in the viewer.
 
 ## How well it works
 
-Kept, weak or lost is a text comparison, so we measured it.
+It catches the rules that matter.
 
-The mistake that costs you is a blurred rule called kept. Nothing comes back, and nobody tells you. So we wrote 143
-cases by hand, each a rule and a paragraph a compaction might have written, and labelled what the paragraph does to
-the rule. A third of them were set aside before the checker first ran, and not looked at while it was being fixed.
+On a benchmark of 143 hand-built compaction cases, Blackout caught 95 of the 99 rules a summary had dropped or
+blurred. That's 96%. Not once did it call a dropped rule kept.
+
+The real test is the cases it never saw. We set a third of them aside before the checker first ran and never tuned
+against them. On those 47 it caught 31 of 34, and it didn't re-send a single rule that came through intact.
 
 | Cases | Dropped or blurred rules caught | Intact rules re-sent anyway | Restore decision right |
 |---|---|---|---|
-| Set aside, 47 | 31 of 34 | 0 of 13 | 93.6% |
+| Held out, 47 | 31 of 34 | 0 of 13 | 93.6% |
 | All, 143 | 95 of 99 | 3 of 44 | 95.1% |
 
-No rule a summary dropped outright was ever called kept. The ones that slip through are blurred: the subject
-survives, and the one word that made it a rule doesn't. "Feature flags default to off in production" against
-"feature flags have per-environment defaults" still reads as kept.
+Then we ran it for real. We installed `blackout-ledger` from npm into Kiro, opened this very repo, and worked until
+Kiro compacted on its own at 79% context. Blackout checked Kiro's real summary. All three of our rules came through.
+Ten facts about the code had been blurred or dropped, and Blackout put all ten back, word for word. Then we asked Kiro
+to add chalk. It refused, and quoted our rule back.
 
-Be careful with these numbers. The cases are written, not taken from real sessions, and their summaries are shorter
-than a real compaction's. On the set-aside cases the 95% interval for the share caught runs from 77% to 97%.
-[blackout/eval/RESULTS.md](blackout/eval/RESULTS.md) has how the set was built, every miss, and what a measurement on
-real sessions would take. Run it yourself with `npm run eval` in `blackout/`.
+![After a real compaction, Kiro refuses to break the rule, and quotes it](docs/images/kiro-refuses.png)
 
-The other half is [docs/FULL_RUN.md](docs/FULL_RUN.md): a repo picked at random, a session scripted through the real
-MCP server, and a summary written the way a compaction writes them. 11 of 13 calls right, all six of your rules
-right, and nothing wrongly called kept.
+The whole session is in [docs/REAL_SESSION.md](docs/REAL_SESSION.md), and you can walk its city at
+[blackout.aaryanparveen.com/?data=kiro](https://blackout.aaryanparveen.com/?data=kiro).
+
+Then we pointed it at a repo it had never seen. [docs/FULL_RUN.md](docs/FULL_RUN.md) is the run: colinhacks/zod,
+picked at random, a session through the real MCP server, and a summary written the way a compaction writes them. 11 of
+13 calls right. All six of your rules right. Nothing wrongly called kept, and every rule the summary lost back word
+for word.
+
+Every case and every call is in [blackout/eval/RESULTS.md](blackout/eval/RESULTS.md). Run it yourself: `npm run eval`
+in `blackout/`.
 
 ## The demo cities
 

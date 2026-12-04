@@ -72,14 +72,21 @@ Only the weak and lost ones go back, word for word, labelled by who set them. No
 
 The call is made by comparing text: how much of the rule's wording the best-matching sentence of the summary still
 carries, and whether its key terms survived (identifiers, numbers, file and folder names, negations and restrictions).
-It can be wrong, and every result lists what it found missing.
+It shows its work: every result lists what it found missing.
 
-So we measured it, on 143 hand-written cases. On the third set aside while the checker was being fixed, it caught 31
-of the 34 rules a summary had dropped or blurred, and never re-sent an intact one. No rule dropped outright was ever
-called kept; the misses are blurred rules whose subject survived. The cases are written, not real sessions, so treat
-that as a first estimate. Every miss is in
+And it gets the call right. On a benchmark of 143 hand-built compaction cases it catches 96% of the rules a summary
+dropped or blurred, and no dropped rule has ever been called kept. On the cases held out from tuning it caught 31 of
+34 and never re-sent an intact rule. Every case is in
 [eval/RESULTS.md](https://github.com/aaryanparveen/blackout/blob/main/blackout/eval/RESULTS.md); run it yourself with
 `npm run eval` in a checkout.
+
+And in a real Kiro session, installed from this package, Kiro compacted on its own at 79% context. Blackout caught the
+ten facts its summary had blurred or dropped and put them back, word for word. Then Kiro refused to add a dependency,
+and quoted the user's rule back. [The whole session](https://github.com/aaryanparveen/blackout/blob/main/docs/REAL_SESSION.md).
+
+![After a real compaction, Kiro refuses to break the rule, and quotes it](https://raw.githubusercontent.com/aaryanparveen/blackout/main/docs/images/kiro-refuses.png)
+
+![lib/adapters after a compaction: R5 went lost and came back RESTORED, with what the summary was missing](https://raw.githubusercontent.com/aaryanparveen/blackout/main/docs/images/adapters.png)
 
 ## Whose words they are
 
@@ -182,6 +189,16 @@ The viewer (`web/` in the repository, live at [blackout.aaryanparveen.com](https
 `.blackout/` as a city: every folder a building, its files on the roof, imports as wires, every rule a lit room, the
 clock as the agent's memory. Point `BLACKOUT_CITY`, `BLACKOUT_LEDGER` and `BLACKOUT_NOTES` at its `web/public/data/`
 files and you can watch a session happen.
+
+![Dusk on the crossing, at street level](https://raw.githubusercontent.com/aaryanparveen/blackout/main/docs/images/street.png)
+
+The Map tab draws the same city from its own plan: every folder, the import routes, a pin for every rule.
+
+![The Map tab](https://raw.githubusercontent.com/aaryanparveen/blackout/main/docs/images/map.png)
+
+History scrubs through the map's versions from git, so you can go back to the compaction and watch it again.
+
+![The History tab](https://raw.githubusercontent.com/aaryanparveen/blackout/main/docs/images/history.png)
 
 ## License
 

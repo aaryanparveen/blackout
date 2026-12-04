@@ -1,0 +1,591 @@
+{
+  "repo": {
+    "name": "aaryanparveen/blackout",
+    "commit": "66a1c87",
+    "date": "2026-12-04"
+  },
+  "rev": 2,
+  "updatedAt": "2026-12-04T17:22:45Z",
+  "generator": {
+    "tool": "blackout analyze",
+    "lines": "non-blank",
+    "folders": "auto",
+    "slots": "auto",
+    "summary": "README first paragraph, else top exports, else file names",
+    "weight": "0.45 size + 0.35 import degree + 0.2 distinct neighbours",
+    "plots": "1-8 the hero buildings; kept across runs; a new folder takes the lowest free plot"
+  },
+  "folders": [
+    {
+      "path": ".",
+      "lines": 252,
+      "files": [
+        ["README.md",203],
+        ["deploy/serve.py",37],
+        ["blender/README.md",12]
+      ],
+      "role": "repo",
+      "plot": 21,
+      "summary": "How many times has your agent compacted on you?",
+      "summarySource": "readme",
+      "exports": [],
+      "weight": 0.25
+    },
+    {
+      "path": "blackout",
+      "lines": 2483,
+      "files": [
+        ["package-lock.json",1235],
+        ["AUDIT_INTEGRATION.md",525],
+        ["BRAINSTORM_INTEGRATION.md",503],
+        ["README.md",140],
+        ["package.json",62],
+        ["examples/axios.slots.json",10],
+        ["examples/axios.folders.json",8]
+      ],
+      "role": "root",
+      "plot": 12,
+      "summary": "How many times has your agent compacted on you?",
+      "summarySource": "readme",
+      "exports": [],
+      "weight": 0.36
+    },
+    {
+      "path": "blackout/bin",
+      "lines": 510,
+      "files": [
+        ["blackout.mjs",375],
+        ["history.mjs",75],
+        ["extras.mjs",60]
+      ],
+      "role": "scripts",
+      "plot": 9,
+      "summary": "3 JavaScript files: blackout.mjs, history.mjs and extras.mjs; they import from blackout/src and blackout/mcp.",
+      "summarySource": "files",
+      "exports": [],
+      "imports": [
+        ["blackout/src",20],
+        ["blackout/mcp",1]
+      ],
+      "weight": 0.43
+    },
+    {
+      "path": "blackout/docs",
+      "lines": 151,
+      "files": [
+        ["schemas.md",151]
+      ],
+      "role": "docs",
+      "plot": 26,
+      "summary": "1 Markdown page, the largest titled \"Blackout data shapes\".",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.23
+    },
+    {
+      "path": "blackout/eval",
+      "lines": 1718,
+      "files": [
+        ["cases.json",1435],
+        ["RESULTS.md",147],
+        ["README.md",75],
+        ["run.mjs",61]
+      ],
+      "role": "source",
+      "plot": 8,
+      "slot": "building 8",
+      "summary": "Your agent compacted an hour ago. Blackout read the summary and told you your rules came through. Did they?",
+      "summarySource": "readme",
+      "exports": [],
+      "imports": [
+        ["blackout/src",1]
+      ],
+      "weight": 0.38
+    },
+    {
+      "path": "blackout/kiro-power",
+      "lines": 478,
+      "files": [
+        ["POWER.md",125],
+        ["dev.kiro/INSTRUCTIONS.md",110],
+        ["hooks/blackout.json",73],
+        ["dev.kiro/steering/blackout.md",66],
+        ["steering/blackout.md",66],
+        ["plugin.json",24],
+        ["mcp.json",14]
+      ],
+      "role": "source",
+      "plot": 17,
+      "summary": "7 files (Markdown and JSON), the largest POWER.md, dev.kiro/INSTRUCTIONS.md and hooks/blackout.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.32
+    },
+    {
+      "path": "blackout/mcp",
+      "lines": 543,
+      "files": [
+        ["server.mjs",543]
+      ],
+      "role": "source",
+      "plot": 3,
+      "slot": "building 3",
+      "summary": "1 JavaScript file: server.mjs; it imports from blackout/src.",
+      "summarySource": "files",
+      "exports": [],
+      "imports": [
+        ["blackout/src",11]
+      ],
+      "weight": 0.4
+    },
+    {
+      "path": "blackout/scripts",
+      "lines": 277,
+      "files": [
+        ["full-run.mjs",72],
+        ["axios-notes.mjs",69],
+        ["mcp-demo.mjs",69],
+        ["demo-ledgers.mjs",67]
+      ],
+      "role": "scripts",
+      "plot": 19,
+      "summary": "Exports AXIOS_NOTES (object), from 4 JavaScript files, the largest full-run.mjs, axios-notes.mjs and mcp-demo.mjs.",
+      "summarySource": "exports",
+      "exports": [
+        ["AXIOS_NOTES","object"]
+      ],
+      "imports": [
+        ["blackout/src",4]
+      ],
+      "weight": 0.3
+    },
+    {
+      "path": "blackout/src",
+      "lines": 5672,
+      "files": [
+        ["analyze.mjs",1332],
+        ["audit.mjs",667],
+        ["grow.mjs",656],
+        ["ledger.mjs",436],
+        ["writeup.mjs",330],
+        ["history.mjs",293],
+        ["util.mjs",252],
+        ["hook.mjs",222],
+        ["text.mjs",218],
+        ["receipt.mjs",200],
+        ["notes.mjs",197],
+        ["promote.mjs",184],
+        ["forecast.mjs",182],
+        ["conflicts.mjs",181],
+        ["restate.mjs",126],
+        ["provenance.mjs",102],
+        ["trust.mjs",50],
+        ["show.mjs",30],
+        ["index.mjs",14]
+      ],
+      "role": "source",
+      "plot": 4,
+      "slot": "building 4",
+      "summary": "Exports STATES (array), SKIP_DIRS (instance), BULLET (value), NOTE_LIMITS and BANDS (objects) and safeFolder (function), among 194 exports, from 19 JavaScript files, the largest analyze.mjs, audit.mjs and grow.mjs.",
+      "summarySource": "exports",
+      "exports": [
+        ["STATES","array"],
+        ["SKIP_DIRS","instance"],
+        ["BULLET","value"],
+        ["NOTE_LIMITS","object"],
+        ["safeFolder","function"],
+        ["BANDS","object"],
+        ["stem","function"],
+        ["LIMITS","object"]
+      ],
+      "weight": 0.95
+    },
+    {
+      "path": "blackout/test",
+      "lines": 3596,
+      "files": [
+        ["audit.test.mjs",502],
+        ["pbt.test.mjs",385],
+        ["grow.test.mjs",316],
+        ["notes.test.mjs",260],
+        ["history.test.mjs",194],
+        ["trust.test.mjs",189],
+        ["fold.test.mjs",180],
+        ["analyze.test.mjs",166],
+        ["mcp-e2e.test.mjs",159],
+        ["forecast-promote.test.mjs",144],
+        ["receipt.test.mjs",124],
+        ["writeup.test.mjs",124],
+        ["ledger.test.mjs",113],
+        ["restate.test.mjs",108],
+        ["conflicts.test.mjs",100],
+        ["text.test.mjs",84],
+        ["provenance.test.mjs",80],
+        ["hook-payload.test.mjs",77],
+        ["mcp.test.mjs",70],
+        ["hook.test.mjs",69],
+        ["util.test.mjs",66],
+        ["axios.test.mjs",59],
+        ["helpers.mjs",27]
+      ],
+      "role": "tests",
+      "plot": 5,
+      "slot": "building 5",
+      "summary": "Exports a, tmp, helper, writeTree and lines (functions) and Shown (class), among 9 exports, from 23 JavaScript files, the largest audit.test.mjs, pbt.test.mjs and grow.test.mjs.",
+      "summarySource": "exports",
+      "exports": [
+        ["a","function"],
+        ["tmp","function"],
+        ["helper","function"],
+        ["writeTree","function"],
+        ["Shown","class"],
+        ["lines","function"]
+      ],
+      "imports": [
+        ["blackout/src",42]
+      ],
+      "weight": 0.58
+    },
+    {
+      "path": "design",
+      "lines": 779,
+      "files": [
+        ["CONTRACTS.md",451],
+        ["BRAINSTORM.md",328]
+      ],
+      "role": "docs",
+      "plot": 18,
+      "summary": "2 Markdown pages, the largest titled \"Blackout v2: shared contracts (read before editing anything)\" and \"Blackout: brainstorm, picks and integration patches\".",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.31
+    },
+    {
+      "path": "docs",
+      "lines": 126,
+      "files": [
+        ["FULL_RUN.md",92],
+        ["full-run-zod.plan.json",34]
+      ],
+      "role": "docs",
+      "plot": 27,
+      "summary": "2 files (JSON and Markdown): FULL_RUN.md and full-run-zod.plan.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.22
+    },
+    {
+      "path": "tools",
+      "lines": 962,
+      "files": [
+        ["layout-plan.html",502],
+        ["plot_layout.mjs",152],
+        ["export_city.py",149],
+        ["district_data.mjs",40],
+        ["font_to_typeface.mjs",37],
+        ["axios_stats.mjs",35],
+        ["repo_folders.mjs",26],
+        ["list_nodes.mjs",21]
+      ],
+      "role": "scripts",
+      "plot": 13,
+      "summary": "Exports DISTRICT (value), from 8 files (JavaScript, HTML and Python), the largest layout-plan.html, plot_layout.mjs and export_city.py.",
+      "summarySource": "exports",
+      "exports": [
+        ["DISTRICT","value"]
+      ],
+      "imports": [
+        ["web/src",3]
+      ],
+      "weight": 0.36
+    },
+    {
+      "path": "web",
+      "lines": 1212,
+      "files": [
+        ["package-lock.json",938],
+        ["index.html",242],
+        ["package.json",25],
+        ["vite.config.js",7]
+      ],
+      "role": "root",
+      "plot": 1,
+      "slot": "building 1",
+      "summary": "4 files (JSON, HTML and JavaScript), the largest index.html, package.json and vite.config.js.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.33
+    },
+    {
+      "path": "web/public",
+      "lines": 2,
+      "files": [
+        ["fonts/dela-gothic.typeface.json",1],
+        ["fonts/zen-kaku-700.typeface.json",1]
+      ],
+      "role": "data",
+      "plot": 30,
+      "summary": "2 JSON files: fonts/dela-gothic.typeface.json and fonts/zen-kaku-700.typeface.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.05
+    },
+    {
+      "path": "web/public/data",
+      "lines": 1755,
+      "files": [
+        ["city.json",987],
+        ["ledger.json",465],
+        ["history.json",181],
+        ["story-ledger.json",117],
+        ["notes.json",4],
+        ["scale1000/city.json",1]
+      ],
+      "role": "data",
+      "plot": 14,
+      "summary": "6 JSON files, the largest city.json, ledger.json and history.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.34
+    },
+    {
+      "path": "web/public/data/demo",
+      "lines": 233,
+      "files": [
+        ["notes.json",233]
+      ],
+      "role": "examples",
+      "plot": 22,
+      "summary": "1 JSON file: notes.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.25
+    },
+    {
+      "path": "web/public/data/n8n",
+      "lines": 1474,
+      "files": [
+        ["ledger.json",1361],
+        ["notes.json",113]
+      ],
+      "role": "source",
+      "plot": 16,
+      "summary": "2 JSON files: ledger.json and notes.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.34
+    },
+    {
+      "path": "web/public/data/versions",
+      "lines": 6839,
+      "files": [
+        ["1ba3235/city.json",2705],
+        ["498cb2e/city.json",2652],
+        ["33ccce0/ledger.json",200],
+        ["e08eb9d/ledger.json",195],
+        ["a768e84/ledger.json",183],
+        ["8334559/ledger.json",173],
+        ["1ba3235/notes.json",170],
+        ["33ccce0/notes.json",165],
+        ["498cb2e/notes.json",162],
+        ["1ae8fe4/ledger.json",117],
+        ["ad86aa3/ledger.json",117]
+      ],
+      "role": "source",
+      "plot": 10,
+      "summary": "11 JSON files, the largest 1ba3235/city.json, 498cb2e/city.json and 33ccce0/ledger.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.41,
+      "by": "fold"
+    },
+    {
+      "path": "web/public/data/zod",
+      "lines": 1731,
+      "files": [
+        ["city.json",1292],
+        ["ledger.json",398],
+        ["notes.json",41]
+      ],
+      "role": "source",
+      "plot": 15,
+      "summary": "3 JSON files: city.json, ledger.json and notes.json.",
+      "summarySource": "files",
+      "exports": [],
+      "weight": 0.34
+    },
+    {
+      "path": "web/src",
+      "lines": 17694,
+      "files": [
+        ["room-paint.js",2267],
+        ["exterior-paint.js",2047],
+        ["rooftops.js",2026],
+        ["district.js",1514],
+        ["city.js",1452],
+        ["interiors.js",1022],
+        ["style.css",879],
+        ["render.js",697],
+        ["main.js",682],
+        ["director.js",662],
+        ["streets.js",598],
+        ["feature-sound.js",474],
+        ["feature-clock.js",434],
+        ["foreground.js",421],
+        ["dressing.js",409],
+        ["shots.js",385],
+        ["layout.js",278],
+        ["links.js",277],
+        ["demo-script.js",254],
+        ["demo.js",208],
+        ["sky.js",191],
+        ["codebase.js",115],
+        ["ghost.js",108],
+        ["type3d.js",66],
+        ["kiro.js",59],
+        ["materials.js",46],
+        ["anamorph.js",40],
+        ["facade.js",34],
+        ["district-data.js",27],
+        ["dataset.js",22]
+      ],
+      "role": "root",
+      "plot": 6,
+      "slot": "building 6",
+      "summary": "Exports INK (instance), ease, story and PATHS (objects) and WOOD and PAVE_Y (values), among 256 exports, from 30 files, mostly JavaScript, the largest room-paint.js, exterior-paint.js and rooftops.js.",
+      "summarySource": "exports",
+      "exports": [
+        ["INK","instance"],
+        ["ease","object"],
+        ["WOOD","value"],
+        ["story","object"],
+        ["PAVE_Y","value"],
+        ["PATHS","object"],
+        ["noteHold","function"],
+        ["makeGhost","function"]
+      ],
+      "imports": [
+        ["web/src/ui",7],
+        ["blackout/src",1],
+        ["web/src/features",1]
+      ],
+      "weight": 0.75
+    },
+    {
+      "path": "web/src/features",
+      "lines": 9162,
+      "files": [
+        ["first-person.js",1072],
+        ["street-ghosts.js",715],
+        ["story-film.js",700],
+        ["record.js",678],
+        ["street-lamps.js",513],
+        ["plant.js",417],
+        ["graveyard.js",413],
+        ["searchlight.js",384],
+        ["streetlife.js",334],
+        ["wanted.js",334],
+        ["street-net.js",326],
+        ["story-film.css",286],
+        ["story-music.js",234],
+        ["checker.js",202],
+        ["conflict-string.js",191],
+        ["street-glow.js",190],
+        ["sky-graph.js",176],
+        ["clock-click.js",175],
+        ["pulses.js",173],
+        ["weather.js",151],
+        ["room-zoom.js",150],
+        ["checker.css",149],
+        ["street-flicker.js",138],
+        ["city-feed.js",121],
+        ["install.js",121],
+        ["fly-keys.js",112],
+        ["story-notes.js",98],
+        ["first-person.css",85],
+        ["frame-budget.js",79],
+        ["story-notes.css",77],
+        ["searchlight.css",63],
+        ["sound-prompt.js",59],
+        ["moons.js",56],
+        ["record.css",49],
+        ["sound-prompt.css",49],
+        ["plant.css",48],
+        ["install.css",44]
+      ],
+      "role": "source",
+      "plot": 7,
+      "slot": "building 7",
+      "summary": "Exports SHARED (object), create, storyFrames and inferFolder (functions), MAX_GHOSTS (value) and LAMP_ON (instance), among 53 exports, from 37 files (JavaScript and CSS), the largest first-person.js, street-ghosts.js and story-film.js.",
+      "summarySource": "exports",
+      "exports": [
+        ["SHARED","object"],
+        ["create","function"],
+        ["MAX_GHOSTS","value"],
+        ["storyFrames","function"],
+        ["LAMP_ON","instance"],
+        ["inferFolder","function"],
+        ["segmentsOf","function"],
+        ["createMusic","function"]
+      ],
+      "imports": [
+        ["web/src",29],
+        ["web/src/ui",4],
+        ["blackout/src",3],
+        ["blackout/kiro-power",1]
+      ],
+      "weight": 0.7
+    },
+    {
+      "path": "web/src/ui",
+      "lines": 4019,
+      "files": [
+        ["graph.js",1625],
+        ["band.js",775],
+        ["data.js",436],
+        ["history.js",403],
+        ["map.js",395],
+        ["world.js",155],
+        ["camera.js",136],
+        ["panzoom.js",94]
+      ],
+      "role": "ui",
+      "plot": 2,
+      "slot": "building 2",
+      "summary": "Exports PATHS (object), injectCSS and readingKey (functions) and HistoryView, CityMap and World (classes), among 34 exports, from 8 JavaScript files, the largest graph.js, band.js and data.js.",
+      "summarySource": "exports",
+      "exports": [
+        ["PATHS","object"],
+        ["injectCSS","function"],
+        ["readingKey","function"],
+        ["HistoryView","class"],
+        ["CityMap","class"],
+        ["World","class"],
+        ["FLY","value"],
+        ["PanZoom","class"]
+      ],
+      "imports": [
+        ["web/src",2]
+      ],
+      "weight": 0.49
+    }
+  ],
+  "links": [
+    ["blackout/src","blackout/test",42],
+    ["web/src","web/src/features",30],
+    ["blackout/bin","blackout/src",20],
+    ["blackout/mcp","blackout/src",11],
+    ["web/src","web/src/ui",9],
+    ["blackout/scripts","blackout/src",4],
+    ["web/src/features","web/src/ui",4],
+    ["blackout/src","web/src/features",3],
+    ["tools","web/src",3],
+    ["blackout/bin","blackout/mcp",1],
+    ["blackout/eval","blackout/src",1],
+    ["blackout/kiro-power","web/src/features",1],
+    ["blackout/src","web/src",1]
+  ],
+  "folded": {
+    "web/public/data/versions": ["web/public/data/versions/1ae8fe4","web/public/data/versions/1ba3235","web/public/data/versions/33ccce0","web/public/data/versions/498cb2e","web/public/data/versions/8334559","web/public/data/versions/a768e84","web/public/data/versions/ad86aa3","web/public/data/versions/e08eb9d"]
+  }
+}

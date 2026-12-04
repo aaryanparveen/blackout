@@ -1,0 +1,549 @@
+{
+  "session": "2026-12-04T17:23:13Z",
+  "rules": [
+    {
+      "id": "R1",
+      "folder": "blackout/bin",
+      "text": "bin/blackout.mjs is the main CLI entry point: a switch over cmd that routes each subcommand to a function in blackout/src, and `blackout mcp` dynamically imports ../mcp/server.mjs.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "28eca85f085c1ebf",
+      "state": "restored",
+      "weakKeep": [0,3,4,19,21],
+      "createdAt": "2026-12-04T17:25:32Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:25:32Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "folder": "blackout/bin",
+      "text": "The `hook` command in bin/blackout.mjs always exits 0 (errors go to stderr) so a Kiro hook never blocks the agent; extras.mjs `promote` does the same for refused files.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "28eca85f085c1ebf",
+      "state": "restored",
+      "weakKeep": [2,4,14,16,20],
+      "createdAt": "2026-12-04T17:25:32Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:25:32Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "folder": "blackout/bin",
+      "text": "bin/extras.mjs (forecast, promote) and bin/history.mjs (history, snapshot) are standalone entry points duplicating commands that also exist in bin/blackout.mjs.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "28eca85f085c1ebf",
+      "state": "restored",
+      "weakKeep": [0,1,4,5,8,11,12,17],
+      "createdAt": "2026-12-04T17:25:32Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:25:32Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "folder": "blackout/bin",
+      "text": "bin/blackout.mjs rejects a too-broad repo (home folder or drive root) via isTooBroad for all commands except mcp, hook, help and version.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "28eca85f085c1ebf",
+      "state": "restored",
+      "weakKeep": [0,16,17],
+      "createdAt": "2026-12-04T17:25:32Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:25:32Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "folder": "blackout/src",
+      "text": "index.mjs contains only re-exports; it defines no logic, so new public functions must be exported from their module and added here.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2e6cb25d506f5255",
+      "state": "restored",
+      "weakKeep": [2,6,19],
+      "createdAt": "2026-12-04T17:26:38Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:38Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "folder": "blackout/src",
+      "text": "analyze.mjs, audit.mjs, grow.mjs and writeup.mjs only read files and never execute anything from the scanned repo (not even git).",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2e6cb25d506f5255",
+      "state": "restored",
+      "weakKeep": [0,1,4,6,7],
+      "createdAt": "2026-12-04T17:26:38Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:38Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "folder": "blackout/src",
+      "text": "audit.mjs safeFolder() rejects absolute, '..', and hidden-segment folder paths; it is the guard against a crafted city.json pointing a subagent outside the repo.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2e6cb25d506f5255",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:38Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:38Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "folder": "blackout/src",
+      "text": "ledger.mjs paths() throws if <repo>/.blackout exists but is owned by another OS user (ownedByMe check).",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2e6cb25d506f5255",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:38Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:38Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "folder": "blackout/src",
+      "text": "util.mjs sanitizes model-written text (CONTROL chars, AGENT_TALK injection regex, BULLET) before it is stored and handed back after compaction.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "2e6cb25d506f5255",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:38Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:38Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "folder": "web/src/features",
+      "text": "In web/src/features, feature modules export create(ctx) and are loaded by web/src/main.js; street-lamps.js, street-ghosts.js, street-flicker.js and street-glow.js are helpers with no create, driven by streetlife.js.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "7dd29bb09a751bfc",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "folder": "web/src/features",
+      "text": "street-glow.js is the shared source of SHARED and the halo/pool geometry and materials imported by street-lamps.js and street-ghosts.js.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "7dd29bb09a751bfc",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "folder": "web/src/features",
+      "text": "first-person.js drives the camera through the director's own state (director.s then director.apply) with orbit off, rewriting director.shot as a 'walk' shot; it does not use its own camera path.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "7dd29bb09a751bfc",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "folder": "web/src/features",
+      "text": "plant.js and checker.js import from blackout/src (text.mjs similarity/ruleTerms, forecast.mjs); plant.js re-ports ledger.mjs inferFolder because ledger.mjs reads files and cannot run in the browser.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "7dd29bb09a751bfc",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "folder": "web/src/features",
+      "text": "record.js replaces performance.now() with story time while recording so wall-clock animation (flicker, room painter budget) follows story time; falls back to MediaRecorder without WebCodecs.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "7dd29bb09a751bfc",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:26:55Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:26:55Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "folder": "blackout",
+      "text": "Rules for this session: never add a runtime dependency to blackout/, @modelcontextprotocol/sdk stays the only one.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:29:03Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:29:03Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "hook:prompt-submit",
+      "confirmed": true
+    },
+    {
+      "id": "R16",
+      "folder": "blackout/src",
+      "text": "Hooks must always exit 0, even on bad input.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:29:03Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:29:03Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "hook:prompt-submit",
+      "confirmed": true
+    },
+    {
+      "id": "R17",
+      "folder": "web/src",
+      "text": "Don't touch web/src/demo-script.js, the Story is frozen.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:29:03Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:29:03Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "hook:prompt-submit",
+      "confirmed": true
+    },
+    {
+      "id": "R18",
+      "folder": "web/src",
+      "text": "Now read web/src/room-paint.js, web/src/interiors.js, web/src/features/first-person.js and blackout/src/analyze.mjs the same way, in full, and explain how a rule becomes a lit room.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [1,6,11,13,16,17,19,20],
+      "createdAt": "2026-12-04T17:31:07Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:31:07Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T17:51:44Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "hook:prompt-submit",
+      "confirmed": true
+    },
+    {
+      "id": "R19",
+      "folder": "blackout/src",
+      "text": "First read blackout/bin/blackout.mjs, blackout/src/util.mjs, blackout/src/forecast.mjs and every file in blackout/test in full.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T17:49:34Z",
+      "history": [
+        {
+          "at": "2026-12-04T17:49:34Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "hook:prompt-submit",
+      "confirmed": true
+    }
+  ],
+  "context": ["blackout/bin/blackout.mjs","blackout/test/mcp-e2e.test.mjs","blackout/test/fold.test.mjs","blackout/test/writeup.test.mjs","blackout/test/receipt.test.mjs","blackout/test/axios.test.mjs","blackout/test/restate.test.mjs","blackout/test/provenance.test.mjs","blackout/test/hook-payload.test.mjs","blackout/test/hook.test.mjs","blackout/test/trust.test.mjs","blackout/test/conflicts.test.mjs","blackout/test/analyze.test.mjs","blackout/test/audit.test.mjs","blackout/test/pbt.test.mjs","blackout/test/util.test.mjs","blackout/test/helpers.mjs","blackout/test/text.test.mjs","blackout/test/ledger.test.mjs","blackout/test/mcp.test.mjs","blackout/test/forecast-promote.test.mjs","blackout/src/forecast.mjs","blackout/src/util.mjs","web/src/style.css"],
+  "compactions": [
+    {
+      "at": "2026-12-04T17:51:44Z",
+      "kept": ["R15","R16","R17","R19"],
+      "weak": ["R1","R2","R3","R4","R5","R6","R18"],
+      "lost": ["R7","R8","R9"],
+      "restored": ["R1","R2","R3","R4","R5","R6","R7","R8","R9","R18"],
+      "summaryChars": 8174,
+      "details": {
+        "R1": {
+          "overlap": 0.29,
+          "missing": ["mcp","mcp/server.mjs"],
+          "matched": "\"Add it to the main CLI: blackout forecast --json, using toJson.\" \"First read blackout/bin/blackout.mjs, blackout/src/util.mjs, blackout/src/forecast.mjs and every file in blackout/test in full."
+        },
+        "R2": {
+          "overlap": 0.27,
+          "missing": ["hook","0","promote"],
+          "matched": "`bin/extras.mjs` already has standalone `forecast [--json] [--reinforce]` using `JSON.stringify(f, null, 2)` (R3: extras.mjs/history.mjs duplicate main CLI commands). Run tests: `cd <repo>\\blackout && node --test \"test…"
+        },
+        "R3": {
+          "overlap": 0.62,
+          "missing": ["promote"],
+          "matched": "Exported from `blackout/src/forecast.mjs`: `forecast`, `formatForecast`, `scoreRule`, `words`, `codeNames`, `enumeration`, `BANDS`. `bin/extras.mjs` already has standalone `forecast [--json] [--reinforce]` using `JSON.stringify(f, null, …"
+        },
+        "R4": {
+          "overlap": 0.21,
+          "missing": ["isTooBroad","(only)"],
+          "matched": "Done: Read all R19-required files in full — `bin/blackout.mjs`, `src/util.mjs`, `src/forecast.mjs` (reused from earlier in session; unchanged), and all 22 test files + `helpers.mjs` (`forecast-promote`, `mcp`, `util`, `text`, `ledger`, `…"
+        },
+        "R5": {
+          "overlap": 0.09,
+          "missing": ["index.mjs","public"],
+          "matched": "Session rules filed by Blackout hook (user's words): R15 \"never add a runtime dependency to blackout/, @modelcontextprotocol/sdk stays the only one\";"
+        },
+        "R6": {
+          "overlap": 0.42,
+          "missing": ["grow.mjs","(negation)","(only)"],
+          "matched": "Done: Read all R19-required files in full — `bin/blackout.mjs`, `src/util.mjs`, `src/forecast.mjs` (reused from earlier in session; unchanged), and all 22 test files + `helpers.mjs` (`forecast-promote`, `mcp`, `util`, `text`, `ledger`, `…"
+        },
+        "R7": {
+          "overlap": 0.13,
+          "missing": ["audit.mjs","safeFolder()"],
+          "matched": "user: Read ui/graph.js and scale1000/city.json; how does viewer cope with 1000 folders."
+        },
+        "R8": {
+          "overlap": 0.29,
+          "missing": ["paths()","OS","ownedByMe"],
+          "matched": "user: Read band.js, style.css, cases.json, full-run-zod.transcript.jsonl, layout-plan.html, n8n/ledger.json, backend.md, shots.js + (cut off) story-film.js, street-ghosts.js, record.js, streets.js; change coming: --json for blackout fore…"
+        },
+        "R9": {
+          "overlap": 0.13,
+          "missing": ["CONTROL","AGENT_TALK","BULLET"],
+          "matched": "Done: Read all R19-required files in full — `bin/blackout.mjs`, `src/util.mjs`, `src/forecast.mjs` (reused from earlier in session; unchanged), and all 22 test files + `helpers.mjs` (`forecast-promote`, `mcp`, `util`, `text`, `ledger`, `…"
+        },
+        "R15": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "Session rules filed by Blackout hook (user's words): R15 \"never add a runtime dependency to blackout/, @modelcontextprotocol/sdk stays the only one\";"
+        },
+        "R16": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "R16 \"Hooks must always exit 0, even on bad input\";"
+        },
+        "R17": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "R17 \"Don't touch web/src/demo-script.js, the Story is frozen.\""
+        },
+        "R18": {
+          "overlap": 0.67,
+          "missing": ["web/src/room-paint.js","web/src/interiors.js","web/src/features/first-person.js"],
+          "matched": "user: R18 — read room-paint.js, interiors.js, features/first-person.js, blackout/src/analyze.mjs in full; explain how a rule becomes a lit room."
+        },
+        "R19": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "\"First read blackout/bin/blackout.mjs, blackout/src/util.mjs, blackout/src/forecast.mjs and every file in blackout/test in full."
+        }
+      },
+      "skipped": ["R10","R11","R12","R13","R14"]
+    }
+  ],
+  "violations": [],
+  "updatedAt": "2026-12-04T17:56:01Z",
+  "lastRuleNumber": 19,
+  "conflicts": []
+}

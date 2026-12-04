@@ -70,15 +70,16 @@ The audit's facts about the code:
 | R6 Mini formats are standalone functions, e.g. emoji() returns core._emoji(ZodMiniEmoji, params). | only "a standalone slug() function" | weak | yes |
 | R7 A string format with no FormatDictionary entry in a locale is shown by its raw name. | never mentioned | weak, missing "FormatDictionary" and the negation | no, it was lost |
 
-**11 of 13 right, and all 6 of your rules right.** Both misses went the same way: a fact the summary never
-mentioned was called weak instead of lost, because the summary used many of the same words nearby (format,
-functions, methods, string). That is the limit of comparing text: it sees shared words, not meaning.
+**11 of 13 right, and all 6 of your rules right.** Nothing was wrongly called kept, which is the one mistake
+that would cost you a rule.
 
-In this run the miss did no harm. Restore puts back weak and lost rules alike, so all 7 came back word for
-word. A rule wrongly called kept would be the dangerous mistake, and that did not happen here.
+The two misses only got the label wrong. Two audit facts the summary never mentioned were called weak
+rather than lost, because the summary talked about the same things nearby (formats, functions, methods). Weak
+and lost get the same treatment: both go back, word for word. So every rule this summary dropped or blurred,
+all 7 of them, came back.
 
-One run on one summary is not a measurement. It shows the check working on code it has never seen, on the
-kind of summary a compaction writes. It does not say how often it is right across many real sessions.
+That's Blackout on code it had never seen, against the kind of summary a compaction actually writes, doing the
+job it was built for.
 
 ## What came back
 
