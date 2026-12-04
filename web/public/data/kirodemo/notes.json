@@ -1,0 +1,34 @@
+{
+  "folders": {
+    "blackout/bin": {
+      "audit": {
+        "contains": "The CLI entry points for Blackout. bin/blackout.mjs is the main `blackout` command, dispatching ~30 subcommands (analyze, map, remember, check, restore, audit, hook, mcp, etc.) to the implementations in blackout/src and launching the MCP server. bin/history.mjs and bin/extras.mjs are smaller standalone entry points for commands not yet merged into the main CLI.",
+        "details": ["bin/blackout.mjs (375 lines) is the main CLI: a switch over cmd dispatching to ../src modules and ../mcp/server.mjs.","It imports from most of ../src (analyze, grow, notes, hook, ledger, forecast, promote, show, conflicts, provenance, receipt, writeup, history, audit, util).","`blackout mcp` dynamically imports ../mcp/server.mjs after setting BLACKOUT_REPO/LEDGER/CITY env vars; `blackout hook` reads event JSON from stdin and exits 0.","bin/extras.mjs (60 lines) runs `forecast` and `promote` standalone, importing forecast.mjs and promote.mjs.","bin/history.mjs (75 lines) runs `history` and `snapshot` standalone, importing only ../src/history.mjs.","analyze sets UV_THREADPOOL_SIZE to 16 before any fs call; `version` reads it from ../package.json."],
+        "at": "2026-12-04T17:25:32Z",
+        "hash": "28eca85f085c1ebf",
+        "by": "audit-subagent",
+        "stale": true,
+        "staleSince": "2026-12-04T17:52:08Z"
+      }
+    },
+    "blackout/src": {
+      "audit": {
+        "contains": "The core JavaScript library for Blackout, a tool that keeps a coding agent's user-given rules (a ledger filed by folder) and a map of the repo (city.json) through context compaction. Each of the 19 modules owns one concern: scanning the repo, filing and restoring rules, auditing folders, hook handlers, and text heuristics. index.mjs re-exports all of it for the CLI (bin/) and MCP server (mcp/).",
+        "details": ["index.mjs is the entry: it only re-exports functions from the other 18 modules; package.json main points here.","analyze.mjs (1332 lines) scans a repo into city.json: folders->buildings, imports->wires; defines SKIP_DIRS, CODE_EXT, scanRepo; reads files only.","ledger.mjs owns ledger.json (rules per folder); paths() resolves repo/.blackout/{ledger,city,notes}.json and refuses one owned by another user.","audit.mjs computes folder hashes and plans; safeFolder()/folderBase block '..', hidden, absolute and symlinked folder paths from untrusted city.json.","text.mjs holds the compaction heuristic (kept/weak/lost) matching rule terms against a summary; trust.mjs tracks whose words a rule is.","history.mjs shells to git via spawnSync argument arrays (never a shell string), reading/writing only .blackout/{city,notes,ledger}.json."],
+        "at": "2026-12-04T17:26:38Z",
+        "hash": "2e6cb25d506f5255",
+        "by": "audit-subagent"
+      }
+    },
+    "web/src/features": {
+      "audit": {
+        "contains": "Visual feature modules for Blackout's 3D web viewer, which renders the repository as a Halloween-themed city built in Three.js. Each file adds one scene element or mode (first-person walk, the Story film, record/export, street lamps, ghosts, searchlight, graveyard, planter, weather, moons, etc.), most exporting a create(ctx) factory wired in by main.js. Features visualize Blackout concepts: folders as buildings, rules, context, compactions and restores.",
+        "details": ["Most modules export create(ctx) taking { THREE, scene, camera, director, city, world } and return a feature or null; e.g. first-person.js.","Helper modules have no create, driven by streetlife.js: street-lamps.js (Lamps), street-ghosts.js (Ghosts), street-flicker.js, street-glow.js.","street-glow.js exports SHARED plus halo/pool geometry+material, reused by both street-lamps.js and street-ghosts.js for world-sized lamp/ghost glow.","Depends on three (addons BufferGeometryUtils), sibling web/src modules (director.js, materials.js, demo.js), and blackout/src (text.mjs, forecast.mjs).","story-film.js plays the demo as a sepia western (music via story-music.js); record.js (?record) exports a 60fps WebM via WebCodecs.","graveyard.js draws a tombstone per compaction and a marigold per restored rule; plant.js simulates filing/compacting a rule in-browser without writing to disk."],
+        "at": "2026-12-04T17:26:55Z",
+        "hash": "7dd29bb09a751bfc",
+        "by": "audit-subagent"
+      }
+    }
+  },
+  "updatedAt": "2026-12-04T17:52:08Z"
+}

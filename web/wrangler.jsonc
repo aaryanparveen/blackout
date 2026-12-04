@@ -1,0 +1,7 @@
+{
+  // The Blackout viewer as a static-assets Worker. Deploy from web/: `npm run build && npx wrangler deploy`.
+  "name": "blackout",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "blackout.aaryanparveen.com", "custom_domain": true }]
+}

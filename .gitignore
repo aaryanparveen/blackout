@@ -13,4 +13,3 @@ deploy/*credentials*.json
 
 *.bak
 
-web/public/data/kirodemo
