@@ -27,9 +27,10 @@ const MAX_SYMBOLS = 10;
 // a big repo (CONTRACTS §2h): past PRUNE_AT folders the sheet holds the best-connected (k-core, then
 // degree), every folder in play, and the selected folder's closest neighbours; the busiest routes
 const PRUNE_AT = 300;
-const WELL_CONNECTED = 120;
-const NEIGHBOURS = 12;
-const MAX_IMPORTS = 900;
+const WELL_CONNECTED = 70;
+const NEIGHBOURS = 6;
+const MAX_IMPORTS = 160; // only the heaviest routes: a big repo stays readable and light
+const ROUTES_IN_PLAY = 3; // and the top few routes of each folder in play
 const LIVE_MAX = 600; // past this many nodes the layout settles in slices, not live on screen
 const DEEP = 2.1; // zoom, relative to the fitted view, past which every folder shows its files
 const PAD = { l: 28, r: 28, t: 30, b: 72 }; // the sheet's edges; the bottom keeps the skyline line and the controls clear
@@ -906,7 +907,14 @@ export class Graph {
     let routes = this.data.links.filter(([a, b]) => on.has(a) && on.has(b));
     if (routes.length > MAX_IMPORTS) {
       const keep = this.inPlay ?? new Set();
-      routes = routes.slice().sort((x, y) => y[2] - x[2]).filter((l, i) => i < MAX_IMPORTS || keep.has(l[0]) || keep.has(l[1]));
+      const extra = new Map(); // folder in play -> routes of its own kept beyond the top MAX_IMPORTS
+      routes = routes.slice().sort((x, y) => y[2] - x[2]).filter((l, i) => {
+        if (i < MAX_IMPORTS) return true;
+        const f = keep.has(l[0]) ? l[0] : keep.has(l[1]) ? l[1] : null;
+        if (!f || (extra.get(f) ?? 0) >= ROUTES_IN_PLAY) return false;
+        extra.set(f, (extra.get(f) ?? 0) + 1);
+        return true;
+      });
     }
     const maxN = routes.reduce((m, l) => Math.max(m, l[2]), 1);
     for (const [a, b, n] of routes) {

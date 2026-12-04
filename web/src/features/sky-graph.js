@@ -11,7 +11,7 @@
  * Story's film draws the graph in its own moment, so it is not shown there.
  */
 
-const MAX_LINES = 420;
+const MAX_LINES = 200;
 const soft = (x) => Math.sign(x) * Math.sqrt(Math.abs(x));
 
 export function create(ctx) {
