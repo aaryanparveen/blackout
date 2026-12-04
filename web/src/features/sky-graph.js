@@ -70,7 +70,7 @@ export function create(ctx) {
     }
     if (!placed.length) return;
     const extent = Math.max(60, Math.hypot(x1 - x0, z1 - z0));
-    const H = top + Math.min(140, Math.max(45, extent * 0.14));
+    const H = top + Math.min(300, Math.max(100, extent * 0.3)); // well clear of the roofs and the wires
     const base = Math.min(42, Math.max(16, extent / 16));
     const classes = [[], [], []];
     const at = new Map(), posOf = [], tintOf = [];

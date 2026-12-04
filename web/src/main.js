@@ -366,8 +366,8 @@ new ResizeObserver(() => {
 
 // ───────────── tabs ─────────────
 // UI polish (v8): "use" is the How to use page; like "how", a page over everything
-const TABS = ["story", "explore", "map", "graph", "history", "how", "use"];
-const PAGES = ["how", "use"];
+const TABS = ["story", "explore", "map", "graph", "history", "how", "use", "runs"];
+const PAGES = ["how", "use", "runs"];
 
 function setupTop() {
   const list = document.querySelector(".tabs");
@@ -394,6 +394,11 @@ function setupTop() {
   document.getElementById("story-length").textContent = LENGTH; // "about two minutes" (demo-script.js)
 }
 
+// the Runs page: mark the run this page is showing
+for (const a of document.querySelectorAll("#runs .run")) {
+  if ((new URL(a.href).searchParams.get("data") ?? null) === (DATASET ?? null)) a.setAttribute("aria-current", "page");
+}
+
 function setTab(name) {
   if (!TABS.includes(name) || name === tab) return;
   const from = tab;
@@ -409,6 +414,7 @@ function setTab(name) {
   document.getElementById("graph").hidden = name !== "graph";
   document.getElementById("how").hidden = name !== "how";
   document.getElementById("use").hidden = name !== "use"; // UI polish (v8)
+  document.getElementById("runs").hidden = name !== "runs";
   document.getElementById("story").hidden = name !== "story";
   document.getElementById("history").hidden = name !== "history";
   for (const f of features) safely(f, "onTab", name, from);

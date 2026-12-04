@@ -31,6 +31,7 @@
         <button type="button" role="tab" data-tab="history" id="tab-history" aria-selected="false" tabindex="-1">History</button>
         <button type="button" role="tab" data-tab="how" id="tab-how" aria-selected="false" tabindex="-1">How it works</button>
         <button type="button" role="tab" data-tab="use" id="tab-use" aria-selected="false" tabindex="-1">How to use</button>
+        <button type="button" role="tab" data-tab="runs" id="tab-runs" aria-selected="false" tabindex="-1">Runs</button>
       </nav>
       <span class="sound-slot" id="sound-slot"></span>
       <!-- the codebase on show; "Live" appears only while a real session's ledger is being read -->
@@ -226,7 +227,7 @@ BLACKOUT_NOTES=&lt;viewer&gt;/web/public/data/notes.json</code></pre>
           <li>
             <p class="steps__what">Get around the city</p>
             <div class="steps__how">
-              <p>Drag to orbit, right-drag to pan, scroll to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> fly over the streets, <kbd>E</kbd> and <kbd>Q</kbd> rise and sink, <kbd>Shift</kbd> goes faster. <kbd>F</kbd> walks the street in first person, <kbd>/</kbd> finds a folder, <kbd>B</kbd> folds the bar away, and <kbd>Esc</kbd> comes back to the whole city.</p>
+              <p>Drag to orbit, right-drag to pan, scroll to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> fly over the streets, <kbd>Space</kbd> and <kbd>Shift</kbd> rise and sink (or <kbd>E</kbd> and <kbd>Q</kbd>). <kbd>F</kbd> walks the street in first person, <kbd>/</kbd> finds a folder, <kbd>B</kbd> folds the bar away, and <kbd>Esc</kbd> comes back to the whole city.</p>
             </div>
           </li>
           <li>
@@ -247,6 +248,42 @@ blackout history --out web/public/data/history.json</code></pre>
         </ol>
 
         <p class="page__foot">All of this is in <code>README.md</code>, <code>blackout/README.md</code> and <code>blackout/docs/schemas.md</code>.</p>
+      </div>
+    </section>
+
+    <section class="page" id="runs" hidden role="tabpanel" aria-labelledby="tab-runs">
+      <div class="page__inner">
+        <h2>Runs</h2>
+        <p class="read__lede">Every codebase we pointed Blackout at, kept as it was when we stopped. Each one is a city you can open: walk the streets, read the rooms, see what the last compaction did.</p>
+
+        <ul class="runs">
+          <li><a class="run" href="./?data=kiro">
+            <span class="run__kind">A real Kiro session</span>
+            <span class="run__name">aaryanparveen/blackout</span>
+            <span class="run__meta">66a1c87 · 23 folders · 19 rules · 1 compaction</span>
+            <span class="run__what">Installed from npm into Kiro and run on this repo. Kiro compacted on its own at 79% context; Blackout caught the ten facts the summary blurred or dropped and put them back. Then Kiro refused to add a dependency, quoting the rule.</span>
+          </a></li>
+          <li><a class="run" href="./?data=zod">
+            <span class="run__kind">Picked at random</span>
+            <span class="run__name">colinhacks/zod</span>
+            <span class="run__meta">9758cb6 · 31 folders · 13 rules · 1 compaction</span>
+            <span class="run__what">A session scripted through the real MCP server on a repo Blackout had never seen: mapped, audited, six rules filed, one compaction checked. 11 of 13 calls right, and nothing wrongly called kept.</span>
+          </a></li>
+          <li><a class="run" href="./?data=n8n">
+            <span class="run__kind">A big monorepo</span>
+            <span class="run__name">n8n-io/n8n</span>
+            <span class="run__meta">2acb6cc · 1,935 buildings · 16,008 import routes · 62 rules</span>
+            <span class="run__what">3,076 folders, folded into 1,935 buildings. An agent audited the folders it worked in, filed two rules and came through a compaction. Heavy: best on a desktop.</span>
+          </a></li>
+          <li><a class="run" href="./">
+            <span class="run__kind">The Story's city</span>
+            <span class="run__name">axios/axios</span>
+            <span class="run__meta">6ab4e94 · 29 folders · 46 import routes · 19 rules</span>
+            <span class="run__what">The codebase behind the film. The files and import wires are real; the session in the Story, its rules and its compaction are scripted to show the idea.</span>
+          </a></li>
+        </ul>
+
+        <p class="page__foot">Each run is a <code>.blackout/</code> folder (city, notes and ledger), served from <code>data/&lt;name&gt;/</code>. Point Blackout at your own repo and you get one too. The write-ups are in <code>docs/REAL_SESSION.md</code> and <code>docs/FULL_RUN.md</code>.</p>
       </div>
     </section>
 

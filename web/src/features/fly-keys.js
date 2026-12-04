@@ -5,8 +5,8 @@
  *
  *   W S / ↑ ↓   forward, back along the camera's heading on the ground
  *   A D / ← →   left, right
- *   E  Q        rise, sink
- *   Shift       faster
+ *   Space E     rise
+ *   Shift Q     sink
  *
  * The camera's angle and distance stay as they are; the speed follows the distance, so a street
  * and the whole city both take a few seconds to cross. It accelerates and glides to a stop, and
@@ -18,11 +18,10 @@ import * as THREE from "three";
 
 const MOVE = { KeyW: [0, 1], KeyS: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] };
 const ARROW = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
-const LIFT = { KeyE: 1, KeyQ: -1 };
+const LIFT = { KeyE: 1, KeyQ: -1, Space: 1, ShiftLeft: -1, ShiftRight: -1 };
 const TABS = new Set(["explore", "history", "story"]);
 const SPEED = 0.85; // ground speed, in camera distances a second
 const CLIMB = 0.45; // vertical speed, likewise
-const FAST = 3; // with Shift
 const ACCEL = 7, GLIDE = 5; // how fast the speed reaches the keys' and dies away without them
 const CEILING = 40; // the orbit target's height range (Director.clampOrbit)
 
@@ -35,7 +34,6 @@ export function create(ctx) {
   if (!director?.nudge) return null;
 
   const keys = new Set();
-  let shift = false;
   const vel = new THREE.Vector3(); // right, up, ahead (m/s)
   const want = new THREE.Vector3();
   const f = new THREE.Vector3(), r = new THREE.Vector3(), step = new THREE.Vector3();
@@ -50,17 +48,19 @@ export function create(ctx) {
 
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || typing(e.target)) return;
-    shift = e.shiftKey;
     const arrow = ARROW[e.code];
+    // Space only flies where it isn't already taken: not over a focused button or link, and not in
+    // the Story, where it plays and pauses the film
+    const space = e.code === "Space";
+    if (space && (!free(e.target) || ctx.tab === "story")) return;
     if (!MOVE[e.code] && !LIFT[e.code] && !(arrow && free(e.target))) return;
     if (!live()) return;
-    if (arrow) e.preventDefault();
+    if (arrow || space) e.preventDefault();
     keys.add(e.code);
     loop?.busy?.("fly", true);
   });
   addEventListener("keyup", (e) => {
     keys.delete(e.code);
-    shift = e.shiftKey;
   });
   addEventListener("blur", stop);
   addEventListener("focusin", (e) => typing(e.target) && keys.clear());
@@ -72,7 +72,7 @@ export function create(ctx) {
       if (!live()) return stop();
       const g = director.orbit.goal;
       const dist = Math.max(8, g.dist);
-      const k = shift ? FAST : 1;
+      const k = 1;
       want.set(0, 0, 0);
       for (const c of keys) {
         const m = MOVE[c] ?? ARROW[c];

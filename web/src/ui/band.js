@@ -264,7 +264,7 @@ export class Band {
     addEventListener("keydown", (e) => {
       if ((e.key !== "b" && e.key !== "B") || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
-      if (document.body.dataset.tab === "how" || document.body.dataset.tab === "use") return;
+      if (["how", "use", "runs"].includes(document.body.dataset.tab)) return;
       e.preventDefault();
       this.collapse(!this.collapsed);
     });
@@ -501,7 +501,7 @@ export class Band {
   /** Nothing selected: how to use the view, the ledger at a glance, and a way in by keyboard. */
   idle(view) {
     const how = {
-      explore: ["Hover a building to read it. Click it to fly there and open it.", "Drag to orbit, right-drag to pan, scroll to zoom. WASD flies, E and Q rise and sink. Esc comes back."],
+      explore: ["Hover a building to read it. Click it to fly there and open it.", "Drag to orbit, right-drag to pan, scroll to zoom. WASD flies, Space and Shift rise and sink. Esc comes back."],
       map: ["Every folder of the repo, drawn from the city's own plan.", "Click a building to fly to it in the city."],
       graph: ["The city's folders as a web: who imports whom, and where your rules are pinned.", "Hover a dot to see what it uses and what uses it. Click to read it, double-click to fly there, drag to move it."],
     }[view];
