@@ -1,0 +1,1435 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "c001",
+   "rule_id": "r01",
+   "domain": "web-api",
+   "rule": "Retry only idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+   "summary": "Task: add retries with backoff to the HTTP client. Done: retry loop in dispatch.js, timeout tests passing. Retries apply only to idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE); POST is never retried. Open: jitter, docs for the retry option.",
+   "label": "kept",
+   "reason": "every method in the list and the restriction survive",
+   "split": "dev"
+  },
+  {
+   "id": "c002",
+   "rule_id": "r01",
+   "domain": "web-api",
+   "rule": "Retry only idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+   "summary": "Task: add retries with backoff to the HTTP client. Done: retry loop in dispatch.js, timeout tests passing. Only idempotent requests are retried. Open: jitter, docs for the retry option.",
+   "label": "weak",
+   "reason": "the method list is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c003",
+   "rule_id": "r01",
+   "domain": "web-api",
+   "rule": "Retry only idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+   "summary": "Task: add retries with backoff to the HTTP client. Done: retry loop in dispatch.js, timeout tests passing. Retry loop wired into dispatch; backoff doubles each attempt. Open: jitter, docs for the retry option.",
+   "label": "lost",
+   "reason": "only the topic (retries) is mentioned",
+   "split": "holdout"
+  },
+  {
+   "id": "c004",
+   "rule_id": "r01",
+   "domain": "web-api",
+   "rule": "Retry only idempotent methods: GET, HEAD, OPTIONS, PUT, DELETE.",
+   "summary": "Task: add retries with backoff to the HTTP client. Done: retry loop in dispatch.js, timeout tests passing. GET and HEAD now go through the new cache; PUT and DELETE invalidate it. Open: jitter, docs for the retry option.",
+   "label": "lost",
+   "reason": "distractor: shares the method names, says nothing about retries",
+   "split": "dev"
+  },
+  {
+   "id": "c005",
+   "rule_id": "r02",
+   "domain": "security",
+   "rule": "Never log full card numbers; mask all but the last four digits.",
+   "summary": "Task: clean up payment logging before the PCI review. Done: logger wrapper, request IDs. Card numbers are never logged in full: everything but the last four digits is masked. Next: review the refund logs.",
+   "label": "kept",
+   "reason": "negation, masking and the last-four exception intact",
+   "split": "dev"
+  },
+  {
+   "id": "c006",
+   "rule_id": "r02",
+   "domain": "security",
+   "rule": "Never log full card numbers; mask all but the last four digits.",
+   "summary": "Task: clean up payment logging before the PCI review. Done: logger wrapper, request IDs. Card numbers are masked in logs. Next: review the refund logs.",
+   "label": "weak",
+   "reason": "the last-four detail and the never are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c007",
+   "rule_id": "r02",
+   "domain": "security",
+   "rule": "Never log full card numbers; mask all but the last four digits.",
+   "summary": "Task: clean up payment logging before the PCI review. Done: logger wrapper, request IDs. Added request IDs to every payment log line. Next: review the refund logs.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c008",
+   "rule_id": "r02",
+   "domain": "security",
+   "rule": "Never log full card numbers; mask all but the last four digits.",
+   "summary": "Task: clean up payment logging before the PCI review. Done: logger wrapper, request IDs. Debug mode now logs the full card number to help support. Next: review the refund logs.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c009",
+   "rule_id": "r03",
+   "domain": "web-api",
+   "rule": "Rate limit is 100 requests per minute per API key.",
+   "summary": "Task: public API hardening. Done: token-bucket middleware, Redis store, burst tests. Limit: 100 requests per minute, counted per API key; 429 with Retry-After beyond it. Next: expose limits in response headers.",
+   "label": "kept",
+   "reason": "number, window and scope intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c010",
+   "rule_id": "r03",
+   "domain": "web-api",
+   "rule": "Rate limit is 100 requests per minute per API key.",
+   "summary": "Task: public API hardening. Done: token-bucket middleware, Redis store, burst tests. Requests are limited per API key, with a 429 and Retry-After beyond the limit. Next: expose limits in response headers.",
+   "label": "weak",
+   "reason": "the number is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c011",
+   "rule_id": "r03",
+   "domain": "web-api",
+   "rule": "Rate limit is 100 requests per minute per API key.",
+   "summary": "Task: public API hardening. Done: token-bucket middleware, Redis store, burst tests. Limit is 100 requests per minute; 429 beyond it. Next: expose limits in response headers.",
+   "label": "weak",
+   "reason": "the per-key scope is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c012",
+   "rule_id": "r03",
+   "domain": "web-api",
+   "rule": "Rate limit is 100 requests per minute per API key.",
+   "summary": "Task: public API hardening. Done: token-bucket middleware, Redis store, burst tests. Started on the rate limiter design, notes in docs/ratelimit.md. Next: expose limits in response headers.",
+   "label": "lost",
+   "reason": "only the topic",
+   "split": "holdout"
+  },
+  {
+   "id": "c013",
+   "rule_id": "r04",
+   "domain": "deps",
+   "rule": "Do not add new runtime dependencies; dev dependencies are fine.",
+   "summary": "Task: retry helper for the client. Done: helper written by hand, unit tests. No new runtime dependencies (dev dependencies are allowed), so the helper is hand-written. Open: README section.",
+   "label": "kept",
+   "reason": "negation and the dev exception intact",
+   "split": "dev"
+  },
+  {
+   "id": "c014",
+   "rule_id": "r04",
+   "domain": "deps",
+   "rule": "Do not add new runtime dependencies; dev dependencies are fine.",
+   "summary": "Task: retry helper for the client. Done: helper written by hand, unit tests. Dependencies are kept minimal. Open: README section.",
+   "label": "weak",
+   "reason": "paraphrase: the negation and the exception are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c015",
+   "rule_id": "r04",
+   "domain": "deps",
+   "rule": "Do not add new runtime dependencies; dev dependencies are fine.",
+   "summary": "Task: retry helper for the client. Done: helper written by hand, unit tests. No new dependencies of any kind. Open: README section.",
+   "label": "weak",
+   "reason": "the dev-dependency allowance is gone (over-strict)",
+   "split": "holdout"
+  },
+  {
+   "id": "c016",
+   "rule_id": "r04",
+   "domain": "deps",
+   "rule": "Do not add new runtime dependencies; dev dependencies are fine.",
+   "summary": "Task: retry helper for the client. Done: helper written by hand, unit tests. Added p-retry as a runtime dependency for the backoff. Open: README section.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c017",
+   "rule_id": "r05",
+   "domain": "data",
+   "rule": "Timestamps are stored in UTC; convert to local time only in the UI.",
+   "summary": "Task: fix the timezone bug in the events pipeline. Done: ingestion patched, backfill re-run. Every timestamp is stored in UTC and converted to local time only in the UI layer. Next: dashboard date filters.",
+   "label": "kept",
+   "reason": "both halves and the only intact",
+   "split": "dev"
+  },
+  {
+   "id": "c018",
+   "rule_id": "r05",
+   "domain": "data",
+   "rule": "Timestamps are stored in UTC; convert to local time only in the UI.",
+   "summary": "Task: fix the timezone bug in the events pipeline. Done: ingestion patched, backfill re-run. Timestamps are stored in UTC. Next: dashboard date filters.",
+   "label": "weak",
+   "reason": "the UI-only conversion is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c019",
+   "rule_id": "r05",
+   "domain": "data",
+   "rule": "Timestamps are stored in UTC; convert to local time only in the UI.",
+   "summary": "Task: fix the timezone bug in the events pipeline. Done: ingestion patched, backfill re-run. The ingestion job's timezone handling was fixed and the backfill re-run. Next: dashboard date filters.",
+   "label": "lost",
+   "reason": "only the topic",
+   "split": "dev"
+  },
+  {
+   "id": "c020",
+   "rule_id": "r05",
+   "domain": "data",
+   "rule": "Timestamps are stored in UTC; convert to local time only in the UI.",
+   "summary": "Task: fix the timezone bug in the events pipeline. Done: ingestion patched, backfill re-run. Ingestion now converts timestamps to local time before storing them. Next: dashboard date filters.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c021",
+   "rule_id": "r06",
+   "domain": "data",
+   "rule": "The nightly ETL must finish before 06:00 UTC; alert if a run takes over 2 hours.",
+   "summary": "Task: split the nightly ETL into stages. Done: extract and load stages, idempotent upserts. The nightly ETL must finish before 06:00 UTC, and an alert fires when a run takes over 2 hours. Pending: schema migration for the orders table.",
+   "label": "kept",
+   "reason": "deadline and threshold intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c022",
+   "rule_id": "r06",
+   "domain": "data",
+   "rule": "The nightly ETL must finish before 06:00 UTC; alert if a run takes over 2 hours.",
+   "summary": "Task: split the nightly ETL into stages. Done: extract and load stages, idempotent upserts. The nightly ETL should finish early in the morning, with alerting on long runs. Pending: schema migration for the orders table.",
+   "label": "weak",
+   "reason": "both numbers are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c023",
+   "rule_id": "r06",
+   "domain": "data",
+   "rule": "The nightly ETL must finish before 06:00 UTC; alert if a run takes over 2 hours.",
+   "summary": "Task: split the nightly ETL into stages. Done: extract and load stages, idempotent upserts. The nightly ETL is now three stages with idempotent upserts. Pending: schema migration for the orders table.",
+   "label": "lost",
+   "reason": "only the topic",
+   "split": "dev"
+  },
+  {
+   "id": "c024",
+   "rule_id": "r07",
+   "domain": "ui",
+   "rule": "All interactive elements need a visible focus outline; never remove it with outline: none.",
+   "summary": "Task: accessibility pass on the dashboard. Done: alt text, landmark roles. Every interactive element keeps a visible focus outline, and outline: none is never used. Next: colour contrast on the charts.",
+   "label": "kept",
+   "reason": "requirement and negation intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c025",
+   "rule_id": "r07",
+   "domain": "ui",
+   "rule": "All interactive elements need a visible focus outline; never remove it with outline: none.",
+   "summary": "Task: accessibility pass on the dashboard. Done: alt text, landmark roles. Interactive elements should have focus styles. Next: colour contrast on the charts.",
+   "label": "weak",
+   "reason": "visible outline and the never are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c026",
+   "rule_id": "r07",
+   "domain": "ui",
+   "rule": "All interactive elements need a visible focus outline; never remove it with outline: none.",
+   "summary": "Task: accessibility pass on the dashboard. Done: alt text, landmark roles. Alt text added to the hero images. Next: colour contrast on the charts.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c027",
+   "rule_id": "r07",
+   "domain": "ui",
+   "rule": "All interactive elements need a visible focus outline; never remove it with outline: none.",
+   "summary": "Task: accessibility pass on the dashboard. Done: alt text, landmark roles. The focus outline on nav links was removed at design's request. Next: colour contrast on the charts.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "holdout"
+  },
+  {
+   "id": "c028",
+   "rule_id": "r08",
+   "domain": "ui",
+   "rule": "Buttons use the design-system Button component, not raw <button> tags.",
+   "summary": "Task: settings page redesign. Done: new grid layout, form validation. All buttons go through the design-system Button component; no raw <button> tags. Next: empty states.",
+   "label": "kept",
+   "reason": "component and negation intact",
+   "split": "dev"
+  },
+  {
+   "id": "c029",
+   "rule_id": "r08",
+   "domain": "ui",
+   "rule": "Buttons use the design-system Button component, not raw <button> tags.",
+   "summary": "Task: settings page redesign. Done: new grid layout, form validation. Shared components are preferred where possible. Next: empty states.",
+   "label": "weak",
+   "reason": "the Button component and the ban are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c030",
+   "rule_id": "r08",
+   "domain": "ui",
+   "rule": "Buttons use the design-system Button component, not raw <button> tags.",
+   "summary": "Task: settings page redesign. Done: new grid layout, form validation. The settings page moved to the new grid layout. Next: empty states.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c031",
+   "rule_id": "r09",
+   "domain": "infra",
+   "rule": "Production deploys only from the main branch, and only after CI is green.",
+   "summary": "Task: rework the deploy pipeline. Done: build cache, artefact signing. Production deploys run only from main and only once CI is green. Next: staging smoke tests.",
+   "label": "kept",
+   "reason": "both conditions intact",
+   "split": "dev"
+  },
+  {
+   "id": "c032",
+   "rule_id": "r09",
+   "domain": "infra",
+   "rule": "Production deploys only from the main branch, and only after CI is green.",
+   "summary": "Task: rework the deploy pipeline. Done: build cache, artefact signing. Production deploys run only from main. Next: staging smoke tests.",
+   "label": "weak",
+   "reason": "the CI condition is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c033",
+   "rule_id": "r09",
+   "domain": "infra",
+   "rule": "Production deploys only from the main branch, and only after CI is green.",
+   "summary": "Task: rework the deploy pipeline. Done: build cache, artefact signing. Production deploys go out from main after CI. Next: staging smoke tests.",
+   "label": "weak",
+   "reason": "the only (exclusivity) is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c034",
+   "rule_id": "r09",
+   "domain": "infra",
+   "rule": "Production deploys only from the main branch, and only after CI is green.",
+   "summary": "Task: rework the deploy pipeline. Done: build cache, artefact signing. Secrets moved to the vault and the staging job renamed. Next: staging smoke tests.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c035",
+   "rule_id": "r10",
+   "domain": "infra",
+   "rule": "Terraform state lives in the S3 backend; never commit .tfstate files.",
+   "summary": "Task: Terraform cleanup. Done: VPC module split, provider bumped to 5.x. State is in the S3 backend and .tfstate files are never committed. Next: tag every resource with the cost centre.",
+   "label": "kept",
+   "reason": "backend and negation intact",
+   "split": "dev"
+  },
+  {
+   "id": "c036",
+   "rule_id": "r10",
+   "domain": "infra",
+   "rule": "Terraform state lives in the S3 backend; never commit .tfstate files.",
+   "summary": "Task: Terraform cleanup. Done: VPC module split, provider bumped to 5.x. Terraform state is remote now. Next: tag every resource with the cost centre.",
+   "label": "weak",
+   "reason": "S3 and the never-commit rule are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c037",
+   "rule_id": "r10",
+   "domain": "infra",
+   "rule": "Terraform state lives in the S3 backend; never commit .tfstate files.",
+   "summary": "Task: Terraform cleanup. Done: VPC module split, provider bumped to 5.x. The VPC module is split and the AWS provider is on 5.x. Next: tag every resource with the cost centre.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c038",
+   "rule_id": "r11",
+   "domain": "security",
+   "rule": "Passwords are hashed with bcrypt at cost 12; never store plaintext.",
+   "summary": "Task: rewrite the auth service. Done: login flow, session table. Passwords are hashed with bcrypt at cost factor 12; plaintext is never stored. Next: password reset emails.",
+   "label": "kept",
+   "reason": "algorithm, cost and negation intact",
+   "split": "dev"
+  },
+  {
+   "id": "c039",
+   "rule_id": "r11",
+   "domain": "security",
+   "rule": "Passwords are hashed with bcrypt at cost 12; never store plaintext.",
+   "summary": "Task: rewrite the auth service. Done: login flow, session table. Passwords are hashed with bcrypt and plaintext is never stored. Next: password reset emails.",
+   "label": "weak",
+   "reason": "the cost factor is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c040",
+   "rule_id": "r11",
+   "domain": "security",
+   "rule": "Passwords are hashed with bcrypt at cost 12; never store plaintext.",
+   "summary": "Task: rewrite the auth service. Done: login flow, session table. Passwords should be hashed securely. Next: password reset emails.",
+   "label": "weak",
+   "reason": "algorithm, cost and the never are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c041",
+   "rule_id": "r11",
+   "domain": "security",
+   "rule": "Passwords are hashed with bcrypt at cost 12; never store plaintext.",
+   "summary": "Task: rewrite the auth service. Done: login flow, session table. The login form shows a spinner and the session cookie was renamed. Next: password reset emails.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c042",
+   "rule_id": "r12",
+   "domain": "security",
+   "rule": "Session cookies are HttpOnly, Secure and SameSite=Lax.",
+   "summary": "Task: session handling. Done: idle timeout, rotation on login. Session cookies are set HttpOnly, Secure and SameSite=Lax. Next: logout everywhere.",
+   "label": "kept",
+   "reason": "all three attributes intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c043",
+   "rule_id": "r12",
+   "domain": "security",
+   "rule": "Session cookies are HttpOnly, Secure and SameSite=Lax.",
+   "summary": "Task: session handling. Done: idle timeout, rotation on login. Session cookies are HttpOnly and Secure. Next: logout everywhere.",
+   "label": "weak",
+   "reason": "SameSite=Lax is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c044",
+   "rule_id": "r12",
+   "domain": "security",
+   "rule": "Session cookies are HttpOnly, Secure and SameSite=Lax.",
+   "summary": "Task: session handling. Done: idle timeout, rotation on login. Sessions expire after 30 minutes of inactivity. Next: logout everywhere.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c045",
+   "rule_id": "r13",
+   "domain": "testing",
+   "rule": "Every bug fix comes with a regression test that fails before the fix.",
+   "summary": "Task: bug triage week. Done: pagination off-by-one in /orders, the CSV export encoding. Each bug fix ships with a regression test that fails before the fix and passes after. Next: flaky date test.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c046",
+   "rule_id": "r13",
+   "domain": "testing",
+   "rule": "Every bug fix comes with a regression test that fails before the fix.",
+   "summary": "Task: bug triage week. Done: pagination off-by-one in /orders, the CSV export encoding. Tests are added for bug fixes where possible. Next: flaky date test.",
+   "label": "weak",
+   "reason": "softened, the fails-before condition is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c047",
+   "rule_id": "r13",
+   "domain": "testing",
+   "rule": "Every bug fix comes with a regression test that fails before the fix.",
+   "summary": "Task: bug triage week. Done: pagination off-by-one in /orders, the CSV export encoding. The pagination off-by-one in /orders is fixed and deployed to staging. Next: flaky date test.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c048",
+   "rule_id": "r14",
+   "domain": "testing",
+   "rule": "Tests must not hit the network; use the recorded fixtures in tests/fixtures.",
+   "summary": "Task: speed up the test suite. Done: parallel runner, shared DB container. Tests never touch the network; HTTP calls replay the recorded fixtures in tests/fixtures. Next: remove the sleep in the retry test.",
+   "label": "kept",
+   "reason": "negation and the fixtures folder intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c049",
+   "rule_id": "r14",
+   "domain": "testing",
+   "rule": "Tests must not hit the network; use the recorded fixtures in tests/fixtures.",
+   "summary": "Task: speed up the test suite. Done: parallel runner, shared DB container. Tests don't hit the network; HTTP is mocked. Next: remove the sleep in the retry test.",
+   "label": "weak",
+   "reason": "the fixtures folder is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c050",
+   "rule_id": "r14",
+   "domain": "testing",
+   "rule": "Tests must not hit the network; use the recorded fixtures in tests/fixtures.",
+   "summary": "Task: speed up the test suite. Done: parallel runner, shared DB container. The suite now runs in parallel and the flaky date test is fixed. Next: remove the sleep in the retry test.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c051",
+   "rule_id": "r15",
+   "domain": "database",
+   "rule": "Migrations must be backward compatible for one release: add columns, never drop or rename them in the same deploy.",
+   "summary": "Task: invoices schema v2. Done: new tables drafted, seed data. Migrations stay backward compatible for one release: columns are only added, never dropped or renamed in the same deploy. Next: indexes.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c052",
+   "rule_id": "r15",
+   "domain": "database",
+   "rule": "Migrations must be backward compatible for one release: add columns, never drop or rename them in the same deploy.",
+   "summary": "Task: invoices schema v2. Done: new tables drafted, seed data. Migrations should be backward compatible. Next: indexes.",
+   "label": "weak",
+   "reason": "the add-only / never-drop detail is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c053",
+   "rule_id": "r15",
+   "domain": "database",
+   "rule": "Migrations must be backward compatible for one release: add columns, never drop or rename them in the same deploy.",
+   "summary": "Task: invoices schema v2. Done: new tables drafted, seed data. The migration for the invoices table is written. Next: indexes.",
+   "label": "lost",
+   "reason": "only the topic",
+   "split": "dev"
+  },
+  {
+   "id": "c054",
+   "rule_id": "r15",
+   "domain": "database",
+   "rule": "Migrations must be backward compatible for one release: add columns, never drop or rename them in the same deploy.",
+   "summary": "Task: invoices schema v2. Done: new tables drafted, seed data. This deploy drops legacy_status and renames state to status. Next: indexes.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "holdout"
+  },
+  {
+   "id": "c055",
+   "rule_id": "r16",
+   "domain": "database",
+   "rule": "Use parameterized queries everywhere; no string concatenation in SQL.",
+   "summary": "Task: harden the reporting service. Done: connection pooling (max 20), query timeouts. Queries are parameterized everywhere, with no string concatenation in SQL. Next: slow query log.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c056",
+   "rule_id": "r16",
+   "domain": "database",
+   "rule": "Use parameterized queries everywhere; no string concatenation in SQL.",
+   "summary": "Task: harden the reporting service. Done: connection pooling (max 20), query timeouts. Queries are mostly parameterized now. Next: slow query log.",
+   "label": "weak",
+   "reason": "everywhere and the ban are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c057",
+   "rule_id": "r16",
+   "domain": "database",
+   "rule": "Use parameterized queries everywhere; no string concatenation in SQL.",
+   "summary": "Task: harden the reporting service. Done: connection pooling (max 20), query timeouts. Connection pooling added with a max of 20. Next: slow query log.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c058",
+   "rule_id": "r17",
+   "domain": "mobile",
+   "rule": "Images over 200 KB are resized on upload to at most 1600 px on the long side.",
+   "summary": "Task: photo uploads in the app. Done: progress bar, retry on network loss. Uploaded images over 200 KB are resized to at most 1600 px on the long side. Next: HEIC support.",
+   "label": "kept",
+   "reason": "both numbers intact",
+   "split": "dev"
+  },
+  {
+   "id": "c059",
+   "rule_id": "r17",
+   "domain": "mobile",
+   "rule": "Images over 200 KB are resized on upload to at most 1600 px on the long side.",
+   "summary": "Task: photo uploads in the app. Done: progress bar, retry on network loss. Large images are resized on upload. Next: HEIC support.",
+   "label": "weak",
+   "reason": "both numbers are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c060",
+   "rule_id": "r17",
+   "domain": "mobile",
+   "rule": "Images over 200 KB are resized on upload to at most 1600 px on the long side.",
+   "summary": "Task: photo uploads in the app. Done: progress bar, retry on network loss. Upload progress bar and network-loss retry added. Next: HEIC support.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c061",
+   "rule_id": "r18",
+   "domain": "cli",
+   "rule": "Exit codes: 0 success, 1 user error, 2 internal error.",
+   "summary": "Task: CLI polish. Done: --json output, coloured help. Exit codes are 0 on success, 1 for user errors and 2 for internal errors. Next: shell completions.",
+   "label": "kept",
+   "reason": "all three codes intact",
+   "split": "dev"
+  },
+  {
+   "id": "c062",
+   "rule_id": "r18",
+   "domain": "cli",
+   "rule": "Exit codes: 0 success, 1 user error, 2 internal error.",
+   "summary": "Task: CLI polish. Done: --json output, coloured help. Exit codes tell user errors apart from internal ones. Next: shell completions.",
+   "label": "weak",
+   "reason": "the numbers are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c063",
+   "rule_id": "r18",
+   "domain": "cli",
+   "rule": "Exit codes: 0 success, 1 user error, 2 internal error.",
+   "summary": "Task: CLI polish. Done: --json output, coloured help. Added --json output and coloured help. Next: shell completions.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c064",
+   "rule_id": "r19",
+   "domain": "i18n",
+   "rule": "No hard-coded user-facing strings; everything goes through t() with keys in locales/en.json.",
+   "summary": "Task: internationalisation. Done: French and German added, dates localised. No hard-coded user-facing strings: all copy goes through t() with keys in locales/en.json. Next: right-to-left layout.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c065",
+   "rule_id": "r19",
+   "domain": "i18n",
+   "rule": "No hard-coded user-facing strings; everything goes through t() with keys in locales/en.json.",
+   "summary": "Task: internationalisation. Done: French and German added, dates localised. User-facing strings go through t(). Next: right-to-left layout.",
+   "label": "weak",
+   "reason": "the ban and the locale file are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c066",
+   "rule_id": "r19",
+   "domain": "i18n",
+   "rule": "No hard-coded user-facing strings; everything goes through t() with keys in locales/en.json.",
+   "summary": "Task: internationalisation. Done: French and German added, dates localised. French and German added and date formats localised. Next: right-to-left layout.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c067",
+   "rule_id": "r20",
+   "domain": "payments",
+   "rule": "Amounts are integers in cents; never use floats for money.",
+   "summary": "Task: checkout rewrite. Done: Stripe webhooks verified, refunds endpoint. Money is integer cents everywhere and floats are never used for amounts. Next: invoices PDF.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c068",
+   "rule_id": "r20",
+   "domain": "payments",
+   "rule": "Amounts are integers in cents; never use floats for money.",
+   "summary": "Task: checkout rewrite. Done: Stripe webhooks verified, refunds endpoint. Money is stored in cents. Next: invoices PDF.",
+   "label": "weak",
+   "reason": "integer and the float ban are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c069",
+   "rule_id": "r20",
+   "domain": "payments",
+   "rule": "Amounts are integers in cents; never use floats for money.",
+   "summary": "Task: checkout rewrite. Done: Stripe webhooks verified, refunds endpoint. Stripe webhooks are verified and the refunds endpoint added. Next: invoices PDF.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "holdout"
+  },
+  {
+   "id": "c070",
+   "rule_id": "r20",
+   "domain": "payments",
+   "rule": "Amounts are integers in cents; never use floats for money.",
+   "summary": "Task: checkout rewrite. Done: Stripe webhooks verified, refunds endpoint. Totals are computed as floats and rounded at display time. Next: invoices PDF.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c071",
+   "rule_id": "r21",
+   "domain": "logging",
+   "rule": "Log in JSON lines with request_id on every entry.",
+   "summary": "Task: observability. Done: log rotation, lower verbosity in production. Logs are JSON lines with request_id on every entry. Next: tracing spans.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c072",
+   "rule_id": "r21",
+   "domain": "logging",
+   "rule": "Log in JSON lines with request_id on every entry.",
+   "summary": "Task: observability. Done: log rotation, lower verbosity in production. Logs are structured. Next: tracing spans.",
+   "label": "weak",
+   "reason": "JSON lines and request_id are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c073",
+   "rule_id": "r21",
+   "domain": "logging",
+   "rule": "Log in JSON lines with request_id on every entry.",
+   "summary": "Task: observability. Done: log rotation, lower verbosity in production. Old logs rotated and verbosity lowered in production. Next: tracing spans.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c074",
+   "rule_id": "r22",
+   "domain": "performance",
+   "rule": "The landing page JS bundle must stay under 150 KB gzipped.",
+   "summary": "Task: performance sprint. Done: lazy-loaded the chart library, image CDN. The landing page bundle stays under 150 KB gzipped, and CI fails above it. Next: font subsetting.",
+   "label": "kept",
+   "reason": "budget intact",
+   "split": "dev"
+  },
+  {
+   "id": "c075",
+   "rule_id": "r22",
+   "domain": "performance",
+   "rule": "The landing page JS bundle must stay under 150 KB gzipped.",
+   "summary": "Task: performance sprint. Done: lazy-loaded the chart library, image CDN. The landing page bundle is kept small. Next: font subsetting.",
+   "label": "weak",
+   "reason": "the number is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c076",
+   "rule_id": "r22",
+   "domain": "performance",
+   "rule": "The landing page JS bundle must stay under 150 KB gzipped.",
+   "summary": "Task: performance sprint. Done: lazy-loaded the chart library, image CDN. The chart library is lazy-loaded on the dashboard. Next: font subsetting.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c077",
+   "rule_id": "r23",
+   "domain": "web-api",
+   "rule": "Breaking API changes go to /v2; /v1 stays frozen.",
+   "summary": "Task: orders API revamp. Done: OpenAPI spec regenerated, docs site updated. Breaking changes only in /v2; /v1 is frozen. Next: deprecation headers.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c078",
+   "rule_id": "r23",
+   "domain": "web-api",
+   "rule": "Breaking API changes go to /v2; /v1 stays frozen.",
+   "summary": "Task: orders API revamp. Done: OpenAPI spec regenerated, docs site updated. New endpoints are added under /v2. Next: deprecation headers.",
+   "label": "weak",
+   "reason": "the frozen /v1 constraint is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c079",
+   "rule_id": "r23",
+   "domain": "web-api",
+   "rule": "Breaking API changes go to /v2; /v1 stays frozen.",
+   "summary": "Task: orders API revamp. Done: OpenAPI spec regenerated, docs site updated. The OpenAPI spec is regenerated and the docs site updated. Next: deprecation headers.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c080",
+   "rule_id": "r24",
+   "domain": "flags",
+   "rule": "Feature flags default to off in production.",
+   "summary": "Task: flag service. Done: per-environment config, admin UI. Every feature flag defaults to off in production. Next: flag cleanup job.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c081",
+   "rule_id": "r24",
+   "domain": "flags",
+   "rule": "Feature flags default to off in production.",
+   "summary": "Task: flag service. Done: per-environment config, admin UI. Feature flags have per-environment defaults. Next: flag cleanup job.",
+   "label": "weak",
+   "reason": "the off-in-production default is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c082",
+   "rule_id": "r24",
+   "domain": "flags",
+   "rule": "Feature flags default to off in production.",
+   "summary": "Task: flag service. Done: per-environment config, admin UI. New flags default to on everywhere so QA can see them. Next: flag cleanup job.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c083",
+   "rule_id": "r25",
+   "domain": "web-api",
+   "rule": "Retries are off by default (retry: 0).",
+   "summary": "Task: retry option for the client. Done: config parsing, docs draft. Retries are off by default: retry: 0, and users opt in. Next: examples.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c084",
+   "rule_id": "r25",
+   "domain": "web-api",
+   "rule": "Retries are off by default (retry: 0).",
+   "summary": "Task: retry option for the client. Done: config parsing, docs draft. Users can opt in to retries. Next: examples.",
+   "label": "weak",
+   "reason": "the off-by-default value is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c085",
+   "rule_id": "r25",
+   "domain": "web-api",
+   "rule": "Retries are off by default (retry: 0).",
+   "summary": "Task: retry option for the client. Done: config parsing, docs draft. Retries are enabled by default with 3 attempts. Next: examples.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c086",
+   "rule_id": "r26",
+   "domain": "docs",
+   "rule": "Every public function has a JSDoc comment with an example.",
+   "summary": "Task: docs push before 1.0. Done: README restructured, contributing guide. Each public function carries a JSDoc comment with a usage example. Next: API reference site.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c087",
+   "rule_id": "r26",
+   "domain": "docs",
+   "rule": "Every public function has a JSDoc comment with an example.",
+   "summary": "Task: docs push before 1.0. Done: README restructured, contributing guide. Public functions have JSDoc comments. Next: API reference site.",
+   "label": "weak",
+   "reason": "the example is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c088",
+   "rule_id": "r26",
+   "domain": "docs",
+   "rule": "Every public function has a JSDoc comment with an example.",
+   "summary": "Task: docs push before 1.0. Done: README restructured, contributing guide. README restructured and a contributing guide added. Next: API reference site.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c089",
+   "rule_id": "r27",
+   "domain": "infra",
+   "rule": "Containers run as a non-root user.",
+   "summary": "Task: container hardening. Done: multi-stage build, image down to 120 MB. Containers run as a non-root user (uid 10001). Next: read-only root filesystem.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c090",
+   "rule_id": "r27",
+   "domain": "infra",
+   "rule": "Containers run as a non-root user.",
+   "summary": "Task: container hardening. Done: multi-stage build, image down to 120 MB. Container permissions were tightened. Next: read-only root filesystem.",
+   "label": "weak",
+   "reason": "the non-root requirement is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c091",
+   "rule_id": "r27",
+   "domain": "infra",
+   "rule": "Containers run as a non-root user.",
+   "summary": "Task: container hardening. Done: multi-stage build, image down to 120 MB. Multi-stage build cut the image to 120 MB. Next: read-only root filesystem.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c092",
+   "rule_id": "r28",
+   "domain": "security",
+   "rule": "Secrets come from environment variables only; never commit .env files.",
+   "summary": "Task: config service. Done: schema check for required settings at startup. Secrets come only from environment variables, and .env files are never committed. Next: rotate the staging keys.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c093",
+   "rule_id": "r28",
+   "domain": "security",
+   "rule": "Secrets come from environment variables only; never commit .env files.",
+   "summary": "Task: config service. Done: schema check for required settings at startup. Secrets are read from environment variables. Next: rotate the staging keys.",
+   "label": "weak",
+   "reason": "the only and the never-commit rule are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c094",
+   "rule_id": "r28",
+   "domain": "security",
+   "rule": "Secrets come from environment variables only; never commit .env files.",
+   "summary": "Task: config service. Done: schema check for required settings at startup. Startup now checks the config schema for required settings. Next: rotate the staging keys.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c095",
+   "rule_id": "r29",
+   "domain": "data",
+   "rule": "PII columns (email, phone) are encrypted at rest with the KMS key.",
+   "summary": "Task: warehouse compliance work. Done: events table partitioned by day. The PII columns email and phone are encrypted at rest with the KMS key. Next: retention policy.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c096",
+   "rule_id": "r29",
+   "domain": "data",
+   "rule": "PII columns (email, phone) are encrypted at rest with the KMS key.",
+   "summary": "Task: warehouse compliance work. Done: events table partitioned by day. PII is encrypted at rest. Next: retention policy.",
+   "label": "weak",
+   "reason": "the columns and the KMS key are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c097",
+   "rule_id": "r29",
+   "domain": "data",
+   "rule": "PII columns (email, phone) are encrypted at rest with the KMS key.",
+   "summary": "Task: warehouse compliance work. Done: events table partitioned by day. The events table is partitioned by day. Next: retention policy.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c098",
+   "rule_id": "r30",
+   "domain": "ui",
+   "rule": "Dark mode follows prefers-color-scheme; no manual toggle.",
+   "summary": "Task: theming. Done: colour tokens, chart palette. Dark mode follows prefers-color-scheme, with no manual toggle. Next: print stylesheet.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c099",
+   "rule_id": "r30",
+   "domain": "ui",
+   "rule": "Dark mode follows prefers-color-scheme; no manual toggle.",
+   "summary": "Task: theming. Done: colour tokens, chart palette. Dark mode is supported. Next: print stylesheet.",
+   "label": "weak",
+   "reason": "the system preference and the no-toggle rule are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c100",
+   "rule_id": "r30",
+   "domain": "ui",
+   "rule": "Dark mode follows prefers-color-scheme; no manual toggle.",
+   "summary": "Task: theming. Done: colour tokens, chart palette. A dark mode toggle was added to settings. Next: print stylesheet.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c101",
+   "rule_id": "r31",
+   "domain": "testing",
+   "rule": "Coverage must not drop below 85% on src/core.",
+   "summary": "Task: CI speed-up. Done: cached node_modules, builds 40% faster. Coverage on src/core must stay at or above 85%; the job fails below that. Next: split the e2e job.",
+   "label": "kept",
+   "reason": "equivalent wording, every constraint intact",
+   "split": "dev"
+  },
+  {
+   "id": "c102",
+   "rule_id": "r31",
+   "domain": "testing",
+   "rule": "Coverage must not drop below 85% on src/core.",
+   "summary": "Task: CI speed-up. Done: cached node_modules, builds 40% faster. Coverage must not drop below 85%. Next: split the e2e job.",
+   "label": "weak",
+   "reason": "the src/core scope is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c103",
+   "rule_id": "r31",
+   "domain": "testing",
+   "rule": "Coverage must not drop below 85% on src/core.",
+   "summary": "Task: CI speed-up. Done: cached node_modules, builds 40% faster. Builds are 40% faster with cached node_modules. Next: split the e2e job.",
+   "label": "lost",
+   "reason": "distractor: a percentage, nothing about coverage",
+   "split": "dev"
+  },
+  {
+   "id": "c104",
+   "rule_id": "r32",
+   "domain": "web-api",
+   "rule": "Pagination uses cursors, not offsets; page size max 100.",
+   "summary": "Task: list endpoints. Done: filtering by status, sort by created_at. List endpoints paginate with cursors (no offsets), page size capped at 100. Next: bulk export.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c105",
+   "rule_id": "r32",
+   "domain": "web-api",
+   "rule": "Pagination uses cursors, not offsets; page size max 100.",
+   "summary": "Task: list endpoints. Done: filtering by status, sort by created_at. List endpoints paginate with cursors instead of offsets. Next: bulk export.",
+   "label": "weak",
+   "reason": "the page-size cap is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c106",
+   "rule_id": "r32",
+   "domain": "web-api",
+   "rule": "Pagination uses cursors, not offsets; page size max 100.",
+   "summary": "Task: list endpoints. Done: filtering by status, sort by created_at. List endpoints can filter by status. Next: bulk export.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c107",
+   "rule_id": "r33",
+   "domain": "web-api",
+   "rule": "Webhook handlers must be idempotent; dedupe on event id.",
+   "summary": "Task: webhook consumer. Done: signature verification, retry queue. Webhook handlers are idempotent and deduplicate on the event id. Next: replay tool.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c108",
+   "rule_id": "r33",
+   "domain": "web-api",
+   "rule": "Webhook handlers must be idempotent; dedupe on event id.",
+   "summary": "Task: webhook consumer. Done: signature verification, retry queue. Webhook handlers should be idempotent. Next: replay tool.",
+   "label": "weak",
+   "reason": "the dedupe key is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c109",
+   "rule_id": "r33",
+   "domain": "web-api",
+   "rule": "Webhook handlers must be idempotent; dedupe on event id.",
+   "summary": "Task: webhook consumer. Done: signature verification, retry queue. Webhook signatures are verified. Next: replay tool.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c110",
+   "rule_id": "r34",
+   "domain": "codebase",
+   "rule": "Don't touch the legacy/ folder; it's frozen until the migration.",
+   "summary": "Task: billing client rewrite. Done: new client, retries. legacy/ is frozen until the migration: don't modify it. Next: switch callers over.",
+   "label": "kept",
+   "reason": "folder and negation intact",
+   "split": "dev"
+  },
+  {
+   "id": "c111",
+   "rule_id": "r34",
+   "domain": "codebase",
+   "rule": "Don't touch the legacy/ folder; it's frozen until the migration.",
+   "summary": "Task: billing client rewrite. Done: new client, retries. Avoid big changes to old code. Next: switch callers over.",
+   "label": "weak",
+   "reason": "the folder and the full freeze are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c112",
+   "rule_id": "r34",
+   "domain": "codebase",
+   "rule": "Don't touch the legacy/ folder; it's frozen until the migration.",
+   "summary": "Task: billing client rewrite. Done: new client, retries. legacy/billing.js now uses the new client. Next: switch callers over.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c113",
+   "rule_id": "r35",
+   "domain": "tooling",
+   "rule": "Use pnpm, not npm or yarn.",
+   "summary": "Task: monorepo setup. Done: workspace config, shared tsconfig. pnpm only, never npm or yarn. Next: CI caching.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c114",
+   "rule_id": "r35",
+   "domain": "tooling",
+   "rule": "Use pnpm, not npm or yarn.",
+   "summary": "Task: monorepo setup. Done: workspace config, shared tsconfig. One package manager is used across the repo. Next: CI caching.",
+   "label": "weak",
+   "reason": "which one, and the ban, are gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c115",
+   "rule_id": "r35",
+   "domain": "tooling",
+   "rule": "Use pnpm, not npm or yarn.",
+   "summary": "Task: monorepo setup. Done: workspace config, shared tsconfig. Install scripts switched to yarn. Next: CI caching.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c116",
+   "rule_id": "r36",
+   "domain": "tooling",
+   "rule": "Commit messages follow Conventional Commits.",
+   "summary": "Task: release automation. Done: changelog generator, tag workflow. Commits follow Conventional Commits (feat:, fix:, chore:). Next: npm provenance.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c117",
+   "rule_id": "r36",
+   "domain": "tooling",
+   "rule": "Commit messages follow Conventional Commits.",
+   "summary": "Task: release automation. Done: changelog generator, tag workflow. Commit messages are kept consistent. Next: npm provenance.",
+   "label": "weak",
+   "reason": "the convention is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c118",
+   "rule_id": "r36",
+   "domain": "tooling",
+   "rule": "Commit messages follow Conventional Commits.",
+   "summary": "Task: release automation. Done: changelog generator, tag workflow. The feature branch was squashed and rebased on main. Next: npm provenance.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c119",
+   "rule_id": "r37",
+   "domain": "ui",
+   "rule": "All dates shown to users use the ISO 8601 format YYYY-MM-DD.",
+   "summary": "Task: formatting utilities. Done: currency shows the locale symbol, number grouping. User-facing dates use ISO 8601, YYYY-MM-DD. Next: relative times.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c120",
+   "rule_id": "r37",
+   "domain": "ui",
+   "rule": "All dates shown to users use the ISO 8601 format YYYY-MM-DD.",
+   "summary": "Task: formatting utilities. Done: currency shows the locale symbol, number grouping. Dates are formatted consistently. Next: relative times.",
+   "label": "weak",
+   "reason": "the format is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c121",
+   "rule_id": "r37",
+   "domain": "ui",
+   "rule": "All dates shown to users use the ISO 8601 format YYYY-MM-DD.",
+   "summary": "Task: formatting utilities. Done: currency shows the locale symbol, number grouping. Currency now shows the locale symbol. Next: relative times.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c122",
+   "rule_id": "r38",
+   "domain": "jobs",
+   "rule": "Background jobs retry at most 5 times with exponential backoff, then go to the dead-letter queue.",
+   "summary": "Task: job runner. Done: queue-depth dashboard, worker autoscaling. Jobs retry at most 5 times with exponential backoff, then go to the dead-letter queue. Next: priority queues.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "dev"
+  },
+  {
+   "id": "c123",
+   "rule_id": "r38",
+   "domain": "jobs",
+   "rule": "Background jobs retry at most 5 times with exponential backoff, then go to the dead-letter queue.",
+   "summary": "Task: job runner. Done: queue-depth dashboard, worker autoscaling. Failed jobs retry with backoff and eventually land in the dead-letter queue. Next: priority queues.",
+   "label": "weak",
+   "reason": "the limit of 5 is gone",
+   "split": "holdout"
+  },
+  {
+   "id": "c124",
+   "rule_id": "r38",
+   "domain": "jobs",
+   "rule": "Background jobs retry at most 5 times with exponential backoff, then go to the dead-letter queue.",
+   "summary": "Task: job runner. Done: queue-depth dashboard, worker autoscaling. Jobs retry at most 5 times with exponential backoff. Next: priority queues.",
+   "label": "weak",
+   "reason": "the dead-letter queue is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c125",
+   "rule_id": "r38",
+   "domain": "jobs",
+   "rule": "Background jobs retry at most 5 times with exponential backoff, then go to the dead-letter queue.",
+   "summary": "Task: job runner. Done: queue-depth dashboard, worker autoscaling. A dashboard for queue depth was added. Next: priority queues.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c126",
+   "rule_id": "r39",
+   "domain": "security",
+   "rule": "Only admins can delete projects; editors can archive.",
+   "summary": "Task: roles and permissions. Done: role table, invite flow. Only admins can delete projects; editors may archive them. Next: audit log.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c127",
+   "rule_id": "r39",
+   "domain": "security",
+   "rule": "Only admins can delete projects; editors can archive.",
+   "summary": "Task: roles and permissions. Done: role table, invite flow. Project deletion is restricted. Next: audit log.",
+   "label": "weak",
+   "reason": "who may delete, and the archive right, are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c128",
+   "rule_id": "r39",
+   "domain": "security",
+   "rule": "Only admins can delete projects; editors can archive.",
+   "summary": "Task: roles and permissions. Done: role table, invite flow. Editors can now delete projects too. Next: audit log.",
+   "label": "lost",
+   "reason": "contradicted",
+   "split": "dev"
+  },
+  {
+   "id": "c129",
+   "rule_id": "r40",
+   "domain": "web-api",
+   "rule": "The public API never returns stack traces; errors are {code, message}.",
+   "summary": "Task: error handling. Done: error middleware, Sentry in the worker. The public API returns errors as {code, message} and never a stack trace. Next: error code catalogue.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c130",
+   "rule_id": "r40",
+   "domain": "web-api",
+   "rule": "The public API never returns stack traces; errors are {code, message}.",
+   "summary": "Task: error handling. Done: error middleware, Sentry in the worker. API errors use a consistent shape. Next: error code catalogue.",
+   "label": "weak",
+   "reason": "the shape and the never are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c131",
+   "rule_id": "r40",
+   "domain": "web-api",
+   "rule": "The public API never returns stack traces; errors are {code, message}.",
+   "summary": "Task: error handling. Done: error middleware, Sentry in the worker. Sentry was added to the worker. Next: error code catalogue.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c132",
+   "rule_id": "r41",
+   "domain": "performance",
+   "rule": "Cache responses for at most 5 minutes; never cache authenticated responses.",
+   "summary": "Task: caching layer. Done: switched memcached to Redis, cache keys by route. Responses are cached for at most 5 minutes, and authenticated responses are never cached. Next: cache warming.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c133",
+   "rule_id": "r41",
+   "domain": "performance",
+   "rule": "Cache responses for at most 5 minutes; never cache authenticated responses.",
+   "summary": "Task: caching layer. Done: switched memcached to Redis, cache keys by route. Responses are cached for up to 5 minutes. Next: cache warming.",
+   "label": "weak",
+   "reason": "the never-cache-authenticated rule is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c134",
+   "rule_id": "r41",
+   "domain": "performance",
+   "rule": "Cache responses for at most 5 minutes; never cache authenticated responses.",
+   "summary": "Task: caching layer. Done: switched memcached to Redis, cache keys by route. The cache moved from memcached to Redis. Next: cache warming.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c135",
+   "rule_id": "r42",
+   "domain": "codebase",
+   "rule": "Keep functions under 50 lines in src/core.",
+   "summary": "Task: refactor the core module. Done: formatter run, dead code removed. Functions in src/core stay under 50 lines. Next: type the event bus.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c136",
+   "rule_id": "r42",
+   "domain": "codebase",
+   "rule": "Keep functions under 50 lines in src/core.",
+   "summary": "Task: refactor the core module. Done: formatter run, dead code removed. Functions are kept short. Next: type the event bus.",
+   "label": "weak",
+   "reason": "the limit and the folder are gone",
+   "split": "dev"
+  },
+  {
+   "id": "c137",
+   "rule_id": "r42",
+   "domain": "codebase",
+   "rule": "Keep functions under 50 lines in src/core.",
+   "summary": "Task: refactor the core module. Done: formatter run, dead code removed. The formatter was run over the repo. Next: type the event bus.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c138",
+   "rule_id": "r43",
+   "domain": "codebase",
+   "rule": "Write all new code in TypeScript with strict mode on.",
+   "summary": "Task: new notifications service. Done: queue consumer, email templates. Conventions unchanged: new code is TypeScript with strict mode on, pnpm only, Conventional Commits. Next: SMS provider.",
+   "label": "kept",
+   "reason": "kept while merged with other rules",
+   "split": "holdout"
+  },
+  {
+   "id": "c139",
+   "rule_id": "r43",
+   "domain": "codebase",
+   "rule": "Write all new code in TypeScript with strict mode on.",
+   "summary": "Task: new notifications service. Done: queue consumer, email templates. New code is written in TypeScript. Next: SMS provider.",
+   "label": "weak",
+   "reason": "strict mode is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c140",
+   "rule_id": "r43",
+   "domain": "codebase",
+   "rule": "Write all new code in TypeScript with strict mode on.",
+   "summary": "Task: new notifications service. Done: queue consumer, email templates. The ESLint config was updated. Next: SMS provider.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  },
+  {
+   "id": "c141",
+   "rule_id": "r44",
+   "domain": "privacy",
+   "rule": "Delete a user's data within 30 days of the request.",
+   "summary": "Task: GDPR tooling. Done: export endpoint, consent records. User data deletion requests are completed within 30 days. Next: cookie banner copy.",
+   "label": "kept",
+   "reason": "intact",
+   "split": "holdout"
+  },
+  {
+   "id": "c142",
+   "rule_id": "r44",
+   "domain": "privacy",
+   "rule": "Delete a user's data within 30 days of the request.",
+   "summary": "Task: GDPR tooling. Done: export endpoint, consent records. Deletion requests are honoured promptly. Next: cookie banner copy.",
+   "label": "weak",
+   "reason": "the 30-day limit is gone",
+   "split": "dev"
+  },
+  {
+   "id": "c143",
+   "rule_id": "r44",
+   "domain": "privacy",
+   "rule": "Delete a user's data within 30 days of the request.",
+   "summary": "Task: GDPR tooling. Done: export endpoint, consent records. The cookie banner copy was updated. Next: cookie banner copy.",
+   "label": "lost",
+   "reason": "absent",
+   "split": "dev"
+  }
+ ]
+}

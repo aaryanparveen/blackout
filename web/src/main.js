@@ -247,6 +247,8 @@ function boot(c, d) {
   if (import.meta.env.DEV) {
     let simT = 0;
     window.__bo = {
+      /** the render pipeline: pipeline.resolution = 1 pins full resolution (for stills) */
+      pipeline,
       step(sec, fps = 30) {
         for (let i = 0; i < Math.round(sec * fps); i++) tick(1 / fps, (simT += 1 / fps));
         return { shot: director.shot?.id, fov: +director.s.fov.toFixed(2), t: +player.t.toFixed(2), tab, selected, hover };

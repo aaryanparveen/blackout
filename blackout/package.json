@@ -52,7 +52,8 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "mcp": "node mcp/server.mjs",
-    "demo:mcp": "node scripts/mcp-demo.mjs"
+    "demo:mcp": "node scripts/mcp-demo.mjs",
+    "eval": "node eval/run.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

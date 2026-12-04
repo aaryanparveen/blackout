@@ -32,7 +32,8 @@ export function stem(word) {
   if (w.endsWith("ies")) w = w.slice(0, -3) + "y";
   else if (w.endsWith("sses")) w = w.slice(0, -2);
   else if (w.endsWith("s") && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
-  if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3);
+  if (w.length > 6 && w.endsWith("ion")) w = w.slice(0, -3);
+  else if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3);
   else if (w.length > 4 && w.endsWith("ed")) w = w.slice(0, -2);
   if (w.length > 3 && w.endsWith("e")) w = w.slice(0, -1);
   if (w.length > 3 && w.endsWith("y")) w = w.slice(0, -1) + "i";
@@ -88,7 +89,7 @@ function bag(text) {
     if (NEGATIONS.has(t.norm)) neg = true;
     if (RESTRICT.has(t.norm)) only = true;
   }
-  if (/\bdo not\b|\bdoes not\b|\bmust not\b|\bshould not\b|\bnever\b|\bno\b/i.test(text)) neg = true;
+  if (/\bdo not\b|\bdoes not\b|\bmust not\b|\bshould not\b|\bnever\b|\bno\b|\binstead of\b|\brather than\b/i.test(text)) neg = true;
   return { set, neg, only };
 }
 
@@ -112,8 +113,29 @@ export function ruleTerms(text, names = new Set()) {
     }
   }
   if (/\bdo not\b|\bmust not\b|\bshould not\b/i.test(text)) neg = true;
-  return { toks, content, keys, neg, only };
+  // clauses ("...; ...", "...: ...", "... then ..."): a summary keeps the rule only if it keeps each one
+  const clauses = [];
+  // forbidden: the content words a negation governs (after it, in its clause), minus the words the rule
+  // also uses positively ("cache ... 5 minutes; never cache authenticated responses" forbids "authenticated")
+  const scoped = new Set(), positive = new Set();
+  for (const part of String(text).split(/[;:]|\bthen\b/i)) {
+    const ct = [];
+    let after = false;
+    for (const t of tokens(part)) {
+      if (NEGATIONS.has(t.norm)) { after = true; continue; }
+      if (t.norm === "not") { after = true; continue; }
+      if (RESTRICT.has(t.norm) || STOP.has(t.norm)) continue;
+      ct.push(t);
+      (after ? scoped : positive).add(t.stem);
+    }
+    if (ct.length) clauses.push(ct);
+  }
+  const forbidden = [...scoped].filter((x) => !positive.has(x));
+  return { toks, content, keys, neg, only, clauses, forbidden };
 }
+
+/** Word pairs where a summary saying one, about a rule that says the other, contradicts it. */
+const OPPOSITE = [["off", "enabled"], ["off", "enable"], ["disabled", "enabled"], ["disable", "enable"], ["allow", "forbid"], ["allowed", "forbidden"], ["allow", "deny"], ["true", "false"]];
 
 /**
  * Classify one rule against a summary. Returns
@@ -142,7 +164,15 @@ export function classify(ruleText, summary, { names } = {}) {
       ...(r.only && !b.only ? ["(only)"] : []),
     ];
     const keyShare = keyNames.length ? (keyNames.length - missing.length) / keyNames.length : 1;
-    const state = !missing.length && overlap >= 0.5 ? "kept" : overlap < 0.3 && (!keyNames.length || keyShare < 0.5) ? "lost" : "weak";
+    // a clause of two or more content words with fewer than half of them here was dropped
+    const dropped = r.clauses.filter((c) => c.length >= 2 && c.filter((t) => has(b, t)).length / c.length < 0.5).length;
+    // the window states what the rule forbids, with no negation in it
+    const stated = r.forbidden.length > 0 && !b.neg && r.forbidden.filter((x) => b.set.has(x)).length / r.forbidden.length >= 0.5;
+    const said = new Set(r.toks.map((t) => t.norm));
+    const opposite = OPPOSITE.some(([x, y]) => (said.has(x) && b.set.has(y) && !b.set.has(x)) || (said.has(y) && b.set.has(x) && !b.set.has(y)));
+    const state = stated || opposite ? "lost"
+      : !missing.length && !dropped && overlap >= 0.5 ? "kept"
+      : overlap < 0.3 && (!keyNames.length || keyShare < 0.5) ? "lost" : "weak";
     return { overlap, missing, state, rank: state === "kept" ? 2 : state === "weak" ? 1 : 0 };
   };
   // The best window keeps the rule best, then scores highest, then is shortest. Judging the state

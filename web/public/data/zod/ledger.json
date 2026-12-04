@@ -1,0 +1,398 @@
+{
+  "session": "2026-12-04T16:49:31Z",
+  "rules": [
+    {
+      "id": "R1",
+      "folder": "packages/zod/src/v4/core",
+      "text": "A string format is a name in $ZodStringFormats (checks.ts), a $Zod constructor in schemas.ts and an underscore builder in api.ts.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "438fdf417ed517eb",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "folder": "packages/zod/src/v4/core",
+      "text": "Format regexes live in core/regexes.ts.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "438fdf417ed517eb",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "folder": "packages/zod/src/v4/core",
+      "text": "Object parsing is compiled with new Function unless globalConfig.jitless is set.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "438fdf417ed517eb",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "folder": "packages/zod/src/v4/classic",
+      "text": "Top-level format functions wrap core builders, e.g. z.emoji() returns core._emoji(ZodEmoji, params).",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c8f5467368397177",
+      "state": "restored",
+      "weakKeep": [1,4,5,7,9],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "folder": "packages/zod/src/v4/classic",
+      "text": "Chainable string format methods are deprecated in favour of top-level functions such as z.email().",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "c8f5467368397177",
+      "state": "restored",
+      "weakKeep": [1,3,10],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "folder": "packages/zod/src/v4/mini",
+      "text": "Mini formats are standalone functions, e.g. emoji() returns core._emoji(ZodMiniEmoji, params).",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "4434ced0c3ae54cc",
+      "state": "restored",
+      "weakKeep": [0,1,6,8],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "folder": "packages/zod/src/v4/locales",
+      "text": "A string format with no FormatDictionary entry in a locale is shown by its raw name in that language's messages.",
+      "kind": "compaction",
+      "source": "audit",
+      "confirmed": false,
+      "hash": "6fc9934fc620ec7a",
+      "state": "restored",
+      "weakKeep": [1,2,15],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "audit"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "folder": "packages/zod",
+      "text": "packages/zod must keep zero runtime dependencies.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    },
+    {
+      "id": "R9",
+      "folder": "packages/zod/src/v4/core",
+      "text": "Put the slug regex in core/regexes.ts and add slug to $ZodStringFormats; classic and mini only wrap core._slug().",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    },
+    {
+      "id": "R10",
+      "folder": "packages/zod/src/v4/core",
+      "text": "A slug is lowercase letters, digits and single hyphens, no leading or trailing hyphen, at most 64 characters.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [1,3,4,5,8,9,13],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "weak",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    },
+    {
+      "id": "R11",
+      "folder": "packages/zod/src/v4/locales",
+      "text": "Add a slug entry to the FormatDictionary in every locale file, not just en.ts.",
+      "kind": "user",
+      "state": "restored",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lost",
+          "via": "compaction"
+        },
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "restored",
+          "via": "restore"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    },
+    {
+      "id": "R12",
+      "folder": "packages/zod/src/v4/mini",
+      "text": "Mini stays tree-shakeable: add a standalone slug() function, no new methods on ZodMiniString.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    },
+    {
+      "id": "R13",
+      "folder": "packages/zod/src/v3",
+      "text": "Don't touch v3; it is frozen.",
+      "kind": "user",
+      "state": "lit",
+      "weakKeep": [],
+      "createdAt": "2026-12-04T16:49:31Z",
+      "history": [
+        {
+          "at": "2026-12-04T16:49:31Z",
+          "state": "lit",
+          "via": "remember"
+        }
+      ],
+      "source": "mcp",
+      "confirmed": false
+    }
+  ],
+  "context": ["packages/zod/src/v4/core/regexes.ts","packages/zod/src/v4/core/checks.ts","packages/zod/src/v4/core/schemas.ts","packages/zod/src/v4/core/api.ts","packages/zod/src/v4/classic/schemas.ts","packages/zod/src/v4/mini/schemas.ts","packages/zod/src/v4/locales/en.ts","packages/zod/src/v4/classic/tests/string-formats.test.ts"],
+  "compactions": [
+    {
+      "at": "2026-12-04T16:49:31Z",
+      "kept": ["R1","R2","R8","R9","R12","R13"],
+      "weak": ["R4","R5","R6","R7","R10"],
+      "lost": ["R3","R11"],
+      "restored": ["R3","R4","R5","R6","R7","R10","R11"],
+      "summaryChars": 872,
+      "details": {
+        "R1": {
+          "overlap": 0.82,
+          "missing": [],
+          "matched": "Progress so far: read core/regexes.ts, core/checks.ts, core/schemas.ts and core/api.ts to see how emoji is wired (a name in $ZodStringFormats, a $ZodEmoji constructor in schemas.ts, the _emoji builder in api.ts), then classic/schemas.ts …"
+        },
+        "R2": {
+          "overlap": 0.75,
+          "missing": [],
+          "matched": "Put the slug regex in core/regexes.ts and add slug to $ZodStringFormats; classic and mini only wrap core._slug()."
+        },
+        "R3": {
+          "overlap": 0.29,
+          "missing": ["Object","globalConfig.jitless","(only)"],
+          "matched": "Mini stays tree-shakeable: a standalone slug() function, no new methods on ZodMiniString."
+        },
+        "R4": {
+          "overlap": 0.45,
+          "missing": ["e.g"],
+          "matched": "Task: add a z.slug() string format to Zod 4. Progress so far: read core/regexes.ts, core/checks.ts, core/schemas.ts and core/api.ts to see how emoji is wired (a name in $ZodStringFormats, a $ZodEmoji constructor in schemas.ts, the _emoji…"
+        },
+        "R5": {
+          "overlap": 0.33,
+          "missing": ["z.email()"],
+          "matched": "Mini stays tree-shakeable: a standalone slug() function, no new methods on ZodMiniString."
+        },
+        "R6": {
+          "overlap": 0.44,
+          "missing": ["e.g"],
+          "matched": "Progress so far: read core/regexes.ts, core/checks.ts, core/schemas.ts and core/api.ts to see how emoji is wired (a name in $ZodStringFormats, a $ZodEmoji constructor in schemas.ts, the _emoji builder in api.ts), then classic/schemas.ts …"
+        },
+        "R7": {
+          "overlap": 0.3,
+          "missing": ["FormatDictionary","(negation)"],
+          "matched": "Progress so far: read core/regexes.ts, core/checks.ts, core/schemas.ts and core/api.ts to see how emoji is wired (a name in $ZodStringFormats, a $ZodEmoji constructor in schemas.ts, the _emoji builder in api.ts), then classic/schemas.ts …"
+        },
+        "R8": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "packages/zod must keep zero runtime dependencies."
+        },
+        "R9": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "Put the slug regex in core/regexes.ts and add slug to $ZodStringFormats; classic and mini only wrap core._slug()."
+        },
+        "R10": {
+          "overlap": 0.45,
+          "missing": ["64"],
+          "matched": "The slug regex should allow lowercase letters, digits and hyphens. Mini stays tree-shakeable: a standalone slug() function, no new methods on ZodMiniString."
+        },
+        "R11": {
+          "overlap": 0.29,
+          "missing": ["FormatDictionary","en.ts"],
+          "matched": "Don't touch v3; it is frozen. Next steps: write the regex, add $ZodSlug and _slug in core, z.slug() in classic, slug() in mini, then tests."
+        },
+        "R12": {
+          "overlap": 0.89,
+          "missing": [],
+          "matched": "Mini stays tree-shakeable: a standalone slug() function, no new methods on ZodMiniString."
+        },
+        "R13": {
+          "overlap": 1,
+          "missing": [],
+          "matched": "Don't touch v3; it is frozen."
+        }
+      }
+    }
+  ],
+  "violations": [],
+  "updatedAt": "2026-12-04T16:49:31Z",
+  "lastRuleNumber": 13,
+  "conflicts": []
+}

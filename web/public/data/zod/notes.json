@@ -1,0 +1,41 @@
+{
+  "folders": {
+    "packages/zod/src/v4/core": {
+      "audit": {
+        "contains": "The engine of Zod 4 that the classic and mini APIs both build on. schemas.ts defines every $Zod schema constructor and how it parses, checks.ts the checks such as string formats, and api.ts the underscore functions (_email, _emoji) the public APIs wrap. regexes.ts, errors.ts, registries.ts and the JSON Schema conversion sit beside them.",
+        "details": ["schemas.ts (about 5,300 lines): every $Zod schema constructor, made with core.$constructor from core.ts.","checks.ts: the $ZodCheck constructors and the $ZodStringFormats union of format names (email, url, emoji, uuid, ...).","api.ts: the _-prefixed builders (_email, _emoji) that classic and mini call with their own schema classes.","regexes.ts: the format regexes (cuid, cuid2, ulid, xid, ksuid, ...).","compile.ts: object parsers compiled with new Function ($ZodObjectJIT), skipped when globalConfig.jitless is set."],
+        "at": "2026-12-04T16:49:31Z",
+        "hash": "438fdf417ed517eb",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/zod/src/v4/classic": {
+      "audit": {
+        "contains": "The classic Zod 4 API, import { z } from \"zod\": chainable schemas such as z.string().min(3) and top-level format functions such as z.email() and z.emoji(), each wrapping a core constructor and a core underscore builder. tests/ holds about 90 vitest files.",
+        "details": ["schemas.ts: the Zod classes and functions; z.emoji() returns core._emoji(ZodEmoji, params).","The chainable string format methods such as .emoji() are marked deprecated in favour of the top-level functions.","external.ts and index.ts make up the public z namespace.","tests/string-formats.test.ts covers the string formats."],
+        "at": "2026-12-04T16:49:31Z",
+        "hash": "c8f5467368397177",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/zod/src/v4/mini": {
+      "audit": {
+        "contains": "Zod Mini (zod/mini): the same schemas as functions instead of methods, so bundlers can drop what a project does not use. schemas.ts wraps the core constructors in ZodMini classes, and every format is a standalone function.",
+        "details": ["schemas.ts: the ZodMini classes and functions; emoji() returns core._emoji(ZodMiniEmoji, params).","checks.ts: checks as functions passed to .check().","Formats are top-level functions, not methods on ZodMiniString."],
+        "at": "2026-12-04T16:49:31Z",
+        "hash": "4434ced0c3ae54cc",
+        "by": "audit-subagent"
+      }
+    },
+    "packages/zod/src/v4/locales": {
+      "audit": {
+        "contains": "Zod 4's error messages in 63 languages, one file each (en.ts, fr.ts, ...), re-exported by index.ts. Each file exports an error map; most hold a FormatDictionary that names every string format in that language.",
+        "details": ["63 language files plus index.ts, which re-exports each as default.","en.ts is the English error map.","A missing FormatDictionary entry falls back to the raw format name: Invalid ${FormatDictionary[format] ?? format}."],
+        "at": "2026-12-04T16:49:31Z",
+        "hash": "6fc9934fc620ec7a",
+        "by": "audit-subagent"
+      }
+    }
+  },
+  "updatedAt": "2026-12-04T16:49:31Z"
+}
